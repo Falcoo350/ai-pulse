@@ -1,20 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Símbolo de AI PULSE: un trazo de pulso (electrocardiograma) que simboliza
-     "el pulso" de la inteligencia artificial. El punto rojo representa la
-     señal en directo / última hora. Diseño original del proyecto. -->
+     «el pulso» de la inteligencia artificial. El punto rojo representa la
+     señal en directo / última hora. Diseño original del proyecto, plano:
+     tinta, blanco y un único color de acento. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
   <title id="t">Símbolo de AI PULSE</title>
-  <defs>
-    <!-- Degradado de marca: cian eléctrico a violeta -->
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#00F5FF"/>
-      <stop offset="1" stop-color="#8B5CF6"/>
-    </linearGradient>
-  </defs>
-  <!-- Contenedor: cuadrado redondeado con el fondo principal de la marca -->
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="#050507" stroke="#242B36" stroke-width="2"/>
-  <!-- Trazo de pulso -->
-  <polyline points="9,36 20,36 25,22 31,46 37,14 42,36 50,36" fill="none" stroke="url(#g)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Contenedor: cuadrado de esquinas casi rectas en color tinta -->
+  <rect x="0" y="0" width="64" height="64" rx="4" fill="#141414"/>
+  <!-- Trazo de pulso en blanco -->
+  <polyline points="9,36 20,36 25,22 31,46 37,14 42,36 50,36" fill="none" stroke="#FAF9F6" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>
   <!-- Punto de señal en directo -->
-  <circle cx="54.5" cy="36" r="3.6" fill="#FF365E"/>
+  <circle cx="54.5" cy="36" r="3.6" fill="#C8102E"/>
 </svg>

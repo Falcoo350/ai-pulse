@@ -68,4 +68,4 @@ Todas las rutas son relativas, por lo que la web funciona dentro de `/REPOSITORI
 
 - Noticias: resúmenes propios de las publicaciones originales enlazadas en cada noticia (ver `docs/fuentes.md`).
 - Logotipo, favicon, ilustraciones y marcadores: diseño original del proyecto. Las ilustraciones no son fotografías de los acontecimientos.
-- jQuery y jQuery UI (licencia MIT), Leaflet (BSD-2-Clause), Material Symbols (Apache 2.0), Fraunces, Inter y JetBrains Mono (SIL OFL), cartografía © colaboradores de OpenStreetMap (ODbL).
+- jQuery y jQuery UI (licencia MIT), Leaflet (BSD-2-Clause), Material Symbols (Apache 2.0), Source Serif 4 e IBM Plex Sans (SIL OFL), cartografía © colaboradores de OpenStreetMap (ODbL).

@@ -48,7 +48,7 @@ Cobertura independiente: se revisó la sección de IA de TechCrunch (6-13 de dic
 | Recurso | Origen | Licencia |
 |---|---|---|
 | Logotipo, símbolo y favicon (`img/branding/`, `favicon/`) | Diseño original del proyecto en SVG. Los PNG/ICO se generaron a partir del mismo diseño. | Propio |
-| Ilustraciones de noticias (`img/noticias/n001.svg` … `n017.svg`) | Ilustraciones vectoriales conceptuales creadas para el proyecto. **No son fotografías** de los acontecimientos y así se indica en cada pie de imagen. | Propio |
+| Ilustraciones de noticias (`img/noticias/n001.svg` … `n017.svg`) | Ilustraciones vectoriales planas (tinta sobre papel) creadas para el proyecto. **No son fotografías** de los acontecimientos y así se indica en cada pie de imagen. | Propio |
 | Marcadores del mapa (`img/iconos/pin-*.svg`) | Diseño original en SVG. | Propio |
 | Iconos de la interfaz | [Material Symbols](https://fonts.google.com/icons) de Google, cargados como fuente (02_IWI_2.pdf, p. 39). | Apache 2.0 |
 | Teselas del mapa | [OpenStreetMap](https://www.openstreetmap.org/copyright), con su atribución visible en el mapa. | ODbL |
@@ -58,12 +58,10 @@ Cobertura independiente: se revisó la sección de IA de TechCrunch (6-13 de dic
 
 | Fuente | Uso | Origen | Licencia |
 |---|---|---|---|
-| Space Grotesk | Titulares | Google Fonts | SIL Open Font License |
-| Orbitron | Logotipo y numeraciones | Google Fonts | SIL Open Font License |
-| Inter | Texto e interfaz | Google Fonts | SIL Open Font License |
-| JetBrains Mono | Datos, fechas y etiquetas | Google Fonts | SIL Open Font License |
+| Source Serif 4 | Titulares y logotipo | Google Fonts | SIL Open Font License |
+| IBM Plex Sans | Texto, interfaz, datos y fechas | Google Fonts | SIL Open Font License |
 
-Si Google Fonts no está disponible, el CSS usa fuentes del sistema (Segoe UI, Arial, Consolas…).
+Si Google Fonts no está disponible, el CSS usa fuentes del sistema (Georgia, Segoe UI, Arial…).
 
 ## 6. Bibliotecas de terceros (copias locales sin modificar)
 

@@ -81,7 +81,7 @@
         .append($("<span>", { "class": "modelo__nombre" }).text(m.nombre))
         .append($("<span>", { "class": "modelo__org" }).text(m.organizacion));
       if (m.pesosAbiertos) {
-        $nombre.append($("<span>", { "class": "pesos-abiertos" }).text("● Pesos abiertos"));
+        $nombre.append($("<span>", { "class": "pesos-abiertos" }).text("Pesos abiertos"));
       }
 
       var $enlaces = $("<td>", { "data-etiqueta": "Fuentes" });
@@ -89,7 +89,7 @@
         $enlaces.append($("<a>", { href: AIPulse.urlNoticia(m.noticia) }).text("Noticia")).append($("<br>"));
       }
       if (AIPulse.esUrlSegura(m.url)) {
-        $enlaces.append($("<a>", { href: m.url, target: "_blank", rel: "noopener noreferrer" }).text("Fuente oficial ↗"));
+        $enlaces.append($("<a>", { href: m.url, target: "_blank", rel: "noopener noreferrer" }).text("Fuente oficial"));
       }
 
       $cuerpo.append(
@@ -191,7 +191,7 @@
         $enlaces.append($("<a>", { "class": "boton boton--pequeno", href: AIPulse.urlNoticia(evento.noticia) }).text("Leer la noticia"));
       }
       if (AIPulse.esUrlSegura(evento.url)) {
-        $enlaces.append($("<a>", { "class": "boton boton--pequeno boton--fantasma", href: evento.url, target: "_blank", rel: "noopener noreferrer" }).text("Fuente oficial ↗"));
+        $enlaces.append($("<a>", { "class": "boton boton--pequeno boton--fantasma", href: evento.url, target: "_blank", rel: "noopener noreferrer" }).text("Fuente oficial"));
       }
       $detalle.append($enlaces);
 
@@ -223,9 +223,9 @@
    * @returns {void}
    */
   function activarCronologia() {
-    var opciones = [{ id: "todas", nombre: "Todos los hitos", color: "#8B95A5" }]
+    var opciones = [{ id: "todas", nombre: "Todos los hitos", color: "#545454" }]
       .concat(datosNoticias.categorias)
-      .concat([{ id: "previstos", nombre: "Previstos", color: "#FFB547" }]);
+      .concat([{ id: "previstos", nombre: "Previstos", color: "#9A5B00" }]);
     var $chips = $("#chips-cronologia").empty();
     $.each(opciones, function (indice, opcion) {
       $chips.append($("<button>", { type: "button", "class": "chip" + (indice === 0 ? " activo" : ""), "data-categoria": opcion.id, "aria-pressed": String(indice === 0) })

@@ -2,7 +2,7 @@
 
 Fecha de ejecución: 13 de diciembre de 2026. Entorno: Windows 11, servidor local `python -m http.server` (00_IWI_Inicio.pdf, p. 5) y apertura directa del archivo (`file://`).
 
-Las pruebas se repitieron completas tras el rediseño visual «Cyberpunk Premium» (nueva paleta, tipografías, capa HUD, indicadores reales, foco de luz que sigue al cursor y aparición progresiva de las secciones).
+Las pruebas se repitieron completas tras el rediseño editorial minimalista (papel y tinta, titulares con serifa, un único color de acento, ilustraciones planas y franja de última hora sin movimiento automático).
 
 Clasificación: **Superado** · **Fallido** · **No verificado** · **No aplicable**. Solo se marca como superado lo que se ha ejecutado de verdad. Los fallos detectados durante el desarrollo se corrigieron y se volvieron a probar; aparecen en el apartado 6.
 
@@ -69,9 +69,9 @@ Revisión visual (capturas en `docs/capturas/`):
 | Formulario | Envío válido: resumen de demostración, sin enviar datos | Superado |
 | Acordeón jQuery UI | 5 preguntas, una abierta por defecto | Superado |
 | Consola | Sin errores de JavaScript en las 5 páginas tras las correcciones | Superado |
-| Cabecera HUD | Indicadores calculados desde el JSON (17 noticias, 9 organizaciones, verificación 13 dic 2026) y estado real de la API (LED verde con «8 enlaces») | Superado |
-| Terminal del pie | Muestra «estado: OK · 17 noticias · 5 categorías» y el modo real (servidor web o respaldo `file://`) en las 5 páginas | Superado |
-| Microinteracciones | `mousemove` actualiza `--x`/`--y` de la tarjeta; las 7 secciones de la portada reciben `.visible` al desplazarse | Superado |
+| Revisión de diseño automática | Detector de patrones genéricos de diseño (skill «impeccable») sobre las 5 páginas a 1280 px: de 60 hallazgos iniciales a 1 (espaciado poco variado en la portada, sin efecto en la lectura) | Superado con 1 aviso menor |
+| Cifras de AI Radar en la portada | Frase generada desde `ubicaciones.json`: 17 ubicaciones, 7 países, 7 empresas y 8 centros e instituciones (valores comprobados en el DOM generado) | Superado |
+| Franja de última hora | 6 titulares fijos, desplazables a mano, sin animación | Superado |
 
 ## 4. Accesibilidad y teclado
 
@@ -106,9 +106,8 @@ Revisión visual (capturas en `docs/capturas/`):
 5. **Tarjetas laterales que se encogían o invadían la fila siguiente** (por `overflow: hidden` y `height: 100%` dentro de Flexbox). Se corrigió con `flex: 1 0 auto` y `height: auto`.
 6. **Foco del panel «Mis noticias»**: el panel aún estaba oculto durante su transición y no admitía el foco. Se aplaza 360 ms.
 7. **Nota de la tabla del tracker muy estrecha en móvil.** Se corrigió con `display: block` en el modo tarjetas.
-8. **Imágenes de tarjeta de nuevo recortadas** (Chrome mantenía la altura del atributo `height="675"` pese a `height: 100%`). Se añadió `max-height: 100%`.
-9. **Mapa demasiado gris en el tema oscuro.** Se ajustó el filtro de las teselas (`invert`, `hue-rotate`, `brightness`) y los controles de zoom se integraron en la paleta.
-10. **Cifras de los indicadores poco legibles en Orbitron** (el «1» parecía otro signo). Los valores pasaron a Space Grotesk y Orbitron se reservó para detalles de identidad.
+8. **Imágenes con altura incorrecta (675 px).** La causa real era jQuery: al crear `$("<img>", { width: 1200, height: 675 })` usa los métodos `.width()` y `.height()` y deja esos valores como estilos en línea, que anulan el CSS. Ahora se asignan con `.attr({ width, height })` en los 6 puntos donde se crean imágenes.
+9. **Hallazgos del detector de diseño:** antetítulos sobre los titulares, numeración decorativa, bloque de cifras grandes, barras de color laterales, textos de menos de 11 px, flechas en caracteres Unicode, líneas de más de 80 caracteres y una franja de titulares en movimiento continuo. Todos corregidos.
 
 ## 7. Pendiente de comprobar
 

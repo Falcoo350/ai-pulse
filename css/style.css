@@ -23,43 +23,45 @@
    reutilizarlas en todo el proyecto y cambiar el tema (oscuro/claro)
    modificando un único atributo del elemento <html> desde JavaScript.
    --------------------------------------------------------------------- */
-/* Sistema cromático «Cyberpunk Premium»: fondos casi negros, superficies
-   de grafito y acentos eléctricos usados como SEÑAL (no como decoración).
-   Los nombres de las variables se mantienen para que todo el proyecto
-   siga funcionando: --azul es ahora el acento principal (cian eléctrico). */
+/* Sistema cromático editorial: papel claro, tinta casi negra y un único
+   color de acento (rojo «pulso») para señalar lo importante: última hora,
+   elemento activo y enlaces destacados. Se evitan degradados y brillos.
+   Los nombres de las variables se mantienen en todo el proyecto:
+   --azul y --cian guardan ahora el color de acento. */
 :root {
-  /* Paleta de marca (modo oscuro por defecto) */
-  --negro: #050507;             /* Void Black: pie y bandas profundas */
-  --fondo: #0B0D12;             /* Deep Carbon: fondo principal */
-  --fondo-2: #08090D;           /* Fondo de las bandas alternas */
-  --superficie: #11151C;        /* Graphite: módulos y paneles */
-  --superficie-2: #171C25;      /* Superficie elevada (hover, campos) */
-  --borde: #242B36;             /* Dark Steel: bordes y separadores */
-  --azul: #00F5FF;              /* Electric Cyan: acento principal y acciones */
-  --cian: #00F5FF;              /* Electric Cyan: datos e indicadores */
-  --violeta: #8B5CF6;           /* Cyber Violet: acento secundario */
-  --rojo: #FF365E;              /* Signal Red: última hora y alertas */
-  --ambar: #FFB547;             /* Avisos y fuentes externas */
-  --verde: #39FF88;             /* Acid Green: estados positivos */
-  --texto: #F4F7FA;             /* Titanium White: texto principal */
-  --texto-2: #8B95A5;           /* Steel Grey: texto secundario */
-  --texto-3: #6B7585;           /* Texto terciario (metadatos) */
-  --enlace: #5CF8FF;            /* Enlaces dentro del texto (contraste AA) */
-  --sobre-acento: #050507;      /* Texto sobre fondos de acento (cian, verde...) */
-  --vidrio: rgba(17, 21, 28, 0.72);         /* Superficie translúcida (glassmorphism) */
-  --resplandor: 0 0 0 1px rgba(0, 245, 255, 0.35), 0 0 24px -4px rgba(0, 245, 255, 0.45);
-  --fondo-cabecera: rgba(11, 13, 18, 0.82); /* Cabecera translúcida */
-  --degradado-marca: linear-gradient(90deg, var(--cian), var(--violeta));
-  --sombra: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
-  --sombra-suave: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  /* Tema claro (predeterminado) */
+  --negro: #EDEBE4;             /* Fondo del pie de página */
+  --fondo: #FAF9F6;             /* Papel: fondo principal */
+  --fondo-2: #F2F0EA;           /* Bandas alternas */
+  --superficie: #FFFFFF;        /* Paneles y campos */
+  --superficie-2: #F5F4EF;      /* Superficie al pasar el ratón */
+  --borde: #E1DED5;             /* Líneas finas de separación */
+  --tinta: #141414;             /* Reglas gruesas y botón principal */
+  --azul: #C8102E;              /* Acento único (rojo pulso) */
+  --cian: #C8102E;              /* Acento único (mismo valor) */
+  --violeta: #5B4B8A;           /* Colores apagados para tipos de fuente */
+  --rojo: #C8102E;              /* Última hora y errores */
+  --ambar: #9A5B00;
+  --verde: #2F6B3F;
+  --texto: #141414;             /* Texto principal */
+  --texto-2: #545454;           /* Texto secundario */
+  --texto-3: #6E6E6E;           /* Metadatos */
+  --enlace: #141414;            /* Enlaces: tinta subrayada */
+  --sobre-acento: #FFFFFF;      /* Texto sobre el acento o la tinta */
+  --vidrio: #FFFFFF;
+  --resplandor: none;
+  --fondo-cabecera: #FAF9F6;
+  --degradado-marca: linear-gradient(var(--azul), var(--azul)); /* Color plano */
+  --sombra: none;
+  --sombra-suave: none;
 
-  /* Tipografías (familias genéricas de 02_IWI_2.pdf, p. 29; Google Fonts, p. 36):
-     Space Grotesk en titulares, Inter en lectura, JetBrains Mono en datos
-     y Orbitron solo en detalles de identidad (logotipo y numeraciones). */
-  --fuente-titular: "Space Grotesk", "Segoe UI", Arial, sans-serif;
-  --fuente-texto: "Inter", "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
-  --fuente-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
-  --fuente-hud: "Orbitron", "Space Grotesk", Arial, sans-serif;
+  /* Tipografías (familias genéricas de 02_IWI_2.pdf, p. 29; Google Fonts,
+     p. 36): serifa para titulares, como en la prensa, y sin serifa para la
+     interfaz y la lectura. La monoespaciada queda solo para fechas y datos. */
+  --fuente-titular: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --fuente-texto: "IBM Plex Sans", "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+  --fuente-mono: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
+  --fuente-hud: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
 
   /* Escala de espaciado (múltiplos de 4 px expresados en rem) */
   --esp-1: 0.25rem;
@@ -71,39 +73,37 @@
   --esp-7: 3rem;
   --esp-8: 4.5rem;
 
-  /* Radios pequeños (precisión industrial), anchos y transiciones */
-  --radio: 6px;
-  --radio-pequeno: 4px;
-  --ancho-max: 1320px;
-  --transicion: 0.25s ease;
+  /* Radios casi nulos, anchos y transiciones */
+  --radio: 2px;
+  --radio-pequeno: 2px;
+  --ancho-max: 1240px;
+  --transicion: 0.2s ease;
   --alto-cabecera: 72px;
 }
 
-/* Tema claro: solo se redefinen las variables. Se activa cuando el
-   archivo js/preferencias.js añade data-tema="claro" a <html>. */
-[data-tema="claro"] {
-  --negro: #E4E8EF;
-  --fondo: #F4F6F9;
-  --fondo-2: #E9EDF3;
-  --superficie: #FFFFFF;
-  --superficie-2: #F0F3F8;
-  --borde: #CDD5E0;
-  --azul: #007C8A;
-  --cian: #007C8A;
-  --violeta: #6D3FE0;
-  --rojo: #D6204A;
-  --ambar: #A35A00;
-  --verde: #0A7A45;
-  --texto: #0B0D12;
-  --texto-2: #4A5565;
-  --texto-3: #5E6878;
-  --enlace: #006B78;
-  --sobre-acento: #FFFFFF;
-  --vidrio: rgba(255, 255, 255, 0.78);
-  --resplandor: 0 0 0 1px rgba(0, 124, 138, 0.4), 0 8px 20px -10px rgba(0, 124, 138, 0.45);
-  --fondo-cabecera: rgba(244, 246, 249, 0.88);
-  --sombra: 0 18px 40px -22px rgba(15, 23, 42, 0.35);
-  --sombra-suave: 0 8px 20px -14px rgba(15, 23, 42, 0.3);
+/* Tema oscuro opcional: solo se redefinen las variables. Se activa cuando
+   js/preferencias.js añade data-tema="oscuro" al elemento <html>. */
+[data-tema="oscuro"] {
+  --negro: #0E0E0E;
+  --fondo: #151515;
+  --fondo-2: #1B1B1B;
+  --superficie: #1F1F1F;
+  --superficie-2: #262626;
+  --borde: #333333;
+  --tinta: #EDEDED;
+  --azul: #FF4D5E;
+  --cian: #FF4D5E;
+  --violeta: #A99BD6;
+  --rojo: #FF4D5E;
+  --ambar: #E0A64A;
+  --verde: #7CC48D;
+  --texto: #EDEDED;
+  --texto-2: #B3B3B3;
+  --texto-3: #8F8F8F;
+  --enlace: #EDEDED;
+  --sobre-acento: #151515;
+  --vidrio: #1F1F1F;
+  --fondo-cabecera: #151515;
 }
 
 
@@ -248,8 +248,8 @@ h4 {
   margin: 0 0 var(--esp-3);
   font-family: var(--fuente-titular);
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   text-wrap: balance;                      /* Reparte mejor las líneas de los titulares */
 }
 
@@ -446,10 +446,10 @@ main {
 }
 
 .logo__nombre {
-  font-family: var(--fuente-hud);
-  font-weight: 800;
-  font-size: 1.2rem;
-  letter-spacing: 0.08em;
+  font-family: var(--fuente-titular);
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: -0.01em;
 }
 
 .logo__nombre span {
@@ -628,31 +628,24 @@ main {
   flex: 1;
   overflow: hidden;
   position: relative;
-  /* Difumina los extremos para que los titulares entren y salgan suavemente */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  overflow-x: auto;                        /* Lista fija: se desplaza a mano si no cabe */
+  scrollbar-width: thin;
 }
 
-/* La pista contiene los titulares duplicados y se desplaza con una
-   animación CSS infinita; al pasar el ratón se detiene para poder leer */
+/* Titulares de última hora en fila, separados por una línea fina. No se
+   mueven solos: cada lector avanza a su ritmo. */
 .ultima-hora__pista {
   display: flex;
-  gap: var(--esp-7);
   width: max-content;
   margin: 0;
-  padding: var(--esp-3) 0;
+  padding: var(--esp-3) var(--esp-4);
   list-style: none;
-  animation: desplazar-ticker 60s linear infinite;
 }
 
-.ultima-hora:hover .ultima-hora__pista,
-.ultima-hora__pista.pausada {
-  animation-play-state: paused;
-}
-
-@keyframes desplazar-ticker {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+.ultima-hora__item + .ultima-hora__item {
+  margin-left: var(--esp-5);
+  padding-left: var(--esp-5);
+  border-left: 1px solid var(--borde);
 }
 
 .ultima-hora__item a {
@@ -674,19 +667,7 @@ main {
   color: var(--rojo);
 }
 
-.ultima-hora__pausa {
-  display: flex;
-  align-items: center;
-  padding: 0 var(--esp-4);
-  background: transparent;
-  border: 0;
-  border-left: 1px solid var(--borde);
-  color: var(--texto-2);
-}
 
-.ultima-hora__pausa:hover {
-  color: var(--texto);
-}
 
 
 /* ---------------------------------------------------------------------

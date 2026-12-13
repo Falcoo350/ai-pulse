@@ -71,11 +71,11 @@ window.AIPulse = window.AIPulse || {};
   /**
    * Aplica un tema añadiendo el atributo data-tema al elemento <html>.
    * Las variables CSS de style.css cambian automáticamente.
-   * @param {string} tema "oscuro" o "claro".
+   * @param {string} tema "claro" u "oscuro".
    * @returns {void}
    */
   AIPulse.aplicarTema = function (tema) {
-    var valido = tema === "claro" ? "claro" : "oscuro";   // Validación del dato leído
+    var valido = tema === "oscuro" ? "oscuro" : "claro";   // Validación del dato leído
     document.documentElement.setAttribute("data-tema", valido);
     memoria.tema = valido;
   };
@@ -85,11 +85,11 @@ window.AIPulse = window.AIPulse || {};
    * @returns {string} "oscuro" o "claro".
    */
   AIPulse.temaActual = function () {
-    return memoria.tema || "oscuro";
+    return memoria.tema || "claro";
   };
 
-  /* Se aplica inmediatamente (antes de cargar el <body>). El tema oscuro
-     es el predeterminado porque forma parte de la identidad de la marca. */
+  /* Se aplica inmediatamente (antes de cargar el <body>). El tema claro
+     («papel y tinta») es el predeterminado; el oscuro es opcional. */
   AIPulse.aplicarTema(leer(CLAVE_TEMA));
 
 
@@ -212,7 +212,7 @@ window.AIPulse = window.AIPulse || {};
           return;   // Si una noticia desaparece del JSON, se ignora
         }
         var $item = $("<li>", { "class": "item-guardado" })
-          .append($("<img>", { src: noticia.imagen, alt: "", loading: "lazy", width: 72, height: 48 }))
+          .append($("<img>", { src: noticia.imagen, alt: "", loading: "lazy" }).attr({ width: 72, height: 48 }))
           .append($("<a>", { href: AIPulse.urlNoticia(noticia.id) }).text(noticia.titular))
           .append(
             $("<button>", {

@@ -152,7 +152,7 @@
     $.each(relacionadas, function (indice, n) {
       $lista.append($("<li>").append(
         $("<a>", { href: AIPulse.urlNoticia(n.id) })
-          .append($("<img>", { src: n.imagen, alt: "", loading: "lazy", width: 80, height: 52 }))
+          .append($("<img>", { src: n.imagen, alt: "", loading: "lazy" }).attr({ width: 80, height: 52 }))
           .append($("<span>").text(n.titular))
       ));
     });
@@ -179,10 +179,10 @@
     var siguiente = ordenadas[posicion - 1];  // Más reciente
 
     $nav.append(anterior ?
-      $("<a>", { href: AIPulse.urlNoticia(anterior.id) }).append($("<span>").text("← Noticia anterior")).append(document.createTextNode(anterior.titular)) :
+      $("<a>", { href: AIPulse.urlNoticia(anterior.id) }).append($("<span>").text("Noticia anterior")).append(document.createTextNode(anterior.titular)) :
       $("<span>"));
     $nav.append(siguiente ?
-      $("<a>", { "class": "siguiente", href: AIPulse.urlNoticia(siguiente.id) }).append($("<span>").text("Noticia siguiente →")).append(document.createTextNode(siguiente.titular)) :
+      $("<a>", { "class": "siguiente", href: AIPulse.urlNoticia(siguiente.id) }).append($("<span>").text("Noticia siguiente")).append(document.createTextNode(siguiente.titular)) :
       $("<span>"));
   }
 

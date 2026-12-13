@@ -12,7 +12,7 @@
   sustituye cuando llegan los datos por AJAX.
   =====================================================================
 -->
-<html lang="es" data-tema="oscuro">
+<html lang="es" data-tema="claro">
 <head>
   <!-- ===== Metadatos (02_IWI.pdf, p. 12-14) ===== -->
   <meta charset="UTF-8">
@@ -22,7 +22,7 @@
   <meta name="description" content="AI PULSE: noticias verificadas sobre inteligencia artificial. Modelos, investigación, empresas, ética y regulación, herramientas, mapa AI Radar y cronología.">
   <meta name="keywords" content="inteligencia artificial, noticias IA, modelos de lenguaje, investigación, regulación IA, AI Act">
   <meta name="author" content="AI PULSE · Proyecto final de Ingeniería Web I (UAX)">
-  <meta name="theme-color" content="#0B0D12">
+  <meta name="theme-color" content="#FAF9F6">
 
   <!-- ===== Favicon propio (carpeta favicon/, 02_IWI.pdf, p. 15-17) ===== -->
   <link rel="icon" href="favicon/favicon.ico" sizes="any">
@@ -33,7 +33,7 @@
   <!-- ===== Fuentes de Google Fonts (02_IWI_2.pdf, p. 36) e iconos Material Symbols (p. 39) ===== -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Orbitron:wght@600;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=arrow_back,arrow_downward,arrow_forward,arrow_outward,arrow_upward,bookmark,bookmark_added,bookmark_remove,bookmarks,calendar_today,center_focus_strong,check_circle,close,dark_mode,delete,error,expand_more,explore,grid_view,home,hub,info,light_mode,list,mail,map,memory,menu,my_location,newspaper,open_in_new,pause,play_arrow,print,public,radar,refresh,schedule,science,search,search_off,text_decrease,text_increase,timeline,travel_explore,unfold_more,verified,view_agenda,warning,wifi_off&display=block">
 
   <!-- ===== Hojas de estilo propias (orden: base > componentes > responsive) ===== -->
@@ -72,8 +72,8 @@
       </div>
       <div class="barra-superior__acciones">
         <!-- Conmutador de tema claro/oscuro (js/preferencias.js) -->
-        <button class="boton-icono boton-icono--pequeno" id="boton-tema" type="button" aria-label="Activar modo claro">
-          <span class="icono" aria-hidden="true">light_mode</span>
+        <button class="boton-icono boton-icono--pequeno" id="boton-tema" type="button" aria-label="Activar modo oscuro">
+          <span class="icono" aria-hidden="true">dark_mode</span>
         </button>
       </div>
     </div>
@@ -132,7 +132,7 @@
     <nav class="nav-categorias" aria-label="Categorías de noticias">
       <div class="contenedor">
         <ul class="nav-categorias__lista">
-          <li><a class="nav-categorias__enlace nav-categorias__enlace--urgente" data-categoria="ultima" href="index.html?cat=ultima">● Última hora</a></li>
+          <li><a class="nav-categorias__enlace nav-categorias__enlace--urgente" data-categoria="ultima" href="index.html?cat=ultima">Última hora</a></li>
           <li><a class="nav-categorias__enlace" data-categoria="modelos" href="index.html?cat=modelos">Modelos IA</a></li>
           <li><a class="nav-categorias__enlace" data-categoria="investigacion" href="index.html?cat=investigacion">Investigación</a></li>
           <li><a class="nav-categorias__enlace" data-categoria="empresas" href="index.html?cat=empresas">Empresas</a></li>
@@ -156,32 +156,14 @@
         <li class="ultima-hora__item">Cargando titulares…</li>
       </ul>
     </div>
-    <button class="ultima-hora__pausa" id="pausar-ticker" type="button" aria-pressed="false" aria-label="Pausar titulares">
-      <span class="icono" aria-hidden="true">pause</span>
-    </button>
   </section>
 
   <main id="contenido">
 
-    <!-- ===================== 01 · PORTADA ===================== -->
+    <!-- ===================== PORTADA ===================== -->
     <section class="portada" aria-labelledby="titulo-portada">
       <div class="contenedor">
-        <!-- ===== Cabecera HUD («Intelligence Interface») =====
-             Identidad de la edición e indicadores de señal. Los valores NO
-             son inventados: js/noticias.js los calcula a partir de los JSON
-             y js/actualidad.js actualiza el estado de la API externa. -->
-        <div class="hud">
-          <div>
-            <span class="hud__codigo"><span class="punto-vivo" aria-hidden="true"></span>AI PULSE // INTELLIGENCE FEED</span>
-            <h1 class="hud__titulo" id="titulo-portada">El pulso mundial de la <span>inteligencia artificial</span></h1>
-          </div>
-          <ul class="indicadores" aria-label="Indicadores de la edición">
-            <li class="indicador"><span class="indicador__valor" id="ind-noticias">–</span><span class="indicador__etiqueta">Noticias verificadas</span></li>
-            <li class="indicador"><span class="indicador__valor" id="ind-fuentes">–</span><span class="indicador__etiqueta">Organizaciones fuente</span></li>
-            <li class="indicador"><span class="indicador__valor" id="ind-verificacion">–</span><span class="indicador__etiqueta">Última verificación</span></li>
-            <li class="indicador"><span class="indicador__valor" id="ind-comunidad">–</span><span class="indicador__etiqueta"><span class="led" id="led-comunidad" aria-hidden="true"></span>API comunidad</span></li>
-          </ul>
-        </div>
+        <h1 class="solo-lector" id="titulo-portada">AI PULSE: noticias de inteligencia artificial</h1>
         <div class="portada__rejilla">
           <!-- Noticia principal de gran formato (contenedor dinámico) -->
           <div class="portada__principal" id="portada-principal">
@@ -202,12 +184,11 @@
       </div>
     </section>
 
-    <!-- ===================== 02 · EXPLORADOR DE NOTICIAS ===================== -->
+    <!-- ===================== EXPLORADOR DE NOTICIAS ===================== -->
     <section class="seccion seccion--banda" id="explorador" aria-labelledby="titulo-explorador">
       <div class="contenedor">
         <div class="seccion__cabecera">
           <div>
-            <span class="antetitulo"><span class="seccion__numero">02</span> — Smart Search</span>
             <h2 class="seccion__titulo" id="titulo-explorador">Explorador de noticias</h2>
             <p class="seccion__descripcion">Busca por titular, fuente, categoría o palabra clave y combina los filtros. Los resultados se actualizan mientras escribes.</p>
           </div>
@@ -268,12 +249,11 @@
       </div>
     </section>
 
-    <!-- ===================== 03 · INVESTIGACIÓN DESTACADA ===================== -->
+    <!-- ===================== INVESTIGACIÓN DESTACADA ===================== -->
     <section class="seccion" id="investigacion" aria-labelledby="titulo-investigacion">
       <div class="contenedor">
         <div class="seccion__cabecera">
           <div>
-            <span class="antetitulo"><span class="seccion__numero">03</span> — Ciencia</span>
             <h2 class="seccion__titulo" id="titulo-investigacion">Investigación destacada</h2>
             <p class="seccion__descripcion">Avances científicos, artículos y preprints. Indicamos siempre si un trabajo aún no ha sido revisado por pares.</p>
           </div>
@@ -288,12 +268,11 @@
       </div>
     </section>
 
-    <!-- ===================== 04 · MODEL TRACKER (AVANCE) ===================== -->
+    <!-- ===================== MODEL TRACKER (AVANCE) ===================== -->
     <section class="seccion seccion--banda" id="tracker-avance" aria-labelledby="titulo-tracker">
       <div class="contenedor">
         <div class="seccion__cabecera">
           <div>
-            <span class="antetitulo"><span class="seccion__numero">04</span> — Model Tracker</span>
             <h2 class="seccion__titulo" id="titulo-tracker">Últimos modelos lanzados</h2>
             <p class="seccion__descripcion">Seguimiento de los lanzamientos más recientes con su organización, fecha y un dato verificable.</p>
           </div>
@@ -318,39 +297,27 @@
       </div>
     </section>
 
-    <!-- ===================== 05 · AI RADAR (ACCESO) ===================== -->
+    <!-- ===================== AI RADAR (ACCESO) ===================== -->
     <section class="seccion" aria-labelledby="titulo-radar">
       <div class="contenedor">
         <div class="radar-acceso">
-          <div>
-            <span class="antetitulo"><span class="seccion__numero">05</span> — AI Radar</span>
-            <h2 id="titulo-radar">El mapa mundial de la IA</h2>
-            <p class="seccion__descripcion">Empresas, centros de investigación, instituciones y acontecimientos de esta edición, situados en un mapa interactivo.</p>
-            <!-- Cifras calculadas desde data/ubicaciones.json -->
-            <div class="radar-acceso__cifras">
-              <div class="cifra"><span class="cifra__valor" id="cifra-ubicaciones">–</span><span class="cifra__etiqueta">ubicaciones</span></div>
-              <div class="cifra"><span class="cifra__valor" id="cifra-paises">–</span><span class="cifra__etiqueta">países</span></div>
-              <div class="cifra"><span class="cifra__valor" id="cifra-empresas">–</span><span class="cifra__etiqueta">empresas</span></div>
-              <div class="cifra"><span class="cifra__valor" id="cifra-centros">–</span><span class="cifra__etiqueta">centros e instituciones</span></div>
-            </div>
-            <a class="boton" href="radar.html"><span class="icono" aria-hidden="true">map</span> Explorar AI Radar</a>
-          </div>
-          <!-- Visual decorativo animado con CSS -->
-          <div class="radar-visual" aria-hidden="true">
-            <span class="radar-visual__punto" style="top: 30%; left: 62%;"></span>
-            <span class="radar-visual__punto" style="top: 58%; left: 28%;"></span>
-            <span class="radar-visual__punto" style="top: 70%; left: 66%;"></span>
-          </div>
+          <h2 id="titulo-radar">El mapa mundial de la IA</h2>
+          <!-- Resumen con cifras calculadas desde data/ubicaciones.json (js/noticias.js) -->
+          <p class="radar-acceso__resumen" id="radar-resumen">
+            El mapa reúne <strong id="cifra-ubicaciones">–</strong> ubicaciones en <strong id="cifra-paises">–</strong> países:
+            <strong id="cifra-empresas">–</strong> empresas, <strong id="cifra-centros">–</strong> centros de investigación e instituciones
+            y los acontecimientos de esta edición.
+          </p>
+          <a class="boton" href="radar.html"><span class="icono" aria-hidden="true">map</span> Explorar AI Radar</a>
         </div>
       </div>
     </section>
 
-    <!-- ===================== 06 · CRONOLOGÍA RECIENTE ===================== -->
+    <!-- ===================== CRONOLOGÍA RECIENTE ===================== -->
     <section class="seccion seccion--banda" id="cronologia-reciente" aria-labelledby="titulo-cronologia">
       <div class="contenedor">
         <div class="seccion__cabecera">
           <div>
-            <span class="antetitulo"><span class="seccion__numero">06</span> — AI Timeline</span>
             <h2 class="seccion__titulo" id="titulo-cronologia">Cronología de la semana</h2>
             <p class="seccion__descripcion">Los últimos hitos, en orden. Desliza en horizontal para recorrerlos.</p>
           </div>
@@ -362,12 +329,11 @@
       </div>
     </section>
 
-    <!-- ===================== 07 · PULSO DE LA COMUNIDAD (API EXTERNA) ===================== -->
+    <!-- ===================== PULSO DE LA COMUNIDAD (API EXTERNA) ===================== -->
     <section class="seccion" id="comunidad" aria-labelledby="titulo-comunidad">
       <div class="contenedor">
         <div class="comunidad">
           <div class="comunidad__panel">
-            <span class="antetitulo"><span class="seccion__numero">07</span> — En directo</span>
             <h2 id="titulo-comunidad">Pulso de la comunidad</h2>
             <p class="seccion__descripcion">Enlaces sobre IA que comparte ahora mismo la comunidad de Hacker News. Proceden de una API externa y <strong>no han sido verificados</strong> por AI PULSE.</p>
             <!-- Estado de la consulta: hora de la última consulta correcta o error -->
@@ -392,12 +358,11 @@
       </div>
     </section>
 
-    <!-- ===================== 08 · FUENTES ORIGINALES ===================== -->
+    <!-- ===================== FUENTES ORIGINALES ===================== -->
     <section class="seccion seccion--banda" id="fuentes" aria-labelledby="titulo-fuentes">
       <div class="contenedor">
         <div class="seccion__cabecera">
           <div>
-            <span class="antetitulo"><span class="seccion__numero">08</span> — Transparencia</span>
             <h2 class="seccion__titulo" id="titulo-fuentes">Fuentes originales de esta edición</h2>
             <p class="seccion__descripcion">Cada noticia enlaza a su publicación original. Estas son las organizaciones consultadas.</p>
           </div>
@@ -446,11 +411,6 @@
             <li><a href="contacto.html#preguntas-frecuentes">Preguntas frecuentes</a></li>
           </ul>
         </div>
-      </div>
-      <!-- System Terminal: estado real de la edición (js/main.js rellena los valores) -->
-      <div class="terminal" aria-label="Estado del sistema">
-        <p><span class="terminal__prompt">AI&gt;</span>edición <strong class="fecha-edicion">13 de diciembre de 2026</strong> · fuente de datos <strong>data/noticias.json</strong></p>
-        <p><span class="terminal__prompt">AI&gt;</span><span id="terminal-estado">cargando módulos…</span><span class="terminal__cursor" aria-hidden="true"></span></p>
       </div>
       <div class="pie__inferior">
         <span>© 2026 AI PULSE · Proyecto académico de Ingeniería Web I · Universidad Alfonso X el Sabio</span>

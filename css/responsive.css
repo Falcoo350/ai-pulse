@@ -517,22 +517,19 @@
 
 /* ---------------------------------------------------------------------
    PREFERENCIA DE MOVIMIENTO REDUCIDO
-   Si el sistema operativo indica que el usuario prefiere menos
-   animaciones, se desactivan el ticker, el radar y las transiciones.
+   Si el sistema indica que el usuario prefiere menos movimiento, se
+   detienen las únicas animaciones continuas (brillo de los esqueletos de
+   carga e icono giratorio) y el desplazamiento suave. Los cambios de
+   estado siguen siendo visibles porque no dependen de la animación.
    --------------------------------------------------------------------- */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
   }
 
-  .ultima-hora__pista {
+  .esqueleto,
+  .icono-girando {
     animation: none;
-    overflow-x: auto;
   }
 }
 

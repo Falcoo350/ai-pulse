@@ -73,10 +73,10 @@
       "<div>" + AIPulse.escaparHTML(lugar.ciudad) + "</div>" +
       "<p>" + AIPulse.escaparHTML(lugar.descripcion) + "</p>";
     if (lugar.noticia) {
-      html += "<a href=\"" + AIPulse.urlNoticia(lugar.noticia) + "\">Leer la noticia relacionada →</a><br>";
+      html += "<a href=\"" + AIPulse.urlNoticia(lugar.noticia) + "\">Leer la noticia relacionada</a><br>";
     }
     if (AIPulse.esUrlSegura(lugar.url)) {
-      html += "<a href=\"" + AIPulse.escaparHTML(lugar.url) + "\" target=\"_blank\" rel=\"noopener noreferrer\">Web oficial ↗</a>";
+      html += "<a href=\"" + AIPulse.escaparHTML(lugar.url) + "\" target=\"_blank\" rel=\"noopener noreferrer\">Web oficial</a>";
     }
     return html;
   }
@@ -112,7 +112,7 @@
       $leyenda.append(
         $("<label>")
           .append($("<input>", { type: "checkbox", checked: true, value: tipo.id, "class": "filtro-tipo-radar" }))
-          .append($("<img>", { src: tipo.icono, alt: "", width: 16, height: 20 }))
+          .append($("<img>", { src: tipo.icono, alt: "" }).attr({ width: 16, height: 20 }))
           .append($("<span>").text(tipo.nombre))
       );
     });
@@ -140,7 +140,7 @@
       $lista.append(
         $("<li>", { "data-tipo": lugar.tipo }).append(
           $("<button>", { type: "button", "class": "ubicacion", "data-id": lugar.id, "data-lat": lugar.lat, "data-lon": lugar.lon })
-            .append($("<img>", { src: AIPulse.buscarPorId(datos.tipos, lugar.tipo).icono, alt: "", width: 20, height: 24 }))
+            .append($("<img>", { src: AIPulse.buscarPorId(datos.tipos, lugar.tipo).icono, alt: "" }).attr({ width: 20, height: 24 }))
             .append($("<span>")
               .append($("<span>", { "class": "ubicacion__nombre" }).text(lugar.nombre))
               .append($("<span>", { "class": "ubicacion__ciudad" }).text(lugar.ciudad + " · " + nombresTipo[lugar.tipo])))

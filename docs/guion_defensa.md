@@ -10,7 +10,7 @@ Duración orientativa: 8-10 minutos de demostración y 5 de preguntas. Conviene 
 
 ## 2. Recorrido por la web (3 min)
 
-1. **Portada:** barra con la fecha de la edición, logotipo propio, menú, franja de última hora (se puede pausar), noticia principal y composición asimétrica.
+1. **Portada:** barra con la fecha de la edición, logotipo propio, menú, franja de última hora (lista fija que se desplaza a mano), noticia principal y composición asimétrica.
 2. **Explorador:** escribir «gemini» o «regulación» (sin tilde también funciona), pulsar un chip y cambiar a la vista en lista. Señalar el contador de resultados.
 3. **Detalle:** abrir una noticia y enseñar que la URL cambia a `noticia.html?id=n008`. Mostrar los puntos clave, la ficha de verificación, el enlace a la fuente original, el modo enfoque y el tamaño de letra.
 4. **Mis noticias:** guardar una noticia, abrir el panel y recargar la página para demostrar que se conserva.

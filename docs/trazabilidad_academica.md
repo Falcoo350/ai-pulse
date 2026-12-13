@@ -53,13 +53,12 @@ Leyenda de la columna «Nivel»:
 | Cascada y orden de carga | Prioridades | responsive.css se carga el último | 02_IWI_2.pdf | 11 | Ejemplo |
 | Paleta de marca | Colores hexadecimales y `rgba()` | `#080B12`, `rgba(0, 229, 255, 0.25)` | 02_IWI_2.pdf | 14-16 | Ejemplo |
 | Microinteracciones | `transition`, `transform: translateY()` en `:hover` | Botones y tarjetas | 02_IWI_2.pdf | 16 | Ejemplo |
-| Fondos y degradados | `background`, `background-image`, `background-size` | Cabeceras de página, radar | 02_IWI_2.pdf | 17-18 | Ejemplo |
+| Fondos | `background`, `background-color`, `background-size` | Bandas alternas, esqueletos de carga | 02_IWI_2.pdf | 17-18 | Ejemplo |
 | Bordes y modelo de caja | `border`, `padding`, `margin`, `box-sizing` | Todos los componentes | 02_IWI_2.pdf | 20-24 | Ejemplo |
 | Texto | `text-transform`, `letter-spacing`, `line-height` | Antetítulos y cuerpo | 02_IWI_2.pdf | 26-28 | Ejemplo |
 | Tipografía | Familias genéricas, `font-weight`, `font-size` | Sistema tipográfico | 02_IWI_2.pdf | 29-31 | Ejemplo |
-| Fuentes de Google | `<link>` a Google Fonts + `font-family` | Fraunces, Inter, JetBrains Mono | 02_IWI_2.pdf | 32-36 | Ejemplo |
+| Fuentes de Google | `<link>` a Google Fonts + `font-family` | Source Serif 4, IBM Plex Sans | 02_IWI_2.pdf | 32-36 | Ejemplo |
 | Fuente de iconos | Material Symbols | Clase `.icono` | 02_IWI_2.pdf | 37-39 | Ejemplo |
-| Rejilla técnica, halos y escuadras HUD | Varios `background-image` con `linear-gradient` / `radial-gradient`, `background-size`, `background-position` | `body`, `.tarjeta::after`, `.seccion__cabecera` | 02_IWI_2.pdf | 17-18 | Ejemplo (fondos) |
 | Estados de enlace | `:hover`, `:active` | Menú y titulares | 02_IWI_2.pdf | 42-43 | Ejemplo |
 | Listas y tablas | `list-style`, `border-collapse` | Listas, tabla del tracker | 02_IWI_2.pdf | 45-46 | Ejemplo |
 | Gráficos vectoriales | SVG en `<img>` | Logotipo, ilustraciones, marcadores | 02_IWI_2.pdf | 48-50 | Ejemplo |
@@ -69,11 +68,9 @@ Leyenda de la columna «Nivel»:
 | Diseño responsive | **Media queries** `max-width` / `min-width` | 1600, 1200, 1024, 768, 480 y 360 px | 02_IWI_2.pdf | 58-60 | Ejemplo |
 | Estilos de impresión | `@media print` | Imprimir una noticia | 02_IWI_2.pdf | 59 | Concepto |
 | Tema claro/oscuro | Variables CSS (`--fondo`, `var()`) | `:root` y `[data-tema="claro"]` | — | — | Complementaria: permite cambiar toda la paleta con un atributo |
-| Animaciones | `@keyframes` y `animation` | Ticker, radar, esqueletos de carga | — | — | Complementaria (CSS3); se desactivan con `prefers-reduced-motion` |
+| Animaciones | `@keyframes` y `animation` | Esqueletos de carga e icono de «Actualizar» | — | — | Complementaria (CSS3); se detienen con `prefers-reduced-motion` |
 | Imágenes recortadas sin deformar | `object-fit`, `aspect-ratio` | Tarjetas | — | — | Complementaria |
 | Cabecera fija | `position: sticky` | Cabecera y ficha lateral | — | — | Complementaria |
-| Superficies de vidrio | `backdrop-filter: blur()` con fondos `rgba()` | Tarjetas, cabecera, paneles | 02_IWI_2.pdf | 14-16 (`rgba`) | Complementaria (`backdrop-filter`) |
-| Capas decorativas | Pseudoelementos `::before` / `::after` con `content: ""` | Escuadras, foco de luz, órbita, líneas de escaneo | — | — | Complementaria |
 
 ## 4. JavaScript (03_IWI.pdf)
 
@@ -100,13 +97,11 @@ Leyenda de la columna «Nivel»:
 | Inclusión de la biblioteca | jQuery 4.0.0 (copia local) | `<script src="libs/jquery/jquery-4.0.0.min.js">` | 04_IWI.pdf | 7-9 | Ejemplo |
 | Carga dinámica de los JSON | jQuery | `$.ajax({ url, type, dataType, beforeSend, success, error, complete })` | 04_IWI.pdf | 11-12 | Ejemplo |
 | Generación de listas desde datos | jQuery | `$.each()`, `.empty()`, `.append()` | 04_IWI.pdf | 12 | Ejemplo |
+| Tamaño de las imágenes creadas | jQuery | `.attr({ width, height })` (no en el objeto de `$("<img>", {…})`, que los convierte en estilos en línea) | 04_IWI.pdf | 11, 15-16 (documentación enlazada) | Complementaria |
 | Inicio al cargar el DOM | jQuery | `$(function () { … })` | 04_IWI.pdf | 17 | Ejemplo |
 | Selección de elementos | jQuery | `$("#id")`, `$(".clase")`, `$("elemento")` | 04_IWI.pdf | 15 | Ejemplo |
 | Interacción del usuario | jQuery | `.on("click", …)` (equivale a `.click()`) | 04_IWI.pdf | 18, 26 | Ejemplo |
 | Efecto al pasar el ratón | jQuery | `.on("mouseenter")` / `.on("mouseleave")` en logotipo y noticia principal | 04_IWI.pdf | 18 | Ejemplo |
-| Foco de luz que sigue al cursor | jQuery | `.on("mousemove")` + `.offset()` + `.css({"--x": …})` | 04_IWI.pdf | 16 (referencia de eventos), 27 (`.css`) | Concepto |
-| Aparición progresiva al desplazarse | jQuery | evento `scroll`, `.offset().top`, `.addClass("visible")` | 04_IWI.pdf | 16, 27 | Concepto |
-| Indicadores reales de la cabecera | jQuery + JSON | `$.each` sobre las noticias y `.text()` | 04_IWI.pdf / 05_IWI.pdf | 12 / 10-12 | Ejemplo |
 | Cambio de contenido | jQuery | `.html()` en los estados de error | 04_IWI.pdf | 18 | Ejemplo |
 | Clases y estilos | jQuery | `.addClass()`, `.css()` (por ejemplo `.css("--cat", color)`) | 04_IWI.pdf | 27 | Ejemplo |
 | API externa | jQuery | `$.ajax` a Hacker News con `data` y `timeout` | 04_IWI.pdf | 11-12 | Ejemplo |

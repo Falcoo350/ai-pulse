@@ -47,7 +47,6 @@
    * @param {Object} noticia  Noticia de noticias.json.
    * @param {Object} [opciones] Opciones de presentación:
    *   - variante {string}  "grande", "horizontal" o "compacta".
-   *   - numero   {number}  Número de orden (solo variante compacta).
    *   - resumen  {boolean} Mostrar subtítulo (true por defecto).
    *   - busqueda {string}  Texto buscado, para resaltarlo en el titular.
    * @returns {jQuery} <article class="tarjeta">...</article>
@@ -60,7 +59,9 @@
 
     var $tarjeta = $("<article>", { "class": clases, "data-id": noticia.id });
 
-    // Imagen (no se usa en la variante compacta)
+    // Imagen (no se usa en la variante compacta). Ancho y alto se ponen con
+    // .attr(): en el objeto de $("<img>", {...}) jQuery los aplicaría con
+    // .width()/.height() como estilos en línea y anularían el CSS responsive.
     if (opciones.variante !== "compacta") {
       $tarjeta.append(
         $("<a>", { "class": "tarjeta__enlace-imagen", href: url, tabindex: "-1", "aria-hidden": "true" })
@@ -68,13 +69,8 @@
             "class": "tarjeta__imagen",
             src: noticia.imagen,
             alt: noticia.altImagen,
-            loading: "lazy",
-            width: 1200,
-            height: 675
-          }))
+            loading: "lazy" }).attr({ width: 1200, height: 675 }))
       );
-    } else if (opciones.numero) {
-      $tarjeta.append($("<span>", { "class": "tarjeta__numero", "aria-hidden": "true" }).text("0" + opciones.numero));
     }
 
     // Metadatos: categoría (con su color), tipo de fuente y "última hora"
@@ -132,60 +128,31 @@
   }
 
 
-  /**
-   * Rellena los indicadores de la cabecera HUD con datos REALES del JSON:
-   * número de noticias, organizaciones de origen distintas (sin contar los
-   * análisis propios) y la fecha de verificación más reciente.
-   * @param {Object} datos Objeto completo de noticias.json.
-   * @returns {void}
-   */
-  function pintarIndicadores(datos) {
-    var organizaciones = [];
-    var ultimaVerificacion = "";
-    $.each(datos.noticias, function (indice, noticia) {
-      if (noticia.tipoFuente !== "analisis" && organizaciones.indexOf(noticia.fuente) === -1) {
-        organizaciones.push(noticia.fuente);
-      }
-      if (noticia.fechaVerificacion > ultimaVerificacion) {   // Las fechas ISO se comparan como texto
-        ultimaVerificacion = noticia.fechaVerificacion;
-      }
-    });
-    $("#ind-noticias").text(datos.noticias.length);
-    $("#ind-fuentes").text(organizaciones.length);
-    $("#ind-verificacion").text(AIPulse.formatearFecha(ultimaVerificacion, "corta"));
-  }
-
-
   /* -------------------------------------------------------------------
      1. FRANJA DE ÚLTIMA HORA
      ------------------------------------------------------------------- */
 
   /**
-   * Rellena el ticker con las noticias marcadas como "ultimaHora".
-   * La lista se duplica para que la animación CSS sea continua.
+   * Rellena la franja de última hora con las noticias marcadas como
+   * "ultimaHora". Es una lista fija que se puede desplazar en horizontal:
+   * no se mueve sola, para que cada lector vaya a su ritmo.
    * @param {Object[]} noticias Noticias ordenadas por fecha.
    * @returns {void}
    */
   function pintarUltimaHora(noticias) {
     var $pista = $("#ticker-pista").empty();
-    var urgentes = $.grep(noticias, function (n) {
-      return n.ultimaHora;
+    $.each(noticias, function (indice, noticia) {
+      if (!noticia.ultimaHora) {
+        return;
+      }
+      $pista.append(
+        $("<li>", { "class": "ultima-hora__item" }).append(
+          $("<a>", { href: AIPulse.urlNoticia(noticia.id) })
+            .append($("<span>", { "class": "ultima-hora__hora" }).text(AIPulse.formatearFecha(noticia.fechaPublicacion, "corta")))
+            .append($("<span>").text(noticia.titular))
+        )
+      );
     });
-
-    // Dos vueltas: la segunda copia se oculta a los lectores de pantalla
-    for (var vuelta = 0; vuelta < 2; vuelta++) {
-      $.each(urgentes, function (indice, noticia) {
-        var $enlace = $("<a>", { href: AIPulse.urlNoticia(noticia.id) })
-          .append($("<span>", { "class": "ultima-hora__hora" }).text(AIPulse.formatearFecha(noticia.fechaPublicacion, "corta")))
-          .append($("<span>").text(noticia.titular));
-        var $item = $("<li>", { "class": "ultima-hora__item" }).append($enlace);
-        if (vuelta === 1) {
-          $item.attr("aria-hidden", "true");
-          $enlace.attr("tabindex", "-1");
-        }
-        $pista.append($item);
-      });
-    }
   }
 
 
@@ -212,10 +179,7 @@
     var url = AIPulse.urlNoticia(principal.id);
 
     var $principal = $("<article>", { "class": "principal", "data-id": principal.id })
-      .append($("<img>", { "class": "principal__imagen", src: principal.imagen, alt: principal.altImagen, width: 1200, height: 675 }))
-      // Código de registro: identificador y fecha de verificación reales de la noticia
-      .append($("<span>", { "class": "principal__registro" })
-        .text("ID " + principal.id.toUpperCase() + " // verificada " + AIPulse.formatearFecha(principal.fechaVerificacion, "corta")))
+      .append($("<img>", { "class": "principal__imagen", src: principal.imagen, alt: principal.altImagen}).attr({ width: 1200, height: 675 }))
       .append(
         $("<div>", { "class": "principal__contenido" })
           .append(
@@ -244,7 +208,7 @@
       if (indice === 0) {
         $lateral.append(AIPulse.crearTarjeta(noticia));
       } else {
-        $lateral.append(AIPulse.crearTarjeta(noticia, { variante: "compacta", numero: 2 }));
+        $lateral.append(AIPulse.crearTarjeta(noticia, { variante: "compacta" }));
       }
     });
 
@@ -256,7 +220,7 @@
       } else if (indice === 1) {
         $fila.append(AIPulse.crearTarjeta(noticia));
       } else {
-        $fila.append(AIPulse.crearTarjeta(noticia, { variante: "compacta", numero: 3 }));
+        $fila.append(AIPulse.crearTarjeta(noticia, { variante: "compacta" }));
       }
     });
 
@@ -279,7 +243,7 @@
    */
   function pintarChips() {
     var $chips = $("#chips-categorias").empty();
-    var opciones = [{ id: "todas", nombre: "Todas", color: "#8B95A5" }, { id: "ultima", nombre: "Última hora", color: "#FF365E" }]
+    var opciones = [{ id: "todas", nombre: "Todas", color: "#545454" }, { id: "ultima", nombre: "Última hora", color: "#C8102E" }]
       .concat(datosNoticias.categorias);
 
     $.each(opciones, function (indice, opcion) {
@@ -637,7 +601,6 @@
         return;
       }
 
-      pintarIndicadores(datos);
       pintarUltimaHora(noticias);
       pintarPortada(noticias);
       pintarChips();
@@ -672,18 +635,9 @@
     });
 
     AIPulse.cargarJSON("ubicaciones", pintarCifrasRadar, function () {
-      $(".radar-acceso__cifras").hide();
+      $("#radar-resumen").hide();
     });
 
-    // Botón de pausa del ticker (accesibilidad: detener el movimiento)
-    $("#pausar-ticker").on("click", function () {
-      var $pista = $("#ticker-pista");
-      $pista.toggleClass("pausada");
-      var pausado = $pista.hasClass("pausada");
-      $(this).attr("aria-pressed", String(pausado))
-        .attr("aria-label", pausado ? "Reanudar titulares" : "Pausar titulares")
-        .find(".icono").text(pausado ? "play_arrow" : "pause");
-    });
   });
 
 })(jQuery, window.AIPulse);
