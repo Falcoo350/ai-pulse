@@ -630,8 +630,8 @@
   function mostrarErrorNoticias(motivo) {
     var $error = AIPulse.crearEstado("error", "No se pudieron cargar las noticias",
       "Comprueba tu conexión o abre la web desde un servidor (Live Server o GitHub Pages). Detalle técnico: " + motivo + ".");
-    $("#portada-principal").empty().append($error);
-    $("#portada-lateral, #destacadas, #investigacion-principal, #investigacion-lista").empty();
+    $("#escaparate").empty().append($("<div>", { "class": "contenedor" }).append($error));
+    $("#destacadas, #investigacion-principal, #investigacion-lista").empty();
     $("#resultados").empty().append($error.clone());
     $("#ticker-pista").empty().append($("<li>", { "class": "ultima-hora__item" }).text("Noticias no disponibles en este momento."));
   }
