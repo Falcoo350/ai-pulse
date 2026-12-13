@@ -582,7 +582,7 @@
   position: relative;
 }
 
-.campo-busqueda .icono {
+.campo-busqueda > .icono {
   position: absolute;
   top: 50%;
   left: 16px;
@@ -608,13 +608,26 @@
   box-shadow: 0 0 0 4px rgba(0, 245, 255, 0.16);
 }
 
-/* Botón para borrar la búsqueda, colocado dentro del campo a la derecha */
+/* Botón para borrar la búsqueda, colocado dentro del campo a la derecha sin recuadro ni movimiento */
 .campo-busqueda__limpiar {
   position: absolute;
   top: 50%;
   right: 10px;
   transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--texto-2);
+  font-size: 0.85rem;
+  line-height: 34px;
+  text-align: center;
   display: none;
+}
+
+.campo-busqueda__limpiar:hover {
+  color: var(--texto);
 }
 
 /* Desplegables de tipo de fuente y de orden */
