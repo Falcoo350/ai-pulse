@@ -8,7 +8,7 @@ Construida solo con las tecnologías de la asignatura: **HTML5, CSS3 (Grid, Flex
 
 | Página | Contenido |
 |---|---|
-| `index.html` | Portada: franja de última hora, escaparate de las tres noticias principales (cambia al bajar), destacadas, explorador con búsqueda y filtros, investigación, avance del Model Tracker, acceso a AI Radar, cronología, «Pulso de la comunidad» (API de Hacker News) y fuentes |
+| `index.html` | Portada: franja de última hora, carrusel con las tres noticias principales (se desliza hacia los lados), destacadas, explorador con búsqueda y filtros, investigación, avance del Model Tracker, acceso a AI Radar, cronología, «Pulso de la comunidad» (API de Hacker News) y fuentes |
 | `noticia.html?id=n001` | Detalle de cualquier noticia, en una URL distinta del index: puntos clave, contexto, fuentes originales, relacionadas, modo enfoque, tamaño de texto e impresión |
 | `modelos.html` | Model Tracker (tabla filtrable y ordenable) y AI Timeline (cronología desplegable) |
 | `radar.html` | AI Radar: mapa interactivo de Leaflet con iconos propios, ventanas emergentes, filtros y listado alternativo |

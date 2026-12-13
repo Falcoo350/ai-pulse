@@ -70,8 +70,8 @@ Leyenda de la columna «Nivel»:
 | Tema claro/oscuro | Variables CSS (`--fondo`, `var()`) | `:root` y `[data-tema="claro"]` | — | — | Complementaria: permite cambiar toda la paleta con un atributo |
 | Animaciones | `@keyframes` y `animation` | Esqueletos de carga e icono de «Actualizar» | — | — | Complementaria (CSS3); se detienen con `prefers-reduced-motion` |
 | Imágenes recortadas sin deformar | `object-fit`, `aspect-ratio` | Tarjetas | — | — | Complementaria |
-| Cabecera fija | `position: sticky` | Cabecera, ficha lateral y marco del escaparate de portada | — | — | Complementaria |
-| Recorte del marco del escaparate | `clip-path: inset()` | El marco de la portada se abre a todo el ancho al bajar (valor calculado con jQuery) | — | — | Complementaria |
+| Cabecera fija | `position: sticky` | Cabecera y ficha lateral | — | — | Complementaria |
+| Carrusel de portada | Flexbox, `overflow: hidden`, `transform: translateX()` con `transition`, `touch-action: pan-y` y `clip-path: inset()` (apertura del marco al bajar) | `index.html`, sección 18.3 de `css/componentes.css` | — | — | Complementaria |
 | Contexto de apilamiento del mapa | `isolation: isolate` | Evita que las capas de Leaflet (z-index 400-1000) tapen la cabecera fija | — | — | Complementaria |
 | Lámina de las ilustraciones | Selector de atributo `img[src*="img/noticias/"]` y variables CSS | Fondo distinto según la sección (beis sobre papel, blanco en las bandas) | — | — | Complementaria |
 
@@ -105,7 +105,7 @@ Leyenda de la columna «Nivel»:
 | Selección de elementos | jQuery | `$("#id")`, `$(".clase")`, `$("elemento")` | 04_IWI.pdf | 15 | Ejemplo |
 | Interacción del usuario | jQuery | `.on("click", …)` (equivale a `.click()`) | 04_IWI.pdf | 18, 26 | Ejemplo |
 | Efecto al pasar el ratón | jQuery | `.on("mouseenter")` / `.on("mouseleave")` en el logotipo | 04_IWI.pdf | 18 | Ejemplo |
-| Escaparate de portada al bajar | jQuery | `$(window).on("scroll resize")`, `.scrollTop()`, `.offset()`, `.toggleClass()`, `.css()` y fundido con `.animate({ opacity })`; `requestAnimationFrame` limita el cálculo a uno por fotograma | 04_IWI.pdf | — | Ampliación |
+| Carrusel de portada | jQuery | `.on("click")` en flechas y botones, `.on("keydown")` para ← →, `.on("pointerdown pointerup")` para el gesto de deslizar, `.css("transform")`, `.toggleClass()`, `.attr()` (`aria-hidden`, `tabindex`); `$(window).on("scroll resize")` solo abre el marco, con `requestAnimationFrame` | 04_IWI.pdf | — | Ampliación |
 | Cambio de contenido | jQuery | `.html()` en los estados de error | 04_IWI.pdf | 18 | Ejemplo |
 | Clases y estilos | jQuery | `.addClass()`, `.css()` (por ejemplo `.css("--cat", color)`) | 04_IWI.pdf | 27 | Ejemplo |
 | API externa | jQuery | `$.ajax` a Hacker News con `data` y `timeout` | 04_IWI.pdf | 11-12 | Ejemplo |

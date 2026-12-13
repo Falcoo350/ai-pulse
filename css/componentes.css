@@ -2896,84 +2896,99 @@ img[src*="img/noticias/"] {
   letter-spacing: -0.035em;
 }
 
-/* 18.3 Escaparate: la pista mide tres pantallas (una por noticia) y el
-   marco interior se queda fijo con position: sticky mientras se recorre */
+/* 18.3 Escaparate: carrusel horizontal de las tres noticias principales.
+   El marco recorta (overflow: hidden) una pista en fila con Flexbox; cada
+   diapositiva mide el 100 % del marco y la pista se desplaza con
+   transform: translateX(), que anima la GPU sin recalcular la página */
 .escaparate {
   position: relative;
-  height: 300vh;
-}
-
-.escaparate__fijo {
-  position: sticky;
-  top: var(--alto-cabecera-total, 0px);           /* Valor calculado en js/noticias.js */
-  height: calc(100vh - var(--alto-cabecera-total, 0px));
-  padding-bottom: var(--esp-5);
 }
 
 /* El recorte lateral (clip-path) lo ajusta jQuery al bajar: el marco
    empieza alineado con la columna de texto y se abre a todo el ancho */
 .escaparate__marco {
   position: relative;
-  height: 100%;
   overflow: hidden;
+  height: clamp(30rem, 74vh, 46rem);
   background: var(--lamina);
   border-top: 3px solid var(--tinta);
 }
 
-.escaparate__laminas .esqueleto {
+.escaparate__pista {
+  display: flex;
+  height: 100%;
+  touch-action: pan-y;                      /* El gesto vertical sigue bajando la página */
+  cursor: grab;
+  transition: transform 0.6s cubic-bezier(0.22, 0.7, 0.2, 1);
+  will-change: transform;
+}
+
+.escaparate__pista:active {
+  cursor: grabbing;
+}
+
+.escaparate__pista > .esqueleto {
+  flex: 0 0 100%;
   height: 100%;
 }
 
-/* Ilustraciones apiladas: solo la activa es opaca. Se amplían para que el
-   motivo central asome alrededor de la ficha */
-.escaparate__lamina {
+.escaparate__diapositiva {
+  position: relative;
+  flex: 0 0 100%;
+  overflow: hidden;                         /* La ilustración ampliada no invade la diapositiva vecina */
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--esp-6) var(--esp-6) 5.5rem;
+}
+
+/* Ilustración de fondo, tenue: acompaña sin competir con el titular.
+   Se amplía para que el motivo asome alrededor de la ficha y, al
+   activarse, se acerca despacio (zoom de 1,75 a 1,6) */
+.escaparate__fondo {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   background: none;
-  opacity: 0;
-  transform: scale(1.55);
-  transition: opacity 0.7s ease, transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  opacity: 0.4;
+  filter: grayscale(0.3);
+  transform: scale(1.75);
+  transition: transform 1.6s ease-out;
+  pointer-events: none;
+  user-select: none;
 }
 
-.escaparate__lamina.activa {
-  opacity: 1;
-  transform: scale(1.45);
+.escaparate__diapositiva.activa .escaparate__fondo {
+  transform: scale(1.6);
 }
 
-/* Ficha central con la noticia activa: papel, filete de tinta y titular
-   con serifa, como un recuadro de portada */
+/* Ficha grande con la noticia: papel, filete de tinta y titular con serifa */
 .escaparate__ficha {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: min(34rem, 86%);
-  padding: var(--esp-5) var(--esp-6) var(--esp-4);
-  transform: translate(-50%, -50%);
+  position: relative;
+  width: min(54rem, 100%);
+  padding: var(--esp-6) var(--esp-7) var(--esp-6);
   background: var(--fondo);
   border: 1px solid var(--tinta);
   color: var(--texto);
-}
-
-.escaparate__ficha:empty {
-  display: none;
 }
 
 .escaparate__meta {
   display: flex;
   flex-wrap: wrap;
   gap: var(--esp-3);
-  margin-bottom: var(--esp-3);
-  font-size: 0.8rem;
+  margin-bottom: var(--esp-4);
+  font-size: 0.85rem;
   color: var(--texto-2);
 }
 
 .escaparate__titular {
   font-family: var(--fuente-titular);
-  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
-  line-height: 1.12;
+  font-size: clamp(1.75rem, 1rem + 2.6vw, 3.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
   text-wrap: balance;
 }
 
@@ -2984,44 +2999,76 @@ img[src*="img/noticias/"] {
 .escaparate__titular a:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
+  text-underline-offset: 5px;
+}
+
+.escaparate__resumen {
+  max-width: 60ch;
+  margin-top: var(--esp-4);
+  font-size: 1.08rem;
+  line-height: 1.55;
+  color: var(--texto-2);
 }
 
 .escaparate__fuente {
-  margin-top: var(--esp-3);
-  font-size: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  margin-top: var(--esp-5);
+  padding-top: var(--esp-4);
+  border-top: 1px solid var(--borde);
+  font-size: 0.88rem;
   color: var(--texto-2);
 }
 
-/* Botones numerados: indican la posición y permiten saltar con teclado */
+.escaparate__leer {
+  font-weight: 600;
+  color: var(--texto);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Controles bajo la ficha: flechas y botones numerados */
+.escaparate__controles {
+  position: absolute;
+  left: 50%;
+  bottom: var(--esp-5);
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+  transform: translateX(-50%);
+}
+
 .escaparate__pasos {
   display: flex;
   gap: var(--esp-2);
-  margin-top: var(--esp-4);
-  padding-top: var(--esp-3);
-  border-top: 1px solid var(--borde);
 }
 
-.escaparate__paso {
-  min-width: 2.25rem;
-  min-height: 2.25rem;
-  border: 1px solid var(--borde);
-  background: none;
-  color: var(--texto-2);
-  font: 600 0.85rem var(--fuente-texto);
+.escaparate__paso,
+.escaparate__flecha {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  border: 1px solid var(--tinta);
+  background: var(--fondo);
+  color: var(--texto);
+  font: 600 0.9rem var(--fuente-texto);
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  transition: background-color var(--transicion), color var(--transicion), border-color var(--transicion);
+  transition: background-color var(--transicion), color var(--transicion);
 }
 
-.escaparate__paso:hover {
-  border-color: var(--tinta);
-  color: var(--texto);
+.escaparate__flecha {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
+.escaparate__paso:hover,
+.escaparate__flecha:hover,
 .escaparate__paso.activo {
   background: var(--tinta);
-  border-color: var(--tinta);
   color: var(--fondo);
 }
 
@@ -3035,36 +3082,30 @@ img[src*="img/noticias/"] {
     margin: var(--esp-6) 0 var(--esp-5);
   }
 
-  /* En móvil la pista es más corta: cada noticia ocupa menos recorrido */
-  .escaparate {
-    height: 240vh;
+  .escaparate__marco {
+    height: auto;
+    min-height: 34rem;
+  }
+
+  .escaparate__diapositiva {
+    align-items: flex-end;
+    padding: var(--esp-7) var(--esp-4) 5rem;
   }
 
   .escaparate__ficha {
-    top: auto;
-    bottom: var(--esp-4);
-    width: calc(100% - 2 * var(--esp-4));
-    padding: var(--esp-4);
-    transform: translateX(-50%);
+    padding: var(--esp-5) var(--esp-4);
   }
 
-  /* En vertical, object-fit: cover ya recorta los lados: sin ampliación
-     extra y con el motivo desplazado hacia arriba, lejos de la ficha */
-  .escaparate__lamina {
-    transform: scale(1.1) translateY(-14%);
-  }
-
-  .escaparate__lamina.activa {
-    transform: scale(1) translateY(-14%);
+  .escaparate__resumen {
+    font-size: 1rem;
   }
 }
 
-/* Movimiento reducido: sin fundidos ni zoom (la noticia cambia igual) */
+/* Movimiento reducido: el carrusel cambia sin deslizamiento ni zoom */
 @media (prefers-reduced-motion: reduce) {
-  .escaparate__lamina,
-  .escaparate__lamina.activa {
+  .escaparate__pista,
+  .escaparate__fondo {
     transition: none;
-    transform: scale(1.45);
   }
 }
 

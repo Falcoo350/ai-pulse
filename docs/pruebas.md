@@ -36,7 +36,7 @@ Revisión visual (capturas en `docs/capturas/`):
 |---|---|
 | Menú móvil (botón, apertura con `slideToggle`, cierre con Escape) | Superado (390 px) |
 | Tarjetas y escaparate de portada en móvil, tableta y escritorio | Superado (360, 390, 480, 768, 1024, 1440 y 1920 px, sin desbordamiento horizontal) |
-| Escaparate: cambio de noticia al bajar y botones 1-2-3 | Superado: con el desplazamiento cambian ilustración, ficha y texto alternativo; el botón 3 lleva a la tercera noticia y deja el foco en él |
+| Carrusel de portada | Superado: el scroll vertical no cambia de noticia; sí cambian la flecha siguiente, el gesto horizontal (más de 50 px), las teclas ← → y los botones 1-2-3. Un gesto vertical no cambia de noticia. Las diapositivas ocultas tienen `aria-hidden` y sus enlaces salen del orden de tabulación |
 | Mapa al desplazar la página | Superado: el mapa ya no se superpone a la cabecera fija |
 | Tabla del Model Tracker convertida en tarjetas por debajo de 768 px | Superado |
 | Mapa y listado de AI Radar en una columna en móvil | Superado |
@@ -111,7 +111,8 @@ Revisión visual (capturas en `docs/capturas/`):
 8. **Imágenes con altura incorrecta (675 px).** La causa real era jQuery: al crear `$("<img>", { width: 1200, height: 675 })` usa los métodos `.width()` y `.height()` y deja esos valores como estilos en línea, que anulan el CSS. Ahora se asignan con `.attr({ width, height })` en los 6 puntos donde se crean imágenes.
 9. **Hallazgos del detector de diseño:** antetítulos sobre los titulares, numeración decorativa, bloque de cifras grandes, barras de color laterales, textos de menos de 11 px, flechas en caracteres Unicode, líneas de más de 80 caracteres y una franja de titulares en movimiento continuo. Todos corregidos.
 10. **El mapa pasaba por encima de la cabecera al desplazarse.** Las capas de Leaflet usan `z-index` de 400 a 1000 y competían con la cabecera fija (`z-index: 100`). Se resolvió con `isolation: isolate` en el contenedor del mapa, sin subir el `z-index` de la cabecera (habría tapado el panel «Mis noticias»).
-11. **Bucle al calcular la altura de la cabecera para el escaparate.** La primera versión guardaba la altura en `--alto-cabecera`, variable que ya usaba la propia cabecera como altura mínima: cada cálculo la hacía crecer. Se usa una variable nueva, `--alto-cabecera-total`.
+11. **Escaparate lento y desacompasado.** La primera versión cambiaba de noticia según el scroll, con una pista de tres pantallas fija con `position: sticky`: bajar la página costaba y la ilustración y la ficha cambiaban a destiempo. Se rehízo como carrusel horizontal: el scroll solo baja la página y cada noticia se mueve con su ilustración en la misma diapositiva (`transform: translateX()`).
+12. **La ilustración ampliada de una diapositiva tapaba la ficha de la vecina** durante el deslizamiento. Se corrigió con `overflow: hidden` en cada diapositiva.
 
 ## 7. Pendiente de comprobar
 

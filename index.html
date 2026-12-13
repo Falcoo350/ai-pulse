@@ -168,19 +168,26 @@
         </h1>
       </div>
 
-      <!-- ESCAPARATE: las tres noticias principales en una sola lámina.
-           Al bajar, la ilustración y la ficha central cambian de noticia
-           (js/noticias.js, función actualizarEscaparate). La pista es alta y
-           el marco se queda fijo con position: sticky mientras se recorre. -->
-      <div class="escaparate" id="escaparate">
-        <div class="escaparate__fijo">
-          <div class="escaparate__marco" id="escaparate-marco">
-            <!-- Ilustraciones apiladas (contenedor dinámico) -->
-            <div class="escaparate__laminas" id="escaparate-laminas">
-              <div class="esqueleto esqueleto--principal" aria-hidden="true"></div>
-            </div>
-            <!-- Ficha central con la noticia activa (contenedor dinámico) -->
-            <div class="escaparate__ficha" id="escaparate-ficha" aria-live="polite"></div>
+      <!-- ESCAPARATE: carrusel horizontal con las tres noticias principales.
+           Se cambia de noticia deslizando hacia los lados (gesto táctil o
+           arrastre con el ratón), con las flechas o con los botones 1-2-3;
+           el scroll vertical solo baja la página. Al llegar arriba, el marco
+           se abre hasta ocupar todo el ancho (js/noticias.js). -->
+      <div class="escaparate" id="escaparate" role="region" aria-roledescription="carrusel" aria-label="Noticias principales">
+        <div class="escaparate__marco" id="escaparate-marco">
+          <!-- Pista con una diapositiva por noticia (contenedor dinámico) -->
+          <div class="escaparate__pista" id="escaparate-pista" aria-live="polite">
+            <div class="esqueleto esqueleto--principal" aria-hidden="true"></div>
+          </div>
+          <!-- Controles: anterior, posición y siguiente -->
+          <div class="escaparate__controles">
+            <button class="escaparate__flecha" id="escaparate-anterior" type="button" aria-label="Noticia anterior">
+              <span class="icono" aria-hidden="true">arrow_back</span>
+            </button>
+            <div class="escaparate__pasos" id="escaparate-pasos" role="group" aria-label="Elegir noticia principal"></div>
+            <button class="escaparate__flecha" id="escaparate-siguiente" type="button" aria-label="Noticia siguiente">
+              <span class="icono" aria-hidden="true">arrow_forward</span>
+            </button>
           </div>
         </div>
       </div>

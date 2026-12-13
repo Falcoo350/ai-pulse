@@ -10,7 +10,7 @@ Duración orientativa: 8-10 minutos de demostración y 5 de preguntas. Conviene 
 
 ## 2. Recorrido por la web (3 min)
 
-1. **Portada:** barra con la fecha de la edición, logotipo propio, menú, franja de última hora (lista fija que se desplaza a mano) y un escaparate con las tres noticias principales: al bajar, la ilustración y la ficha central cambian de noticia (`position: sticky`, evento `scroll` de jQuery y `.animate()`). Debajo, destacadas en composición asimétrica.
+1. **Portada:** barra con la fecha de la edición, logotipo propio, menú, franja de última hora (lista fija que se desplaza a mano) y un carrusel con las tres noticias principales: se cambia de noticia deslizando hacia los lados (gesto táctil o arrastre), con las flechas, con las teclas ← → o con los botones 1-2-3; el scroll vertical solo baja la página. Al llegar arriba, el marco se abre a todo el ancho (`clip-path` calculado con jQuery). Debajo, destacadas en composición asimétrica.
 2. **Explorador:** escribir «gemini» o «regulación» (sin tilde también funciona), pulsar un chip y cambiar a la vista en lista. Señalar el contador de resultados.
 3. **Detalle:** abrir una noticia y enseñar que la URL cambia a `noticia.html?id=n008`. Mostrar los puntos clave, la ficha de verificación, el enlace a la fuente original, el modo enfoque y el tamaño de letra.
 4. **Mis noticias:** guardar una noticia, abrir el panel y recargar la página para demostrar que se conserva.
