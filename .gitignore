@@ -1,0 +1,4 @@
+# Archivos que no forman parte de la web publicada
+*.zip
+Thumbs.db
+.DS_Store

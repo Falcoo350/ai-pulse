@@ -1,0 +1,566 @@
+/* =====================================================================
+   AI PULSE · responsive.css
+   ---------------------------------------------------------------------
+   Adaptaciones por dispositivo mediante Media Queries
+   (02_IWI_2.pdf, p. 57-61). Se carga en último lugar para que, por el
+   efecto cascada, estas reglas sobrescriban a las generales.
+
+   Puntos de ruptura (breakpoints) basados en los rangos orientativos
+   de clase (02_IWI_2.pdf, p. 60):
+     · ≥ 1600 px  Pantallas grandes y monitores de escritorio amplios
+     · ≤ 1200 px  Ordenadores portátiles y escritorios pequeños
+     · ≤ 1024 px  Tablets en horizontal y portátiles pequeños
+     · ≤ 768 px   Tablets en vertical
+     · ≤ 480 px   Móviles
+     · ≤ 360 px   Móviles estrechos
+   Además se incluyen ajustes para usuarios que prefieren menos
+   movimiento y una hoja para impresión.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   PANTALLAS GRANDES (≥ 1600 px): se amplía el ancho útil del contenedor
+   --------------------------------------------------------------------- */
+@media screen and (min-width: 1600px) {
+  :root {
+    --ancho-max: 1480px;
+  }
+
+  .principal {
+    min-height: 640px;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   PORTÁTILES (≤ 1200 px)
+   --------------------------------------------------------------------- */
+@media screen and (max-width: 1200px) {
+  .cabecera__interior {
+    gap: var(--esp-4);
+  }
+
+  .nav-principal__enlace {
+    padding: var(--esp-2);
+    font-size: 0.86rem;
+  }
+
+  .buscador-cabecera input {
+    width: 170px;
+  }
+
+  .buscador-cabecera input:focus {
+    width: 210px;
+  }
+
+  .pie__rejilla {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+
+  .pie__marca {
+    grid-column: 1 / -1;
+  }
+
+  .radar {
+    grid-template-columns: 1fr 320px;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   TABLETS EN HORIZONTAL (≤ 1024 px)
+   La navegación principal se transforma en un menú desplegable que
+   jQuery abre y cierra con slideToggle() (js/main.js).
+   --------------------------------------------------------------------- */
+@media screen and (max-width: 1024px) {
+  /* Botón hamburguesa visible */
+  .cabecera .boton-menu {
+    display: inline-flex;
+  }
+
+  /* Menú: panel bajo la cabecera, oculto hasta que se pulsa el botón */
+  .nav-principal {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - var(--alto-cabecera));
+    padding: var(--esp-4) var(--esp-6) var(--esp-6);
+    overflow-y: auto;
+    background: var(--fondo);
+    border-bottom: 1px solid var(--borde);
+    box-shadow: var(--sombra);
+  }
+
+  .nav-principal__lista {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--esp-1);
+  }
+
+  .nav-principal__enlace .icono {
+    display: inline-block;
+  }
+
+  .nav-principal__enlace {
+    width: 100%;
+    padding: var(--esp-3) var(--esp-4);
+    border-radius: var(--radio-pequeno);
+    font-size: 1rem;
+  }
+
+  /* Buscador dentro del menú móvil */
+  .nav-principal__buscador {
+    display: block !important;
+    margin-bottom: var(--esp-4);
+  }
+
+  .buscador-cabecera {
+    display: none;
+  }
+
+  /* Portada: la noticia principal ocupa todo el ancho y las laterales
+     pasan a una fila de dos columnas */
+  .portada__principal,
+  .portada__lateral {
+    grid-column: span 12;
+  }
+
+  .portada__lateral {
+    flex-direction: row;
+  }
+
+  .portada__lateral .tarjeta {
+    flex: 1 1 0;
+  }
+
+  .portada__lateral .tarjeta:not(.tarjeta--compacta) {
+    flex-direction: column;
+  }
+
+  .portada__lateral .tarjeta--horizontal .tarjeta__enlace-imagen {
+    flex: none;
+    aspect-ratio: 16 / 9;
+  }
+
+  .principal {
+    min-height: 480px;
+  }
+
+  .destacadas {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .destacadas > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  /* La destacada que ocupa todo el ancho usa una imagen más panorámica */
+  .destacadas > :first-child .tarjeta__enlace-imagen {
+    aspect-ratio: 21 / 9;
+  }
+
+  .investigacion,
+  .comunidad,
+  .contacto,
+  .radar-acceso {
+    grid-template-columns: 1fr;
+  }
+
+  .radar {
+    grid-template-columns: 1fr;
+  }
+
+  .mapa-contenedor {
+    height: 480px;
+  }
+
+  .lista-ubicaciones {
+    max-height: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .articulo__rejilla {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--esp-6);
+  }
+
+  .articulo__lateral {
+    position: static;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   TABLETS EN VERTICAL (≤ 768 px)
+   --------------------------------------------------------------------- */
+@media screen and (max-width: 768px) {
+  :root {
+    --alto-cabecera: 64px;
+  }
+
+  .contenedor {
+    padding: 0 var(--esp-5);
+  }
+
+  .nav-principal {
+    padding-left: var(--esp-5);
+    padding-right: var(--esp-5);
+  }
+
+  .seccion {
+    padding: var(--esp-7) 0;
+  }
+
+  .seccion__cabecera {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .barra-superior__fuentes {
+    display: none;
+  }
+
+  .portada {
+    padding-top: var(--esp-5);
+  }
+
+  .principal__contenido {
+    padding: var(--esp-6) var(--esp-5) var(--esp-5);
+  }
+
+  .portada__lateral {
+    flex-direction: column;
+  }
+
+  /* En columna, cada tarjeta lateral mide lo que su contenido */
+  .portada__lateral .tarjeta {
+    flex: 0 0 auto;
+  }
+
+  .destacadas {
+    grid-template-columns: 1fr;
+  }
+
+  /* Controles del explorador apilados */
+  .explorador__controles {
+    grid-template-columns: 1fr;
+  }
+
+  .explorador__selectores {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .selector {
+    width: 100%;
+  }
+
+  /* Los chips se desplazan en horizontal en lugar de ocupar varias filas */
+  .explorador__chips,
+  .tracker__chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: var(--esp-2);
+    scrollbar-width: thin;
+  }
+
+  .rejilla-noticias.vista-lista .tarjeta {
+    flex-direction: column;
+  }
+
+  .rejilla-noticias.vista-lista .tarjeta__enlace-imagen {
+    flex: none;
+    aspect-ratio: 16 / 9;
+  }
+
+  .comunidad__lista {
+    grid-template-columns: 1fr;
+  }
+
+  .radar-acceso {
+    padding: var(--esp-5);
+  }
+
+  .lista-ubicaciones {
+    grid-template-columns: 1fr;
+  }
+
+  .mapa-contenedor {
+    height: 420px;
+  }
+
+  /* Tabla de modelos convertida en tarjetas: cada celda muestra su
+     etiqueta mediante el atributo data-etiqueta y ::before */
+  .tabla-modelos thead {
+    display: none;
+  }
+
+  .tabla-modelos,
+  .tabla-modelos tbody,
+  .tabla-modelos tr,
+  .tabla-modelos td {
+    display: block;
+    width: 100%;
+  }
+
+  /* La nota de la tabla ocupa todo el ancho en el modo tarjetas */
+  .tabla-modelos caption {
+    display: block;
+    width: 100%;
+  }
+
+  .tabla-modelos tr {
+    padding: var(--esp-3) 0;
+    border-bottom: 1px solid var(--borde);
+  }
+
+  .tabla-modelos td {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    gap: var(--esp-3);
+    padding: var(--esp-2) var(--esp-4);
+    border: 0;
+  }
+
+  .tabla-modelos td::before {
+    content: attr(data-etiqueta);
+    font-family: var(--fuente-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--texto-3);
+  }
+
+  .evento__boton {
+    grid-template-columns: 1fr auto;
+  }
+
+  .evento__fecha {
+    grid-column: 1 / -1;
+  }
+
+  .pie__rejilla {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .articulo__subtitulo {
+    font-size: 1.08rem;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   MÓVILES (≤ 480 px)
+   --------------------------------------------------------------------- */
+@media screen and (max-width: 480px) {
+  .contenedor {
+    padding: 0 var(--esp-4);
+  }
+
+  .nav-principal {
+    padding-left: var(--esp-4);
+    padding-right: var(--esp-4);
+  }
+
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  .barra-superior__interior {
+    min-height: 36px;
+  }
+
+  .barra-superior__actualizacion {
+    display: none;
+  }
+
+  /* La fecha de edición cabe en una sola línea junto al botón de tema */
+  .barra-superior {
+    font-size: 0.68rem;
+  }
+
+  .barra-superior__edicion {
+    flex-wrap: nowrap;
+    gap: var(--esp-2);
+  }
+
+  .logo__simbolo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .logo__nombre {
+    font-size: 1.15rem;
+  }
+
+  .ultima-hora__etiqueta {
+    padding: 0 var(--esp-3);
+  }
+
+  .ultima-hora__etiqueta-texto {
+    display: none;
+  }
+
+  .principal {
+    min-height: 440px;
+  }
+
+  .principal__titulo {
+    font-size: 1.65rem;
+  }
+
+  .principal__resumen {
+    font-size: 0.95rem;
+  }
+
+  .tarjeta__cuerpo {
+    padding: var(--esp-4);
+  }
+
+  .tarjeta--horizontal {
+    flex-direction: column;
+  }
+
+  .tarjeta--horizontal .tarjeta__enlace-imagen {
+    flex: none;
+    aspect-ratio: 16 / 9;
+  }
+
+  .explorador__selectores {
+    grid-template-columns: 1fr;
+  }
+
+  .explorador__resumen {
+    flex-wrap: wrap;
+  }
+
+  .radar-acceso__cifras {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cifra__valor {
+    font-size: 1.6rem;
+  }
+
+  .formulario {
+    padding: var(--esp-5);
+  }
+
+  .formulario__rejilla {
+    grid-template-columns: 1fr;
+  }
+
+  .navegacion-noticias {
+    grid-template-columns: 1fr;
+  }
+
+  .navegacion-noticias .siguiente {
+    text-align: left;
+  }
+
+  .articulo__cuerpo {
+    --tam-texto: 1.05rem;
+  }
+
+  .articulo__meta {
+    gap: var(--esp-2) var(--esp-4);
+  }
+
+  .item-guardado {
+    grid-template-columns: 56px 1fr auto;
+  }
+
+  .item-guardado img {
+    width: 56px;
+    height: 40px;
+  }
+
+  .pie__rejilla {
+    grid-template-columns: 1fr;
+  }
+
+  .aviso-flotante {
+    left: var(--esp-4);
+    right: var(--esp-4);
+    transform: none;
+    white-space: normal;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   MÓVILES ESTRECHOS (≤ 360 px)
+   --------------------------------------------------------------------- */
+@media screen and (max-width: 360px) {
+  .logo__lema {
+    display: none;
+  }
+
+  .cabecera__acciones {
+    gap: var(--esp-1);
+  }
+
+  .boton-icono {
+    width: 38px;
+    height: 38px;
+  }
+
+  .tabla-modelos td {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   PREFERENCIA DE MOVIMIENTO REDUCIDO
+   Si el sistema operativo indica que el usuario prefiere menos
+   animaciones, se desactivan el ticker, el radar y las transiciones.
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .ultima-hora__pista {
+    animation: none;
+    overflow-x: auto;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   IMPRESIÓN (mediatype print, 02_IWI_2.pdf, p. 59)
+   Al imprimir una noticia solo se conserva el contenido principal.
+   --------------------------------------------------------------------- */
+@media print {
+  .barra-superior,
+  .cabecera,
+  .ultima-hora,
+  .pie,
+  .articulo__lateral,
+  .articulo__herramientas,
+  .navegacion-noticias,
+  .volver-arriba,
+  .progreso-lectura,
+  .panel-guardadas {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF;
+    color: #000000;
+  }
+
+  .articulo__rejilla {
+    grid-template-columns: 1fr;
+  }
+}

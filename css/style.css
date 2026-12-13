@@ -1,0 +1,745 @@
+/* =====================================================================
+   AI PULSE · style.css
+   ---------------------------------------------------------------------
+   Hoja de estilos BASE del proyecto. Contiene:
+     1. Variables de diseño (colores, tipografías, espaciados) para el
+        modo oscuro (por defecto) y el modo claro.
+     2. Reinicio y estilos generales de los elementos HTML.
+     3. Sistema tipográfico.
+     4. Estructura (layout) común: contenedor, secciones y cabeceras.
+     5. Cabecera del sitio, navegación y franja de última hora.
+     6. Pie de página.
+   Los componentes reutilizables (tarjetas, botones, formularios...) están
+   en componentes.css y las adaptaciones por dispositivo en responsive.css.
+   Orden de carga en el HTML: style.css > componentes.css > responsive.css,
+   de modo que el efecto cascada permite que las media queries
+   sobrescriban a las reglas generales (02_IWI_2.pdf, p. 11).
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. VARIABLES DE DISEÑO
+   Se definen como propiedades personalizadas de CSS en :root para poder
+   reutilizarlas en todo el proyecto y cambiar el tema (oscuro/claro)
+   modificando un único atributo del elemento <html> desde JavaScript.
+   --------------------------------------------------------------------- */
+:root {
+  /* Paleta de marca (modo oscuro por defecto) */
+  --fondo: #080B12;             /* Fondo principal */
+  --fondo-2: #111722;           /* Fondo secundario (bandas y secciones) */
+  --superficie: #171F2E;        /* Tarjetas y paneles */
+  --superficie-2: #1E2839;      /* Superficie elevada (hover, campos) */
+  --borde: #26324A;             /* Bordes y separadores */
+  --azul: #397BFF;              /* Azul eléctrico: acción principal */
+  --cian: #00E5FF;              /* Cian tecnológico: acentos y datos */
+  --violeta: #8B5CF6;           /* Violeta: ética y regulación */
+  --rojo: #FF4057;              /* Última hora y errores */
+  --ambar: #F5B83D;             /* Avisos y empresas */
+  --verde: #2ED39A;             /* Éxito y herramientas */
+  --texto: #F5F7FA;             /* Texto principal */
+  --texto-2: #94A3B8;           /* Texto secundario */
+  --texto-3: #64748B;           /* Texto terciario (metadatos) */
+  --enlace: #6FA0FF;            /* Enlaces dentro del texto (contraste AA) */
+  --fondo-cabecera: rgba(8, 11, 18, 0.88); /* Cabecera translúcida */
+  --degradado-marca: linear-gradient(90deg, var(--azul), var(--cian));
+  --sombra: 0 18px 40px -18px rgba(0, 0, 0, 0.65);
+  --sombra-suave: 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+
+  /* Tipografías: titulares editoriales con serifa, interfaz sin serifa
+     y datos en monoespaciada (familias genéricas de 02_IWI_2.pdf, p. 29) */
+  --fuente-titular: "Fraunces", Georgia, "Times New Roman", serif;
+  --fuente-texto: "Inter", "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
+  --fuente-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+
+  /* Escala de espaciado (múltiplos de 4 px expresados en rem) */
+  --esp-1: 0.25rem;
+  --esp-2: 0.5rem;
+  --esp-3: 0.75rem;
+  --esp-4: 1rem;
+  --esp-5: 1.5rem;
+  --esp-6: 2rem;
+  --esp-7: 3rem;
+  --esp-8: 4.5rem;
+
+  /* Radios, anchos y transiciones comunes */
+  --radio: 14px;
+  --radio-pequeno: 8px;
+  --ancho-max: 1320px;
+  --transicion: 0.25s ease;
+  --alto-cabecera: 72px;
+}
+
+/* Tema claro: solo se redefinen las variables. Se activa cuando el
+   archivo js/preferencias.js añade data-tema="claro" a <html>. */
+[data-tema="claro"] {
+  --fondo: #F4F6F9;
+  --fondo-2: #E9EDF3;
+  --superficie: #FFFFFF;
+  --superficie-2: #F0F3F8;
+  --borde: #D5DCE6;
+  --azul: #2563EB;
+  --cian: #0891B2;
+  --violeta: #7C3AED;
+  --rojo: #E11D48;
+  --ambar: #B45309;
+  --verde: #047857;
+  --texto: #0B1220;
+  --texto-2: #475569;
+  --texto-3: #64748B;
+  --enlace: #1D4ED8;
+  --fondo-cabecera: rgba(244, 246, 249, 0.9);
+  --sombra: 0 18px 40px -22px rgba(15, 23, 42, 0.35);
+  --sombra-suave: 0 8px 20px -14px rgba(15, 23, 42, 0.3);
+}
+
+
+/* ---------------------------------------------------------------------
+   2. REINICIO Y ESTILOS GENERALES
+   box-sizing: border-box hace que padding y border se incluyan dentro
+   del ancho declarado (modelo de caja, 02_IWI_2.pdf, p. 23-24), lo que
+   facilita calcular columnas en Grid y Flexbox.
+   --------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;                 /* Desplazamiento suave en anclas */
+  scroll-padding-top: calc(var(--alto-cabecera) + 16px); /* Evita que la cabecera fija tape el destino */
+  -webkit-text-size-adjust: 100%;          /* Evita que Safari en iOS agrande el texto al girar */
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--fondo);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;                      /* Impide desplazamiento horizontal involuntario */
+  transition: background-color var(--transicion), color var(--transicion);
+}
+
+/* Las imágenes nunca desbordan su contenedor (imágenes adaptables) */
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Los controles de formulario heredan la tipografía del documento */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* Enlaces: estados :link/:visited/:hover/:active en el orden
+   recomendado (02_IWI_2.pdf, p. 43) */
+a {
+  color: var(--enlace);
+  text-decoration: none;
+  transition: color var(--transicion);
+}
+
+a:hover {
+  color: var(--cian);
+}
+
+/* Indicador de foco visible para la navegación con teclado */
+:focus-visible {
+  outline: 3px solid var(--cian);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--azul);
+  color: #FFFFFF;
+}
+
+/* Enlace para saltar al contenido: oculto hasta recibir el foco */
+.saltar-contenido {
+  position: absolute;
+  left: var(--esp-4);
+  top: -100px;
+  z-index: 1000;
+  padding: var(--esp-3) var(--esp-4);
+  background: var(--azul);
+  color: #FFFFFF;
+  border-radius: var(--radio-pequeno);
+  font-weight: 600;
+}
+
+.saltar-contenido:focus {
+  top: var(--esp-4);
+  color: #FFFFFF;
+}
+
+/* Texto solo para lectores de pantalla (accesibilidad) */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Iconos de Material Symbols (fuente de iconos vista en 02_IWI_2.pdf,
+   p. 39). El ancho fijo y overflow: hidden evitan que, si la fuente no
+   carga, el nombre del icono se muestre como texto largo. */
+.icono {
+  font-family: "Material Symbols Outlined";
+  font-weight: normal;
+  font-style: normal;
+  font-size: 1.25em;
+  line-height: 1;
+  display: inline-block;
+  width: 1em;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: middle;
+  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  /* Las ligaduras del icono no funcionan con mayúsculas ni con espaciado
+     entre letras heredados de elementos como .antetitulo */
+  letter-spacing: normal;
+  text-transform: none;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+
+/* ---------------------------------------------------------------------
+   3. SISTEMA TIPOGRÁFICO
+   --------------------------------------------------------------------- */
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 var(--esp-3);
+  font-family: var(--fuente-titular);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  text-wrap: balance;                      /* Reparte mejor las líneas de los titulares */
+}
+
+h1 { font-size: clamp(2rem, 4.2vw, 3.6rem); }
+h2 { font-size: clamp(1.6rem, 2.8vw, 2.4rem); }
+h3 { font-size: 1.3rem; }
+h4 { font-size: 1.05rem; }
+
+p {
+  margin: 0 0 var(--esp-4);
+}
+
+/* Antetítulo en mayúsculas y monoespaciada: aporta el tono "tecnológico" */
+.antetitulo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+
+.texto-degradado {
+  background: var(--degradado-marca);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+
+/* ---------------------------------------------------------------------
+   4. ESTRUCTURA COMÚN
+   --------------------------------------------------------------------- */
+/* Contenedor centrado con ancho máximo: base de todas las secciones */
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: 0 var(--esp-6);
+}
+
+.seccion {
+  padding: var(--esp-8) 0;
+}
+
+/* Banda con fondo secundario para alternar el ritmo visual */
+.seccion--banda {
+  background-color: var(--fondo-2);
+  border-top: 1px solid var(--borde);
+  border-bottom: 1px solid var(--borde);
+}
+
+/* Cabecera de sección: número + título a la izquierda y acción a la
+   derecha, alineados con Flexbox (02_IWI_2.pdf, p. 56) */
+.seccion__cabecera {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--esp-5);
+  margin-bottom: var(--esp-6);
+  padding-bottom: var(--esp-4);
+  border-bottom: 1px solid var(--borde);
+}
+
+.seccion__titulo {
+  margin: var(--esp-2) 0 0;
+}
+
+.seccion__descripcion {
+  max-width: 60ch;
+  margin: var(--esp-2) 0 0;
+  color: var(--texto-2);
+}
+
+/* Número de sección "01 —" al estilo de las revistas tecnológicas */
+.seccion__numero {
+  color: var(--cian);
+}
+
+main {
+  display: block;
+  min-height: 60vh;
+}
+
+
+/* ---------------------------------------------------------------------
+   5. CABECERA DEL SITIO
+   --------------------------------------------------------------------- */
+/* 5.1 Barra superior con fecha de edición y conmutador de tema */
+.barra-superior {
+  background: var(--fondo);
+  border-bottom: 1px solid var(--borde);
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+  color: var(--texto-2);
+}
+
+.barra-superior__interior {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  min-height: 40px;
+}
+
+.barra-superior__edicion {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-4);
+  flex-wrap: wrap;
+}
+
+.barra-superior__edicion strong {
+  color: var(--texto);
+  font-weight: 500;
+}
+
+.barra-superior__acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+}
+
+/* Punto rojo parpadeante que indica "edición en curso" */
+.punto-vivo {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--rojo);
+  box-shadow: 0 0 0 0 rgba(255, 64, 87, 0.6);
+  animation: latido 2s infinite;
+}
+
+@keyframes latido {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 64, 87, 0.55); }
+  70%  { box-shadow: 0 0 0 8px rgba(255, 64, 87, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 64, 87, 0); }
+}
+
+/* 5.2 Cabecera principal: fija en la parte superior al hacer scroll */
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--fondo-cabecera);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--borde);
+  transition: box-shadow var(--transicion);
+}
+
+/* Clase añadida con jQuery al desplazarse: sombra para separar del contenido */
+.cabecera.cabecera--desplazada {
+  box-shadow: var(--sombra-suave);
+}
+
+.cabecera__interior {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-5);
+  min-height: var(--alto-cabecera);
+}
+
+/* Logotipo: símbolo SVG + logotipo tipográfico */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-3);
+  color: var(--texto);
+  flex-shrink: 0;
+}
+
+.logo:hover {
+  color: var(--texto);
+}
+
+.logo__simbolo {
+  width: 40px;
+  height: 40px;
+  transition: transform var(--transicion);
+}
+
+.logo:hover .logo__simbolo {
+  transform: rotate(-6deg) scale(1.05);     /* Microinteracción del logotipo */
+}
+
+.logo__texto {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo__nombre {
+  font-family: var(--fuente-texto);
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+}
+
+.logo__nombre span {
+  background: var(--degradado-marca);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo__lema {
+  margin-top: 4px;
+  font-family: var(--fuente-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  color: var(--texto-2);
+  text-transform: uppercase;
+}
+
+/* 5.3 Navegación principal */
+.nav-principal {
+  flex: 1;
+}
+
+.nav-principal__lista {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-principal__enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--esp-2) var(--esp-3);
+  border-radius: 999px;
+  color: var(--texto-2);
+  font-size: 0.92rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: color var(--transicion), background-color var(--transicion);
+}
+
+.nav-principal__enlace:hover,
+.nav-principal__enlace.activo {
+  color: var(--texto);
+  background: var(--superficie);
+}
+
+.nav-principal__enlace.activo {
+  box-shadow: inset 0 0 0 1px var(--borde);
+}
+
+/* Buscador incluido dentro del menú: solo se muestra en el menú móvil
+   (responsive.css lo hace visible por debajo de 1024 px) */
+.nav-principal__buscador {
+  display: none;
+}
+
+.nav-principal__buscador input {
+  width: 100%;
+}
+
+/* 5.4 Buscador de la cabecera y acciones (Mis noticias, menú) */
+.cabecera__acciones {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin-left: auto;
+}
+
+.buscador-cabecera {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.buscador-cabecera .icono {
+  position: absolute;
+  left: 12px;
+  color: var(--texto-2);
+  pointer-events: none;
+}
+
+.buscador-cabecera input {
+  width: 220px;
+  height: 42px;
+  padding: 0 var(--esp-4) 0 40px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  transition: width var(--transicion), border-color var(--transicion);
+}
+
+.buscador-cabecera input:focus {
+  width: 280px;
+  border-color: var(--azul);
+  outline: none;
+}
+
+/* 5.5 Barra de categorías (filtros rápidos de la portada) */
+.nav-categorias {
+  border-top: 1px solid var(--borde);
+}
+
+.nav-categorias__lista {
+  display: flex;
+  gap: var(--esp-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;                        /* En pantallas estrechas se desplaza en horizontal */
+  scrollbar-width: none;
+}
+
+.nav-categorias__lista::-webkit-scrollbar {
+  display: none;
+}
+
+.nav-categorias__enlace {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--esp-3) 0;
+  color: var(--texto-2);
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color var(--transicion), border-color var(--transicion);
+}
+
+.nav-categorias__enlace:hover,
+.nav-categorias__enlace.activo {
+  color: var(--texto);
+  border-bottom-color: var(--cian);
+}
+
+.nav-categorias__enlace--urgente {
+  color: var(--rojo);
+}
+
+/* Botón de menú (hamburguesa): oculto en escritorio, visible en móvil */
+.cabecera .boton-menu {
+  display: none;
+}
+
+/* 5.6 Franja de última hora (ticker) */
+.ultima-hora {
+  display: flex;
+  align-items: stretch;
+  background: var(--fondo-2);
+  border-bottom: 1px solid var(--borde);
+  overflow: hidden;
+}
+
+.ultima-hora__etiqueta {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  padding: 0 var(--esp-5);
+  background: var(--rojo);
+  color: #FFFFFF;
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.ultima-hora__ventana {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  /* Difumina los extremos para que los titulares entren y salgan suavemente */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+/* La pista contiene los titulares duplicados y se desplaza con una
+   animación CSS infinita; al pasar el ratón se detiene para poder leer */
+.ultima-hora__pista {
+  display: flex;
+  gap: var(--esp-7);
+  width: max-content;
+  margin: 0;
+  padding: var(--esp-3) 0;
+  list-style: none;
+  animation: desplazar-ticker 60s linear infinite;
+}
+
+.ultima-hora:hover .ultima-hora__pista,
+.ultima-hora__pista.pausada {
+  animation-play-state: paused;
+}
+
+@keyframes desplazar-ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.ultima-hora__item a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-3);
+  color: var(--texto);
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.ultima-hora__item a:hover {
+  color: var(--cian);
+}
+
+.ultima-hora__hora {
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+  color: var(--rojo);
+}
+
+.ultima-hora__pausa {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--esp-4);
+  background: transparent;
+  border: 0;
+  border-left: 1px solid var(--borde);
+  color: var(--texto-2);
+}
+
+.ultima-hora__pausa:hover {
+  color: var(--texto);
+}
+
+
+/* ---------------------------------------------------------------------
+   6. PIE DE PÁGINA
+   Grid de cuatro columnas: marca, secciones, recursos y proyecto.
+   --------------------------------------------------------------------- */
+.pie {
+  margin-top: var(--esp-8);
+  padding: var(--esp-8) 0 var(--esp-6);
+  background: var(--fondo-2);
+  border-top: 1px solid var(--borde);
+  color: var(--texto-2);
+  font-size: 0.92rem;
+}
+
+.pie__rejilla {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  gap: var(--esp-6);
+}
+
+.pie__marca p {
+  max-width: 38ch;
+  margin-top: var(--esp-4);
+}
+
+.pie__titulo {
+  margin-bottom: var(--esp-4);
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto);
+}
+
+.pie__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pie__lista a {
+  color: var(--texto-2);
+}
+
+.pie__lista a:hover {
+  color: var(--texto);
+}
+
+.pie__inferior {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  flex-wrap: wrap;
+  margin-top: var(--esp-7);
+  padding-top: var(--esp-5);
+  border-top: 1px solid var(--borde);
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+}
+
+/* Los iconos del menú principal solo se muestran en el menú móvil
+   (responsive.css), para que la cabecera de escritorio no se desborde */
+.nav-principal__enlace .icono {
+  display: none;
+}

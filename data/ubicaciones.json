@@ -1,0 +1,29 @@
+{
+  "actualizado": "2026-12-13",
+  "nota": "Coordenadas aproximadas a nivel de sede, campus o recinto. Sirven para situar cada organización en el mapa, no como dirección postal.",
+  "tipos": [
+    { "id": "empresa", "nombre": "Empresas", "icono": "img/iconos/pin-empresa.svg" },
+    { "id": "investigacion", "nombre": "Centros de investigación", "icono": "img/iconos/pin-investigacion.svg" },
+    { "id": "institucion", "nombre": "Instituciones", "icono": "img/iconos/pin-institucion.svg" },
+    { "id": "evento", "nombre": "Acontecimientos", "icono": "img/iconos/pin-evento.svg" }
+  ],
+  "ubicaciones": [
+    { "id": "u01", "nombre": "OpenAI", "tipo": "empresa", "ciudad": "San Francisco (EE. UU.)", "lat": 37.7706, "lon": -122.3903, "descripcion": "Lanzó GPT-6.3 Astra el 11 de diciembre de 2026.", "noticia": "n001", "url": "https://openai.com/news/" },
+    { "id": "u02", "nombre": "Anthropic", "tipo": "empresa", "ciudad": "San Francisco (EE. UU.)", "lat": 37.7887, "lon": -122.3967, "descripcion": "Actualizó su evaluación de riesgos el 10 de diciembre de 2026.", "noticia": "n002", "url": "https://www.anthropic.com/news" },
+    { "id": "u03", "nombre": "Google", "tipo": "empresa", "ciudad": "Mountain View (EE. UU.)", "lat": 37.4220, "lon": -122.0841, "descripcion": "Presentó Gemini 4 Live y Gemini Transcribe 1.", "noticia": "n005", "url": "https://blog.google/" },
+    { "id": "u04", "nombre": "NVIDIA", "tipo": "empresa", "ciudad": "Santa Clara (EE. UU.)", "lat": 37.3707, "lon": -121.9638, "descripcion": "Llevó a NeurIPS 2026 una batería de modelos abiertos.", "noticia": "n012", "url": "https://blogs.nvidia.com/" },
+    { "id": "u05", "nombre": "Google DeepMind", "tipo": "investigacion", "ciudad": "Londres (Reino Unido)", "lat": 51.5333, "lon": -0.1259, "descripcion": "Publicó AlphaFold Kinome, CellGemma y los modelos CANOS.", "noticia": "n008", "url": "https://deepmind.google/discover/blog/" },
+    { "id": "u06", "nombre": "Francis Crick Institute", "tipo": "investigacion", "ciudad": "Londres (Reino Unido)", "lat": 51.5316, "lon": -0.1288, "descripcion": "Validó experimentalmente predicciones de AlphaFold Kinome.", "noticia": "n008", "url": "https://www.crick.ac.uk/" },
+    { "id": "u07", "nombre": "EMBL-EBI", "tipo": "investigacion", "ciudad": "Hinxton (Reino Unido)", "lat": 52.0797, "lon": 0.1868, "descripcion": "Aloja la AlphaFold Database, que incorpora las predicciones de AlphaFold Kinome.", "noticia": "n008", "url": "https://www.ebi.ac.uk/" },
+    { "id": "u08", "nombre": "Mistral AI", "tipo": "empresa", "ciudad": "París (Francia)", "lat": 48.8708, "lon": 2.3317, "descripcion": "Presentó Mistral Crash Dynamics el 3 de diciembre de 2026.", "noticia": "n011", "url": "https://mistral.ai/news" },
+    { "id": "u09", "nombre": "Hugging Face", "tipo": "empresa", "ciudad": "Nueva York (EE. UU.)", "lat": 40.7128, "lon": -74.0060, "descripcion": "Incorporó claves poscuánticas al acceso SSH de su plataforma.", "noticia": "n013", "url": "https://huggingface.co/blog" },
+    { "id": "u10", "nombre": "Comisión Europea", "tipo": "institucion", "ciudad": "Bruselas (Bélgica)", "lat": 50.8436, "lon": 4.3823, "descripcion": "Aplica desde el 2 de diciembre la prohibición de las aplicaciones de «nudificación».", "noticia": "n004", "url": "https://digital-strategy.ec.europa.eu/en/news" },
+    { "id": "u11", "nombre": "NIST", "tipo": "institucion", "ciudad": "Gaithersburg (EE. UU.)", "lat": 39.1336, "lon": -77.2167, "descripcion": "Responsable de los estándares de criptografía poscuántica, no afectados por las debilidades comunicadas el 5 de diciembre.", "noticia": "n003", "url": "https://www.nist.gov/" },
+    { "id": "u12", "nombre": "Lawrence Berkeley National Laboratory", "tipo": "investigacion", "ciudad": "Berkeley (EE. UU.)", "lat": 37.8762, "lon": -122.2475, "descripcion": "Codesarrolló con NVIDIA el modelo atmosférico STRATA.", "noticia": "n012", "url": "https://www.lbl.gov/" },
+    { "id": "u13", "nombre": "Pacific Northwest National Laboratory", "tipo": "investigacion", "ciudad": "Richland (EE. UU.)", "lat": 46.3480, "lon": -119.2780, "descripcion": "Codesarrolló con NVIDIA el modelo atmosférico STRATA.", "noticia": "n012", "url": "https://www.pnnl.gov/" },
+    { "id": "u14", "nombre": "NeurIPS 2026", "tipo": "evento", "ciudad": "Sídney (Australia)", "lat": -33.8752, "lon": 151.1988, "descripcion": "Conferencia de aprendizaje automático celebrada hasta el 12 de diciembre de 2026.", "noticia": "n012", "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/" },
+    { "id": "u15", "nombre": "AWS re:Invent 2026", "tipo": "evento", "ciudad": "Las Vegas (EE. UU.)", "lat": 36.1212, "lon": -115.1697, "descripcion": "Escenario de la ampliación de la alianza entre OpenAI y AWS, el 1 de diciembre de 2026.", "noticia": "n016", "url": "https://openai.com/index/openai-aws-reinvent-2026/" },
+    { "id": "u16", "nombre": "Mazda", "tipo": "empresa", "ciudad": "Hiroshima (Japón)", "lat": 34.3765, "lon": 132.5049, "descripcion": "Explora con OpenAI el diseño de automóviles con agentes de IA.", "noticia": "n017", "url": "https://openai.com/index/mazda-openai-automotive-design-astra/" },
+    { "id": "u17", "nombre": "Universidad Alfonso X el Sabio", "tipo": "institucion", "ciudad": "Madrid (España)", "lat": 40.4326651, "lon": -3.7088895, "descripcion": "Universidad en la que se ha desarrollado AI PULSE. Coordenadas del ejemplo de Leaflet visto en clase.", "noticia": "", "url": "https://www.uax.com/" }
+  ]
+}

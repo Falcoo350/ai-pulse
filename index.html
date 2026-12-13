@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<!--
+  =====================================================================
+  AI PULSE · index.html — PORTADA (punto de entrada principal)
+  ---------------------------------------------------------------------
+  Proyecto final de Ingeniería Web I · Universidad Alfonso X el Sabio.
+  Página principal de la plataforma de noticias sobre inteligencia
+  artificial. Su estructura HTML es una plantilla: todas las noticias,
+  modelos, hitos y fuentes se generan con jQuery a partir de los
+  archivos JSON de la carpeta data/ (ver js/noticias.js).
+  Las zonas dinámicas muestran primero un "esqueleto" de carga que se
+  sustituye cuando llegan los datos por AJAX.
+  =====================================================================
+-->
+<html lang="es" data-tema="oscuro">
+<head>
+  <!-- ===== Metadatos (02_IWI.pdf, p. 12-14) ===== -->
+  <meta charset="UTF-8">
+  <!-- viewport: adapta el ancho al dispositivo (imprescindible para el diseño responsive) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI PULSE · The Intelligence Behind Tomorrow</title>
+  <meta name="description" content="AI PULSE: noticias verificadas sobre inteligencia artificial. Modelos, investigación, empresas, ética y regulación, herramientas, mapa AI Radar y cronología.">
+  <meta name="keywords" content="inteligencia artificial, noticias IA, modelos de lenguaje, investigación, regulación IA, AI Act">
+  <meta name="author" content="AI PULSE · Proyecto final de Ingeniería Web I (UAX)">
+  <meta name="theme-color" content="#080B12">
+
+  <!-- ===== Favicon propio (carpeta favicon/, 02_IWI.pdf, p. 15-17) ===== -->
+  <link rel="icon" href="favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png">
+
+  <!-- ===== Fuentes de Google Fonts (02_IWI_2.pdf, p. 36) e iconos Material Symbols (p. 39) ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=arrow_back,arrow_downward,arrow_forward,arrow_outward,arrow_upward,bookmark,bookmark_added,bookmark_remove,bookmarks,calendar_today,center_focus_strong,check_circle,close,dark_mode,delete,error,expand_more,explore,grid_view,home,hub,info,light_mode,list,mail,map,memory,menu,my_location,newspaper,open_in_new,pause,play_arrow,print,public,radar,refresh,schedule,science,search,search_off,text_decrease,text_increase,timeline,travel_explore,unfold_more,verified,view_agenda,warning,wifi_off&display=block">
+
+  <!-- ===== Hojas de estilo propias (orden: base > componentes > responsive) ===== -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- ===== Scripts de cabecera =====
+       jQuery 4.0.0 (copia local de la versión oficial, 04_IWI.pdf, p. 7-9) y
+       preferencias.js, que aplica el tema guardado antes de pintar la página. -->
+  <script src="libs/jquery/jquery-4.0.0.min.js"></script>
+  <script src="js/preferencias.js"></script>
+</head>
+
+<body data-pagina="inicio">
+  <!-- Enlace de accesibilidad para saltar directamente al contenido -->
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido principal</a>
+
+  <!-- Aviso que solo aparece si los datos se cargan desde el respaldo local (file://) -->
+  <div class="aviso-respaldo" id="aviso-respaldo" role="status">
+    <div class="contenedor">
+      <span class="icono" aria-hidden="true">info</span>
+      <p>Estás viendo la web sin servidor (file://). Los datos se muestran desde el respaldo local; para comprobar la carga AJAX real abre la web con Live Server o desde GitHub Pages.</p>
+    </div>
+  </div>
+
+  <!-- ===================== BARRA SUPERIOR ===================== -->
+  <div class="barra-superior">
+    <div class="contenedor barra-superior__interior">
+      <div class="barra-superior__edicion">
+        <span class="punto-vivo" aria-hidden="true"></span>
+        <!-- La fecha de edición se lee de data/noticias.json (js/main.js) -->
+        <span>Edición del <strong class="fecha-edicion">13 de diciembre de 2026</strong></span>
+        <span class="barra-superior__actualizacion">Consulta: <span id="fecha-hoy"></span></span>
+        <span class="barra-superior__fuentes">Noticias verificadas en fuentes originales</span>
+      </div>
+      <div class="barra-superior__acciones">
+        <!-- Conmutador de tema claro/oscuro (js/preferencias.js) -->
+        <button class="boton-icono boton-icono--pequeno" id="boton-tema" type="button" aria-label="Activar modo claro">
+          <span class="icono" aria-hidden="true">light_mode</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== CABECERA ===================== -->
+  <header class="cabecera">
+    <div class="contenedor cabecera__interior">
+      <!-- Logotipo propio: símbolo SVG + logotipo tipográfico -->
+      <a class="logo" href="index.html" aria-label="AI PULSE, ir a la portada">
+        <img class="logo__simbolo" src="img/branding/simbolo.svg" alt="" width="40" height="40">
+        <span class="logo__texto">
+          <span class="logo__nombre">AI <span>PULSE</span></span>
+          <span class="logo__lema">The Intelligence Behind Tomorrow</span>
+        </span>
+      </a>
+
+      <!-- Navegación principal. En móvil se convierte en menú desplegable (js/main.js) -->
+      <nav class="nav-principal" id="nav-principal" aria-label="Navegación principal">
+        <!-- Buscador visible solo dentro del menú móvil. method="get" envía ?q=texto a la portada -->
+        <form class="form-busqueda nav-principal__buscador campo-busqueda" action="index.html" method="get" role="search">
+          <label class="solo-lector" for="q-menu">Buscar noticias</label>
+          <span class="icono" aria-hidden="true">search</span>
+          <input id="q-menu" type="search" name="q" placeholder="Buscar noticias…" autocomplete="off" maxlength="80">
+        </form>
+        <ul class="nav-principal__lista">
+          <li><a class="nav-principal__enlace" data-pagina="inicio" href="index.html"><span class="icono" aria-hidden="true">home</span>Portada</a></li>
+          <li><a class="nav-principal__enlace" data-pagina="explorar" href="index.html#explorador"><span class="icono" aria-hidden="true">travel_explore</span>Explorar</a></li>
+          <li><a class="nav-principal__enlace" data-pagina="modelos" href="modelos.html#tracker"><span class="icono" aria-hidden="true">memory</span>Model Tracker</a></li>
+          <li><a class="nav-principal__enlace" data-pagina="timeline" href="modelos.html#timeline"><span class="icono" aria-hidden="true">timeline</span>AI Timeline</a></li>
+          <li><a class="nav-principal__enlace" data-pagina="radar" href="radar.html"><span class="icono" aria-hidden="true">radar</span>AI Radar</a></li>
+          <li><a class="nav-principal__enlace" data-pagina="contacto" href="contacto.html"><span class="icono" aria-hidden="true">mail</span>Fuentes y contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="cabecera__acciones">
+        <!-- Buscador de escritorio -->
+        <form class="buscador-cabecera form-busqueda" action="index.html" method="get" role="search">
+          <label class="solo-lector" for="q-cabecera">Buscar noticias</label>
+          <span class="icono" aria-hidden="true">search</span>
+          <input id="q-cabecera" type="search" name="q" placeholder="Buscar noticias…" autocomplete="off" maxlength="80">
+        </form>
+        <!-- Botón "Mis noticias" con contador (js/preferencias.js) -->
+        <button class="boton-icono abrir-guardadas" id="boton-guardadas" type="button" aria-controls="panel-guardadas" aria-expanded="false" aria-label="Abrir Mis noticias" title="Mis noticias">
+          <span class="icono" aria-hidden="true">bookmarks</span>
+          <span class="insignia insignia-guardadas" data-valor="0">0</span>
+        </button>
+        <!-- Botón de menú para tablet y móvil -->
+        <button class="boton-icono boton-menu" id="boton-menu" type="button" aria-controls="nav-principal" aria-expanded="false" aria-label="Abrir menú">
+          <span class="icono" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Barra de categorías: en la portada filtra el explorador sin recargar -->
+    <nav class="nav-categorias" aria-label="Categorías de noticias">
+      <div class="contenedor">
+        <ul class="nav-categorias__lista">
+          <li><a class="nav-categorias__enlace nav-categorias__enlace--urgente" data-categoria="ultima" href="index.html?cat=ultima">● Última hora</a></li>
+          <li><a class="nav-categorias__enlace" data-categoria="modelos" href="index.html?cat=modelos">Modelos IA</a></li>
+          <li><a class="nav-categorias__enlace" data-categoria="investigacion" href="index.html?cat=investigacion">Investigación</a></li>
+          <li><a class="nav-categorias__enlace" data-categoria="empresas" href="index.html?cat=empresas">Empresas</a></li>
+          <li><a class="nav-categorias__enlace" data-categoria="etica" href="index.html?cat=etica">Ética y regulación</a></li>
+          <li><a class="nav-categorias__enlace" data-categoria="herramientas" href="index.html?cat=herramientas">Herramientas IA</a></li>
+          <li><a class="nav-categorias__enlace abrir-guardadas" href="#panel-guardadas" aria-controls="panel-guardadas" aria-expanded="false">Mis noticias</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ===================== FRANJA DE ÚLTIMA HORA ===================== -->
+  <section class="ultima-hora" aria-label="Última hora">
+    <div class="ultima-hora__etiqueta">
+      <span class="punto-vivo" aria-hidden="true"></span>
+      <span class="ultima-hora__etiqueta-texto">Última hora</span>
+    </div>
+    <div class="ultima-hora__ventana">
+      <!-- Contenedor dinámico: titulares generados desde el JSON -->
+      <ul class="ultima-hora__pista" id="ticker-pista">
+        <li class="ultima-hora__item">Cargando titulares…</li>
+      </ul>
+    </div>
+    <button class="ultima-hora__pausa" id="pausar-ticker" type="button" aria-pressed="false" aria-label="Pausar titulares">
+      <span class="icono" aria-hidden="true">pause</span>
+    </button>
+  </section>
+
+  <main id="contenido">
+
+    <!-- ===================== 01 · PORTADA ===================== -->
+    <section class="portada" aria-labelledby="titulo-portada">
+      <div class="contenedor">
+        <h1 class="solo-lector" id="titulo-portada">AI PULSE: noticias de inteligencia artificial</h1>
+        <div class="portada__rejilla">
+          <!-- Noticia principal de gran formato (contenedor dinámico) -->
+          <div class="portada__principal" id="portada-principal">
+            <div class="esqueleto esqueleto--principal" aria-hidden="true"></div>
+          </div>
+          <!-- Dos noticias secundarias (contenedor dinámico) -->
+          <div class="portada__lateral" id="portada-lateral">
+            <div class="esqueleto esqueleto--tarjeta" aria-hidden="true"></div>
+            <div class="esqueleto esqueleto--tarjeta" aria-hidden="true"></div>
+          </div>
+        </div>
+        <!-- Fila de destacadas con tamaños distintos (contenedor dinámico) -->
+        <div class="destacadas" id="destacadas">
+          <div class="esqueleto esqueleto--tarjeta" aria-hidden="true"></div>
+          <div class="esqueleto esqueleto--tarjeta" aria-hidden="true"></div>
+          <div class="esqueleto esqueleto--tarjeta" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 02 · EXPLORADOR DE NOTICIAS ===================== -->
+    <section class="seccion seccion--banda" id="explorador" aria-labelledby="titulo-explorador">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <div>
+            <span class="antetitulo"><span class="seccion__numero">02</span> — Smart Search</span>
+            <h2 class="seccion__titulo" id="titulo-explorador">Explorador de noticias</h2>
+            <p class="seccion__descripcion">Busca por titular, fuente, categoría o palabra clave y combina los filtros. Los resultados se actualizan mientras escribes.</p>
+          </div>
+          <button class="boton boton--fantasma boton--pequeno" id="restablecer-filtros" type="button">
+            <span class="icono" aria-hidden="true">refresh</span> Restablecer filtros
+          </button>
+        </div>
+
+        <!-- Controles del explorador: buscador, tipo de fuente y orden -->
+        <div class="explorador__controles">
+          <div class="campo-busqueda">
+            <label class="solo-lector" for="busqueda-explorador">Buscar en las noticias</label>
+            <span class="icono" aria-hidden="true">search</span>
+            <input id="busqueda-explorador" type="search" placeholder="Ejemplo: Gemini, regulación, Anthropic…" autocomplete="off" maxlength="80">
+            <button class="boton-icono boton-icono--pequeno campo-busqueda__limpiar" id="limpiar-busqueda" type="button" aria-label="Borrar la búsqueda">
+              <span class="icono" aria-hidden="true">close</span>
+            </button>
+          </div>
+          <div class="explorador__selectores">
+            <label class="solo-lector" for="filtro-tipo">Tipo de fuente</label>
+            <select class="selector" id="filtro-tipo">
+              <option value="todos">Todas las fuentes</option>
+              <!-- Las opciones restantes se añaden desde noticias.json -->
+            </select>
+            <label class="solo-lector" for="orden">Ordenar noticias</label>
+            <select class="selector" id="orden">
+              <option value="recientes">Más recientes</option>
+              <option value="antiguas">Más antiguas</option>
+              <option value="alfabetico">Orden alfabético</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Chips de categoría (generados desde noticias.json) -->
+        <div class="explorador__chips" id="chips-categorias" role="group" aria-label="Filtrar por categoría"></div>
+
+        <div class="explorador__resumen">
+          <!-- aria-live: los lectores de pantalla anuncian el número de resultados -->
+          <p id="contador-resultados" aria-live="polite">Cargando noticias…</p>
+          <div class="conmutador-vista" role="group" aria-label="Tipo de vista">
+            <button class="activo" type="button" data-vista="cuadricula" aria-pressed="true" aria-label="Vista en cuadrícula"><span class="icono" aria-hidden="true">grid_view</span></button>
+            <button type="button" data-vista="lista" aria-pressed="false" aria-label="Vista en lista"><span class="icono" aria-hidden="true">view_agenda</span></button>
+          </div>
+        </div>
+
+        <!-- Resultados (contenedor dinámico) -->
+        <div class="rejilla-noticias" id="resultados">
+          <div class="esqueleto esqueleto--tarjeta" aria-hidden="true"></div>
+          <div class="esqueleto esqueleto--tarjeta" aria-hidden="true"></div>
+          <div class="esqueleto esqueleto--tarjeta" aria-hidden="true"></div>
+        </div>
+
+        <div class="explorador__mas">
+          <button class="boton boton--secundario" id="mostrar-mas" type="button" style="display: none;">
+            <span class="icono" aria-hidden="true">expand_more</span> <span class="mostrar-mas__texto">Mostrar más</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 03 · INVESTIGACIÓN DESTACADA ===================== -->
+    <section class="seccion" id="investigacion" aria-labelledby="titulo-investigacion">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <div>
+            <span class="antetitulo"><span class="seccion__numero">03</span> — Ciencia</span>
+            <h2 class="seccion__titulo" id="titulo-investigacion">Investigación destacada</h2>
+            <p class="seccion__descripcion">Avances científicos, artículos y preprints. Indicamos siempre si un trabajo aún no ha sido revisado por pares.</p>
+          </div>
+          <a class="boton boton--fantasma boton--pequeno" href="index.html?cat=investigacion">Ver toda la investigación</a>
+        </div>
+        <div class="investigacion">
+          <div class="investigacion__principal" id="investigacion-principal">
+            <div class="esqueleto esqueleto--tarjeta" aria-hidden="true"></div>
+          </div>
+          <ol class="investigacion__lista" id="investigacion-lista"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 04 · MODEL TRACKER (AVANCE) ===================== -->
+    <section class="seccion seccion--banda" id="tracker-avance" aria-labelledby="titulo-tracker">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <div>
+            <span class="antetitulo"><span class="seccion__numero">04</span> — Model Tracker</span>
+            <h2 class="seccion__titulo" id="titulo-tracker">Últimos modelos lanzados</h2>
+            <p class="seccion__descripcion">Seguimiento de los lanzamientos más recientes con su organización, fecha y un dato verificable.</p>
+          </div>
+          <a class="boton boton--pequeno" href="modelos.html#tracker">Abrir el Model Tracker <span class="icono" aria-hidden="true">arrow_forward</span></a>
+        </div>
+        <div class="tabla-contenedor">
+          <table class="tabla-modelos">
+            <caption>Cifras comunicadas por cada organización. Fuente: data/modelos.json.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Modelo</th>
+                <th scope="col">Lanzamiento</th>
+                <th scope="col">Tipo</th>
+                <th scope="col">Dato clave</th>
+              </tr>
+            </thead>
+            <tbody id="tracker-cuerpo">
+              <tr><td colspan="4"><div class="esqueleto esqueleto--linea" aria-hidden="true"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 05 · AI RADAR (ACCESO) ===================== -->
+    <section class="seccion" aria-labelledby="titulo-radar">
+      <div class="contenedor">
+        <div class="radar-acceso">
+          <div>
+            <span class="antetitulo"><span class="seccion__numero">05</span> — AI Radar</span>
+            <h2 id="titulo-radar">El mapa mundial de la IA</h2>
+            <p class="seccion__descripcion">Empresas, centros de investigación, instituciones y acontecimientos de esta edición, situados en un mapa interactivo.</p>
+            <!-- Cifras calculadas desde data/ubicaciones.json -->
+            <div class="radar-acceso__cifras">
+              <div class="cifra"><span class="cifra__valor" id="cifra-ubicaciones">–</span><span class="cifra__etiqueta">ubicaciones</span></div>
+              <div class="cifra"><span class="cifra__valor" id="cifra-paises">–</span><span class="cifra__etiqueta">países</span></div>
+              <div class="cifra"><span class="cifra__valor" id="cifra-empresas">–</span><span class="cifra__etiqueta">empresas</span></div>
+              <div class="cifra"><span class="cifra__valor" id="cifra-centros">–</span><span class="cifra__etiqueta">centros e instituciones</span></div>
+            </div>
+            <a class="boton" href="radar.html"><span class="icono" aria-hidden="true">map</span> Explorar AI Radar</a>
+          </div>
+          <!-- Visual decorativo animado con CSS -->
+          <div class="radar-visual" aria-hidden="true">
+            <span class="radar-visual__punto" style="top: 30%; left: 62%;"></span>
+            <span class="radar-visual__punto" style="top: 58%; left: 28%;"></span>
+            <span class="radar-visual__punto" style="top: 70%; left: 66%;"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 06 · CRONOLOGÍA RECIENTE ===================== -->
+    <section class="seccion seccion--banda" id="cronologia-reciente" aria-labelledby="titulo-cronologia">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <div>
+            <span class="antetitulo"><span class="seccion__numero">06</span> — AI Timeline</span>
+            <h2 class="seccion__titulo" id="titulo-cronologia">Cronología de la semana</h2>
+            <p class="seccion__descripcion">Los últimos hitos, en orden. Desliza en horizontal para recorrerlos.</p>
+          </div>
+          <a class="boton boton--fantasma boton--pequeno" href="modelos.html#timeline">Ver la cronología completa</a>
+        </div>
+        <ol class="cronologia-mini" id="cronologia-mini">
+          <li class="cronologia-mini__item"><div class="esqueleto esqueleto--linea" aria-hidden="true"></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================== 07 · PULSO DE LA COMUNIDAD (API EXTERNA) ===================== -->
+    <section class="seccion" id="comunidad" aria-labelledby="titulo-comunidad">
+      <div class="contenedor">
+        <div class="comunidad">
+          <div class="comunidad__panel">
+            <span class="antetitulo"><span class="seccion__numero">07</span> — En directo</span>
+            <h2 id="titulo-comunidad">Pulso de la comunidad</h2>
+            <p class="seccion__descripcion">Enlaces sobre IA que comparte ahora mismo la comunidad de Hacker News. Proceden de una API externa y <strong>no han sido verificados</strong> por AI PULSE.</p>
+            <!-- Estado de la consulta: hora de la última consulta correcta o error -->
+            <p class="comunidad__estado" id="comunidad-estado" aria-live="polite">
+              <span class="icono" aria-hidden="true">schedule</span>
+              <span class="comunidad-estado__texto">Preparando la consulta…</span>
+            </p>
+            <button class="boton" id="boton-actualizar" type="button">
+              <span class="icono" aria-hidden="true">refresh</span> Actualizar
+            </button>
+            <p class="aviso aviso--ambar">
+              <span class="icono" aria-hidden="true">warning</span>
+              <span>Fuente: API pública de Hacker News (Algolia). Si el servicio falla, el contenido editorial sigue disponible.</span>
+            </p>
+          </div>
+          <!-- Lista de resultados externos (contenedor dinámico) -->
+          <ul class="comunidad__lista" id="comunidad-lista">
+            <li><div class="esqueleto esqueleto--linea" aria-hidden="true"></div></li>
+            <li><div class="esqueleto esqueleto--linea" aria-hidden="true"></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 08 · FUENTES ORIGINALES ===================== -->
+    <section class="seccion seccion--banda" id="fuentes" aria-labelledby="titulo-fuentes">
+      <div class="contenedor">
+        <div class="seccion__cabecera">
+          <div>
+            <span class="antetitulo"><span class="seccion__numero">08</span> — Transparencia</span>
+            <h2 class="seccion__titulo" id="titulo-fuentes">Fuentes originales de esta edición</h2>
+            <p class="seccion__descripcion">Cada noticia enlaza a su publicación original. Estas son las organizaciones consultadas.</p>
+          </div>
+          <a class="boton boton--fantasma boton--pequeno" href="contacto.html">Cómo verificamos</a>
+        </div>
+        <ul class="lista-fuentes" id="lista-fuentes"></ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie__rejilla">
+        <div class="pie__marca">
+          <a class="logo" href="index.html" aria-label="AI PULSE, ir a la portada">
+            <img class="logo__simbolo" src="img/branding/simbolo.svg" alt="" width="40" height="40">
+            <span class="logo__texto"><span class="logo__nombre">AI <span>PULSE</span></span><span class="logo__lema">The Intelligence Behind Tomorrow</span></span>
+          </a>
+          <p>El pulso mundial de la inteligencia artificial. Resúmenes propios de noticias verificadas en sus fuentes originales.</p>
+        </div>
+        <div>
+          <h2 class="pie__titulo">Secciones</h2>
+          <ul class="pie__lista">
+            <li><a href="index.html?cat=modelos">Modelos IA</a></li>
+            <li><a href="index.html?cat=investigacion">Investigación</a></li>
+            <li><a href="index.html?cat=empresas">Empresas</a></li>
+            <li><a href="index.html?cat=etica">Ética y regulación</a></li>
+            <li><a href="index.html?cat=herramientas">Herramientas IA</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="pie__titulo">Herramientas</h2>
+          <ul class="pie__lista">
+            <li><a href="modelos.html#tracker">Model Tracker</a></li>
+            <li><a href="modelos.html#timeline">AI Timeline</a></li>
+            <li><a href="radar.html">AI Radar</a></li>
+            <li><a href="#panel-guardadas" class="abrir-guardadas">Mis noticias</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="pie__titulo">Proyecto</h2>
+          <ul class="pie__lista">
+            <li><a href="contacto.html">Fuentes y contacto</a></li>
+            <li><a href="contacto.html#transparencia">Política editorial</a></li>
+            <li><a href="contacto.html#preguntas-frecuentes">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="pie__inferior">
+        <span>© 2026 AI PULSE · Proyecto académico de Ingeniería Web I · Universidad Alfonso X el Sabio</span>
+        <span>Ilustraciones propias · Mapas © colaboradores de OpenStreetMap</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== ELEMENTOS FLOTANTES COMUNES ===================== -->
+  <!-- Panel lateral "Mis noticias" (js/preferencias.js) -->
+  <div class="capa-fondo" id="capa-fondo"></div>
+  <aside class="panel-guardadas" id="panel-guardadas" aria-hidden="true" aria-labelledby="titulo-guardadas">
+    <div class="panel-guardadas__cabecera">
+      <h2 id="titulo-guardadas">Mis noticias</h2>
+      <button class="boton-icono cerrar-panel" type="button" aria-label="Cerrar Mis noticias"><span class="icono" aria-hidden="true">close</span></button>
+    </div>
+    <div class="panel-guardadas__cuerpo" id="panel-guardadas-cuerpo"></div>
+    <div class="panel-guardadas__pie">
+      <span>Se guardan solo en este navegador.</span>
+      <button class="boton boton--fantasma boton--pequeno" id="vaciar-guardadas" type="button"><span class="icono" aria-hidden="true">delete</span> Vaciar</button>
+    </div>
+  </aside>
+
+  <!-- Aviso flotante para confirmar acciones -->
+  <div class="aviso-flotante" id="aviso-flotante" role="status" aria-live="polite">
+    <span class="icono" aria-hidden="true">check_circle</span>
+    <span class="aviso-flotante__texto"></span>
+  </div>
+
+  <!-- Botón para volver al inicio de la página -->
+  <button class="boton-icono volver-arriba" id="volver-arriba" type="button" aria-label="Volver arriba">
+    <span class="icono" aria-hidden="true">arrow_upward</span>
+  </button>
+
+  <!-- ===================== SCRIPTS =====================
+       Al final del <body> para no bloquear el pintado de la página.
+       1. respaldo.js: copia de los JSON solo para el modo sin servidor (file://).
+       2. main.js: núcleo común y carga AJAX.
+       3. filtros.js: búsqueda y filtrado.
+       4. noticias.js: generación de la portada.
+       5. actualidad.js: API externa de Hacker News. -->
+  <script src="data/respaldo.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/filtros.js"></script>
+  <script src="js/noticias.js"></script>
+  <script src="js/actualidad.js"></script>
+</body>
+</html>

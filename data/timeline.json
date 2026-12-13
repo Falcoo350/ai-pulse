@@ -1,0 +1,167 @@
+{
+  "actualizado": "2026-12-13",
+  "eventos": [
+    {
+      "fecha": "2026-07-27",
+      "titulo": "Entra en vigor el AI Omnibus",
+      "descripcion": "El paquete de modificaciones a la Ley de IA de la UE, propuesto el 19 de noviembre de 2025, entra en vigor en toda la Unión.",
+      "categoria": "etica",
+      "estado": "realizado",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force",
+      "noticia": "n004"
+    },
+    {
+      "fecha": "2026-08-02",
+      "titulo": "Comienza la aplicación de la Ley de IA",
+      "descripcion": "La Oficina de IA y las autoridades nacionales empiezan a hacer cumplir el Reglamento europeo de IA.",
+      "categoria": "etica",
+      "estado": "realizado",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/european-approach-artificial-intelligence",
+      "noticia": ""
+    },
+    {
+      "fecha": "2026-10-07",
+      "titulo": "Anthropic presenta Claude Haiku 5.5",
+      "descripcion": "Nueva versión de la gama más ligera de modelos Claude.",
+      "categoria": "modelos",
+      "estado": "realizado",
+      "url": "https://www.anthropic.com/news",
+      "noticia": ""
+    },
+    {
+      "fecha": "2026-11-09",
+      "titulo": "Llegan Claude Fable 5.2 y Claude Mythos 5.2",
+      "descripcion": "Anthropic presenta dos nuevos modelos de la familia Claude.",
+      "categoria": "modelos",
+      "estado": "realizado",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "noticia": ""
+    },
+    {
+      "fecha": "2026-11-19",
+      "titulo": "Anthropic empieza a cotizar en el Nasdaq",
+      "descripcion": "Las acciones comienzan a negociarse con el símbolo ANT; la oferta cierra el 20 de noviembre.",
+      "categoria": "empresas",
+      "estado": "realizado",
+      "url": "https://www.anthropic.com/news/ipo-close",
+      "noticia": "n015"
+    },
+    {
+      "fecha": "2026-12-01",
+      "titulo": "Google DeepMind publica CellGemma",
+      "descripcion": "Modelo abierto para predecir respuestas celulares, con licencia Apache 2.0.",
+      "categoria": "investigacion",
+      "estado": "realizado",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+      "noticia": "n009"
+    },
+    {
+      "fecha": "2026-12-02",
+      "titulo": "La UE prohíbe las aplicaciones de IA de «nudificación»",
+      "descripcion": "Empieza a aplicarse la prohibición de la IA que genera contenido sexual no consentido y material de abuso sexual infantil.",
+      "categoria": "etica",
+      "estado": "realizado",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",
+      "noticia": "n004"
+    },
+    {
+      "fecha": "2026-12-02",
+      "titulo": "Google lanza Gemini 4 Live",
+      "descripcion": "Modelos de voz y traducción simultánea en tiempo real.",
+      "categoria": "modelos",
+      "estado": "realizado",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/",
+      "noticia": "n005"
+    },
+    {
+      "fecha": "2026-12-03",
+      "titulo": "Mistral presenta Crash Dynamics",
+      "descripcion": "Modelo fundacional de física para simular choques de vehículos.",
+      "categoria": "modelos",
+      "estado": "realizado",
+      "url": "https://mistral.ai/news/mistral-crash-dynamics/",
+      "noticia": "n011"
+    },
+    {
+      "fecha": "2026-12-05",
+      "titulo": "Declaración conjunta de OpenAI y Anthropic sobre criptografía",
+      "descripcion": "Ambas empresas informan de debilidades en parte de la criptografía de internet y adelantan su migración poscuántica.",
+      "categoria": "etica",
+      "estado": "realizado",
+      "url": "https://www.anthropic.com/news/joint-statement-cryptography",
+      "noticia": "n003"
+    },
+    {
+      "fecha": "2026-12-08",
+      "titulo": "Google DeepMind lanza Nano Banana 3",
+      "descripcion": "Nuevo modelo de imagen con edición por capas y exportación en SVG.",
+      "categoria": "herramientas",
+      "estado": "realizado",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+      "noticia": "n007"
+    },
+    {
+      "fecha": "2026-12-10",
+      "titulo": "Anthropic actualiza su evaluación de riesgos",
+      "descripcion": "Eleva el riesgo de desalineación a «bajo» y retrasa hasta enero el preentrenamiento de su próximo modelo.",
+      "categoria": "etica",
+      "estado": "realizado",
+      "url": "https://www.anthropic.com/news/risk-report-updates",
+      "noticia": "n002"
+    },
+    {
+      "fecha": "2026-12-10",
+      "titulo": "AlphaFold Kinome y Gemini Transcribe 1",
+      "descripcion": "Google DeepMind publica predicciones de señalización celular y Google lanza sus modelos de transcripción.",
+      "categoria": "investigacion",
+      "estado": "realizado",
+      "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/",
+      "noticia": "n008"
+    },
+    {
+      "fecha": "2026-12-11",
+      "titulo": "OpenAI lanza GPT-6.3 Astra",
+      "descripcion": "Nuevo modelo insignia disponible en ChatGPT, Codex y la API.",
+      "categoria": "modelos",
+      "estado": "realizado",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "noticia": "n001"
+    },
+    {
+      "fecha": "2026-12-12",
+      "titulo": "Termina NeurIPS 2026 en Sídney",
+      "descripcion": "Último día de la conferencia de aprendizaje automático, con eventos satélite en Atlanta y París.",
+      "categoria": "investigacion",
+      "estado": "realizado",
+      "url": "https://blogs.nvidia.com/blog/neurips-open-models-research/",
+      "noticia": "n012"
+    },
+    {
+      "fecha": "2027-01-14",
+      "titulo": "Fin de la prueba gratuita de dots en ChatGPT Enterprise",
+      "descripcion": "OpenAI empezará a facturar los dots a los clientes de Enterprise.",
+      "categoria": "herramientas",
+      "estado": "previsto",
+      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/",
+      "noticia": "n014"
+    },
+    {
+      "fecha": "2027-12-02",
+      "titulo": "Se aplican las normas de alto riesgo del anexo III",
+      "descripcion": "Fecha aplazada por el AI Omnibus para los sistemas de IA de alto riesgo del anexo III.",
+      "categoria": "etica",
+      "estado": "previsto",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force",
+      "noticia": "n004"
+    },
+    {
+      "fecha": "2028-08-02",
+      "titulo": "Alto riesgo en productos del anexo I",
+      "descripcion": "Las normas para la IA integrada en productos como maquinaria, juguetes o ascensores empiezan a aplicarse.",
+      "categoria": "etica",
+      "estado": "previsto",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force",
+      "noticia": "n004"
+    }
+  ]
+}

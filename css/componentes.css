@@ -1,0 +1,2329 @@
+/* =====================================================================
+   AI PULSE · componentes.css
+   ---------------------------------------------------------------------
+   Componentes visuales reutilizables. Cada bloque está pensado para
+   usarse en varias páginas y, en muchos casos, se genera dinámicamente
+   desde JavaScript/jQuery a partir de los archivos JSON.
+   Índice:
+     1. Botones, chips y etiquetas
+     2. Portada: noticia principal y destacadas
+     3. Tarjetas de noticia (variantes)
+     4. Explorador de noticias (filtros, búsqueda y resultados)
+     5. Estados de carga, vacío y error
+     6. Investigación destacada
+     7. Model Tracker
+     8. AI Radar (mapa y listado)
+     9. AI Timeline (cronología)
+    10. Pulso de la comunidad (API externa)
+    11. Fuentes originales
+    12. Panel "Mis noticias", avisos flotantes y botón de volver arriba
+    13. Página de detalle de noticia y modo enfoque
+    14. Formulario de contacto y acordeón (jQuery UI)
+    15. Cabecera de páginas interiores y avisos informativos
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. BOTONES, CHIPS Y ETIQUETAS
+   --------------------------------------------------------------------- */
+/* Botón base: inline-flex centra icono y texto en el eje vertical */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-2);
+  min-height: 44px;                        /* Tamaño táctil mínimo recomendado */
+  padding: var(--esp-2) var(--esp-5);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--azul);
+  color: #FFFFFF;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transition: transform 0.2s ease, background-color var(--transicion), border-color var(--transicion), color var(--transicion);
+}
+
+/* Microinteracción: el botón se eleva 2 px al pasar el ratón
+   (mismo recurso que el ejemplo de 02_IWI_2.pdf, p. 16) */
+.boton:hover {
+  transform: translateY(-2px);
+  color: #FFFFFF;
+  background: #2F6BEB;
+}
+
+.boton:active {
+  transform: translateY(0);
+}
+
+.boton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.boton--secundario {
+  background: var(--superficie);
+  border-color: var(--borde);
+  color: var(--texto);
+}
+
+.boton--secundario:hover {
+  background: var(--superficie-2);
+  border-color: var(--azul);
+  color: var(--texto);
+}
+
+.boton--fantasma {
+  background: transparent;
+  border-color: var(--borde);
+  color: var(--texto-2);
+}
+
+.boton--fantasma:hover {
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+.boton--pequeno {
+  min-height: 36px;
+  padding: var(--esp-1) var(--esp-4);
+  font-size: 0.82rem;
+}
+
+/* Botón cuadrado solo con icono (tema, menú, guardar...) */
+.boton-icono {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  background: var(--superficie);
+  color: var(--texto);
+  transition: background-color var(--transicion), border-color var(--transicion), color var(--transicion), transform 0.2s ease;
+}
+
+.boton-icono:hover {
+  border-color: var(--azul);
+  transform: translateY(-1px);
+}
+
+.boton-icono--pequeno {
+  width: 34px;
+  height: 34px;
+  font-size: 0.85rem;
+}
+
+/* Contador numérico sobre un botón (número de noticias guardadas) */
+.insignia {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--rojo);
+  color: #FFFFFF;
+  font-family: var(--fuente-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 20px;
+  text-align: center;
+}
+
+.insignia[data-valor="0"] {
+  display: none;
+}
+
+/* Botón de guardar noticia: el icono se rellena cuando está activo */
+.boton-guardar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--borde);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--texto-2);
+  transition: color var(--transicion), border-color var(--transicion), background-color var(--transicion), transform 0.2s ease;
+}
+
+.boton-guardar:hover {
+  color: var(--texto);
+  border-color: var(--cian);
+}
+
+.boton-guardar.guardada {
+  color: var(--cian);
+  border-color: var(--cian);
+  background: rgba(0, 229, 255, 0.08);
+}
+
+.boton-guardar.guardada .icono {
+  font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
+}
+
+/* Animación breve al guardar (clase añadida y retirada con jQuery) */
+.boton-guardar.pulso {
+  animation: pulso-guardar 0.4s ease;
+}
+
+@keyframes pulso-guardar {
+  50% { transform: scale(1.22); }
+}
+
+/* Chips de filtro: el color de cada categoría llega en la variable --cat,
+   que jQuery asigna con .css("--cat", color) desde noticias.json */
+.chip {
+  --cat: var(--azul);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  min-height: 38px;
+  padding: var(--esp-1) var(--esp-4);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie);
+  color: var(--texto-2);
+  font-size: 0.85rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all var(--transicion);
+}
+
+.chip::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cat);
+}
+
+.chip--sin-punto::before {
+  display: none;
+}
+
+.chip:hover {
+  color: var(--texto);
+  border-color: var(--cat);
+}
+
+.chip.activo {
+  background: var(--cat);
+  border-color: var(--cat);
+  color: #FFFFFF;
+}
+
+.chip.activo::before {
+  background: #FFFFFF;
+}
+
+/* Etiqueta de categoría en tarjetas y artículos */
+.etiqueta-cat {
+  --cat: var(--azul);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--fuente-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cat);
+}
+
+.etiqueta-cat::before {
+  content: "";
+  width: 14px;
+  height: 2px;
+  background: var(--cat);
+}
+
+/* Tipo de fuente (anuncio, preprint, análisis...): distingue el origen */
+.tipo-fuente {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px var(--esp-2);
+  border: 1px solid var(--borde);
+  border-radius: 6px;
+  color: var(--texto-2);
+  font-size: 0.7rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tipo-fuente[data-tipo="preprint"] {
+  border-color: var(--ambar);
+  color: var(--ambar);
+}
+
+.tipo-fuente[data-tipo="contrastada"],
+.tipo-fuente[data-tipo="regulacion"] {
+  border-color: var(--verde);
+  color: var(--verde);
+}
+
+.tipo-fuente[data-tipo="analisis"] {
+  border-color: var(--violeta);
+  color: var(--violeta);
+}
+
+.etiqueta-urgente {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px var(--esp-2);
+  border-radius: 6px;
+  background: var(--rojo);
+  color: #FFFFFF;
+  font-family: var(--fuente-mono);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+
+/* ---------------------------------------------------------------------
+   2. PORTADA: NOTICIA PRINCIPAL Y DESTACADAS
+   Composición asimétrica con CSS Grid (02_IWI_2.pdf, p. 55): la noticia
+   principal ocupa 8 de 12 columnas y la columna lateral, 4.
+   --------------------------------------------------------------------- */
+.portada {
+  padding: var(--esp-6) 0 var(--esp-7);
+}
+
+.portada__rejilla {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--esp-5);
+}
+
+.portada__principal {
+  grid-column: span 8;
+}
+
+.portada__lateral {
+  grid-column: span 4;
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-5);
+}
+
+/* Noticia principal: imagen de fondo con degradado y texto superpuesto */
+.principal {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 520px;
+  height: 100%;
+  border-radius: var(--radio);
+  overflow: hidden;
+  background: var(--superficie);
+  isolation: isolate;
+}
+
+.principal__imagen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 0.8s ease;
+}
+
+.principal:hover .principal__imagen {
+  transform: scale(1.03);
+}
+
+/* Degradado inferior que garantiza la legibilidad del texto sobre la imagen */
+.principal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(8, 11, 18, 0) 25%, rgba(8, 11, 18, 0.82) 62%, rgba(8, 11, 18, 0.97) 100%);
+}
+
+.principal__contenido {
+  padding: var(--esp-7) var(--esp-6) var(--esp-6);
+  color: #F5F7FA;
+}
+
+.principal__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  margin-bottom: var(--esp-4);
+}
+
+.principal__titulo {
+  max-width: 22ch;
+  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
+}
+
+.principal__titulo a {
+  color: #F5F7FA;
+}
+
+.principal__titulo a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+.principal__resumen {
+  max-width: 62ch;
+  color: #C8D2E0;
+  font-size: 1.05rem;
+}
+
+.principal__pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  margin-top: var(--esp-5);
+  font-family: var(--fuente-mono);
+  font-size: 0.78rem;
+  color: #AEB9CA;
+}
+
+.principal .tipo-fuente {
+  border-color: rgba(245, 247, 250, 0.35);
+  color: #E2E8F0;
+}
+
+.principal .boton-guardar {
+  border-color: rgba(245, 247, 250, 0.35);
+  color: #F5F7FA;
+}
+
+/* Fila de destacadas con tamaños diferentes: 5 + 4 + 3 columnas */
+.destacadas {
+  display: grid;
+  grid-template-columns: 5fr 4fr 3fr;
+  gap: var(--esp-5);
+  margin-top: var(--esp-5);
+}
+
+
+/* ---------------------------------------------------------------------
+   3. TARJETAS DE NOTICIA
+   La misma estructura HTML (generada en js/noticias.js) se presenta de
+   formas distintas según la clase modificadora.
+   --------------------------------------------------------------------- */
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.tarjeta:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--azul) 55%, var(--borde));
+  box-shadow: var(--sombra);
+}
+
+/* Navegadores sin color-mix(): se usa el azul directamente */
+@supports not (color: color-mix(in srgb, red 50%, blue)) {
+  .tarjeta:hover {
+    border-color: var(--azul);
+  }
+}
+
+.tarjeta__enlace-imagen {
+  position: relative;                      /* Referencia para la imagen absoluta */
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--fondo-2);
+}
+
+/* La imagen se posiciona sobre todo el contenedor y object-fit: cover la
+   recorta sin deformarla, sea cual sea la proporción de la tarjeta */
+.tarjeta__imagen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.tarjeta:hover .tarjeta__imagen {
+  transform: scale(1.05);
+}
+
+.tarjeta__cuerpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: var(--esp-3);
+  padding: var(--esp-5);
+}
+
+.tarjeta__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--esp-2) var(--esp-3);
+}
+
+.tarjeta__titulo {
+  margin: 0;
+  font-size: 1.2rem;
+  line-height: 1.25;
+}
+
+.tarjeta__titulo a {
+  color: var(--texto);
+}
+
+.tarjeta__titulo a:hover {
+  color: var(--cian);
+}
+
+.tarjeta__resumen {
+  margin: 0;
+  color: var(--texto-2);
+  font-size: 0.93rem;
+  /* Limita el resumen a 3 líneas con puntos suspensivos */
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.tarjeta__pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  margin-top: auto;                         /* Empuja el pie al fondo de la tarjeta */
+  padding-top: var(--esp-3);
+  border-top: 1px dashed var(--borde);
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+  color: var(--texto-3);
+}
+
+/* Variante grande: titular más visible (primera destacada) */
+.tarjeta--grande .tarjeta__titulo {
+  font-size: 1.55rem;
+}
+
+/* Variante compacta: sin imagen, con número de orden grande */
+.tarjeta--compacta {
+  flex-direction: row;
+  gap: var(--esp-4);
+  padding: var(--esp-5);
+}
+
+.tarjeta--compacta .tarjeta__cuerpo {
+  padding: 0;
+}
+
+.tarjeta__numero {
+  font-family: var(--fuente-titular);
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--borde);
+  transition: color var(--transicion);
+}
+
+.tarjeta--compacta:hover .tarjeta__numero {
+  color: var(--cian);
+}
+
+/* Variante horizontal: imagen a la izquierda (columna lateral y vista lista) */
+.tarjeta--horizontal {
+  flex-direction: row;
+}
+
+.tarjeta--horizontal .tarjeta__enlace-imagen {
+  flex: 0 0 38%;
+  aspect-ratio: auto;
+}
+
+.tarjeta--horizontal .tarjeta__titulo {
+  font-size: 1.08rem;
+}
+
+.portada__lateral .tarjeta {
+  height: auto;                            /* Anula height: 100% de .tarjeta dentro de la columna */
+  flex: 1 0 auto;                          /* Crece, pero nunca se encoge por debajo de su contenido */
+}
+
+/* En la columna lateral las imágenes son más panorámicas para que las
+   dos tarjetas igualen la altura de la noticia principal */
+.portada__lateral .tarjeta__enlace-imagen {
+  aspect-ratio: 21 / 9;
+}
+
+.portada__lateral .tarjeta--compacta {
+  flex: 0 0 auto;
+}
+
+.portada__lateral .tarjeta__titulo {
+  font-size: 1.1rem;
+}
+
+
+/* ---------------------------------------------------------------------
+   4. EXPLORADOR DE NOTICIAS
+   --------------------------------------------------------------------- */
+.explorador__controles {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--esp-4);
+  align-items: center;
+  margin-bottom: var(--esp-5);
+}
+
+.campo-busqueda {
+  position: relative;
+}
+
+.campo-busqueda .icono {
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  transform: translateY(-50%);
+  color: var(--texto-2);
+  pointer-events: none;
+}
+
+.campo-busqueda input {
+  width: 100%;
+  height: 50px;
+  padding: 0 48px 0 48px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie);
+  font-size: 1rem;
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.campo-busqueda input:focus {
+  outline: none;
+  border-color: var(--azul);
+  box-shadow: 0 0 0 4px rgba(57, 123, 255, 0.18);
+}
+
+/* Botón para limpiar la búsqueda: jQuery lo muestra solo si hay texto */
+.campo-busqueda__limpiar {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  display: none;
+}
+
+.explorador__selectores {
+  display: flex;
+  gap: var(--esp-3);
+}
+
+.selector {
+  height: 50px;
+  padding: 0 var(--esp-6) 0 var(--esp-4);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background-color: var(--superficie);
+  cursor: pointer;
+}
+
+.selector option {
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+.explorador__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin-bottom: var(--esp-5);
+}
+
+.explorador__resumen {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  margin-bottom: var(--esp-5);
+  font-family: var(--fuente-mono);
+  font-size: 0.8rem;
+  color: var(--texto-2);
+}
+
+.explorador__resumen strong {
+  color: var(--texto);
+}
+
+/* Conmutador de vista cuadrícula/lista */
+.conmutador-vista {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie);
+}
+
+.conmutador-vista button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 32px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--texto-2);
+}
+
+.conmutador-vista button.activo {
+  background: var(--azul);
+  color: #FFFFFF;
+}
+
+/* Rejilla de resultados: auto-fill crea tantas columnas como quepan */
+.rejilla-noticias {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--esp-5);
+}
+
+/* Vista de lista: una sola columna con tarjetas horizontales */
+.rejilla-noticias.vista-lista {
+  grid-template-columns: 1fr;
+}
+
+.rejilla-noticias.vista-lista .tarjeta {
+  flex-direction: row;
+}
+
+.rejilla-noticias.vista-lista .tarjeta__enlace-imagen {
+  flex: 0 0 280px;
+  aspect-ratio: auto;
+}
+
+.explorador__mas {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--esp-6);
+}
+
+/* Resaltado del texto buscado dentro de los titulares */
+mark {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: rgba(0, 229, 255, 0.25);
+  color: inherit;
+}
+
+
+/* ---------------------------------------------------------------------
+   5. ESTADOS DE CARGA, VACÍO Y ERROR
+   --------------------------------------------------------------------- */
+.estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-3);
+  padding: var(--esp-7) var(--esp-5);
+  border: 1px dashed var(--borde);
+  border-radius: var(--radio);
+  color: var(--texto-2);
+  text-align: center;
+  grid-column: 1 / -1;                     /* Ocupa todo el ancho dentro de una rejilla */
+}
+
+.estado .icono {
+  font-size: 2.2rem;
+  color: var(--texto-3);
+}
+
+.estado--error .icono {
+  color: var(--rojo);
+}
+
+.estado p {
+  max-width: 48ch;
+  margin: 0;
+}
+
+.estado strong {
+  color: var(--texto);
+}
+
+/* Esqueleto de carga: bloques grises con un brillo que se desplaza */
+.esqueleto {
+  border-radius: var(--radio);
+  background: linear-gradient(90deg, var(--superficie) 0%, var(--superficie-2) 50%, var(--superficie) 100%);
+  background-size: 200% 100%;
+  animation: brillo 1.4s ease-in-out infinite;
+}
+
+.esqueleto--principal {
+  min-height: 560px;
+}
+
+.esqueleto--tarjeta {
+  min-height: 320px;
+}
+
+.esqueleto--linea {
+  min-height: 64px;
+}
+
+@keyframes brillo {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* Aviso que aparece si los datos se cargan desde el respaldo local */
+.aviso-respaldo {
+  display: none;
+  padding: var(--esp-3) 0;
+  background: rgba(245, 184, 61, 0.12);
+  border-bottom: 1px solid var(--ambar);
+  color: var(--texto);
+  font-size: 0.88rem;
+}
+
+.aviso-respaldo .contenedor {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-3);
+}
+
+.aviso-respaldo .icono {
+  color: var(--ambar);
+}
+
+
+/* ---------------------------------------------------------------------
+   6. INVESTIGACIÓN DESTACADA
+   --------------------------------------------------------------------- */
+.investigacion {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: var(--esp-6);
+  align-items: start;
+}
+
+.investigacion__principal .tarjeta__titulo {
+  font-size: 1.8rem;
+}
+
+.investigacion__lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Elemento de lista con número: usa un contador de CSS */
+.investigacion__lista {
+  counter-reset: estudio;
+}
+
+.investigacion__item {
+  counter-increment: estudio;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--esp-4);
+  padding-bottom: var(--esp-4);
+  border-bottom: 1px solid var(--borde);
+}
+
+.investigacion__item::before {
+  content: "0" counter(estudio);
+  font-family: var(--fuente-mono);
+  font-size: 0.85rem;
+  color: var(--cian);
+}
+
+.investigacion__item h3 {
+  margin: var(--esp-1) 0 var(--esp-2);
+  font-size: 1.1rem;
+}
+
+.investigacion__item h3 a {
+  color: var(--texto);
+}
+
+.investigacion__item h3 a:hover {
+  color: var(--cian);
+}
+
+.investigacion__item p {
+  margin: 0;
+  color: var(--texto-2);
+  font-size: 0.9rem;
+}
+
+
+/* ---------------------------------------------------------------------
+   7. MODEL TRACKER
+   --------------------------------------------------------------------- */
+.tabla-contenedor {
+  overflow-x: auto;                        /* La tabla se desplaza dentro de su caja si no cabe */
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+}
+
+.tabla-modelos {
+  width: 100%;
+  border-collapse: collapse;               /* Bordes unificados (02_IWI_2.pdf, p. 46) */
+  font-size: 0.92rem;
+}
+
+.tabla-modelos caption {
+  padding: var(--esp-4);
+  color: var(--texto-2);
+  font-size: 0.82rem;
+  text-align: left;
+  caption-side: bottom;
+}
+
+.tabla-modelos th,
+.tabla-modelos td {
+  padding: var(--esp-4);
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tabla-modelos thead th {
+  background: var(--fondo-2);
+  font-family: var(--fuente-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+  white-space: nowrap;
+}
+
+/* Cabeceras que permiten ordenar la tabla al hacer clic */
+.tabla-modelos th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  color: inherit;
+}
+
+.tabla-modelos th button:hover,
+.tabla-modelos th[aria-sort] button {
+  color: var(--texto);
+}
+
+.tabla-modelos tbody tr {
+  transition: background-color var(--transicion);
+}
+
+.tabla-modelos tbody tr:hover {
+  background: var(--superficie-2);
+}
+
+.tabla-modelos tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.modelo__nombre {
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.modelo__org {
+  display: block;
+  color: var(--texto-2);
+  font-size: 0.82rem;
+}
+
+.modelo__dato {
+  font-family: var(--fuente-mono);
+  font-size: 0.8rem;
+  color: var(--cian);
+}
+
+.modelo__fecha {
+  font-family: var(--fuente-mono);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.tipo-modelo {
+  display: inline-block;
+  padding: 2px var(--esp-2);
+  border-radius: 6px;
+  background: var(--superficie-2);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pesos-abiertos {
+  color: var(--verde);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.tracker__controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-4);
+  margin-bottom: var(--esp-5);
+}
+
+.tracker__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+}
+
+.interruptor {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  color: var(--texto-2);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.interruptor input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--azul);
+}
+
+
+/* ---------------------------------------------------------------------
+   8. AI RADAR
+   --------------------------------------------------------------------- */
+/* Tarjeta de acceso al radar en la portada */
+.radar-acceso {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: var(--esp-6);
+  align-items: center;
+  padding: var(--esp-7);
+  border: 1px solid var(--borde);
+  border-radius: calc(var(--radio) * 1.5);
+  background:
+    radial-gradient(circle at 85% 50%, rgba(0, 229, 255, 0.16), transparent 55%),
+    var(--superficie);
+  overflow: hidden;
+}
+
+.radar-acceso__cifras {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--esp-4);
+  margin: var(--esp-5) 0;
+}
+
+.cifra {
+  padding: var(--esp-4);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--fondo-2);
+}
+
+.cifra__valor {
+  display: block;
+  font-family: var(--fuente-titular);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--texto);
+}
+
+.cifra__etiqueta {
+  font-size: 0.8rem;
+  color: var(--texto-2);
+}
+
+/* Visual decorativo del radar: círculos concéntricos y barrido giratorio */
+.radar-visual {
+  position: relative;
+  aspect-ratio: 1;
+  max-width: 340px;
+  width: 100%;
+  margin: 0 auto;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle, transparent 0 38px, rgba(0, 229, 255, 0.22) 38px 39px),
+    radial-gradient(circle, rgba(57, 123, 255, 0.12), transparent 70%);
+  border: 1px solid rgba(0, 229, 255, 0.35);
+  overflow: hidden;
+}
+
+.radar-visual::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 0deg, rgba(0, 229, 255, 0.45), transparent 22%);
+  animation: barrido 4s linear infinite;
+}
+
+.radar-visual__punto {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--rojo);
+  box-shadow: 0 0 12px var(--rojo);
+}
+
+@keyframes barrido {
+  to { transform: rotate(360deg); }
+}
+
+/* Página del radar: mapa a la izquierda, listado a la derecha */
+.radar {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: var(--esp-5);
+  align-items: start;
+}
+
+.mapa-contenedor {
+  position: relative;
+  height: 620px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  overflow: hidden;
+  background: var(--fondo-2);
+}
+
+/* Elemento con id="map" requerido por Leaflet (UAX – IWI 2026.pdf, p. 2) */
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+/* En modo oscuro se oscurecen las teselas para integrarlas en el diseño */
+:root:not([data-tema="claro"]) .leaflet-tile-pane {
+  filter: brightness(0.72) contrast(1.08) saturate(0.6) hue-rotate(185deg) invert(0.92);
+}
+
+.mapa-aviso {
+  position: absolute;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: var(--esp-6);
+  text-align: center;
+  color: var(--texto-2);
+}
+
+.leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin-bottom: var(--esp-4);
+}
+
+.leyenda label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--esp-2);
+  padding: var(--esp-1) var(--esp-3);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie);
+  font-size: 0.82rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.leyenda img {
+  width: 16px;
+  height: 20px;
+}
+
+.leyenda input {
+  accent-color: var(--azul);
+}
+
+.lista-ubicaciones {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  max-height: 620px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.ubicacion {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--esp-3);
+  width: 100%;
+  padding: var(--esp-3) var(--esp-4);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie);
+  text-align: left;
+  transition: border-color var(--transicion), background-color var(--transicion);
+}
+
+.ubicacion:hover,
+.ubicacion.activa {
+  border-color: var(--cian);
+  background: var(--superficie-2);
+}
+
+.ubicacion img {
+  width: 20px;
+  height: 24px;
+  margin-top: 2px;
+}
+
+.ubicacion__nombre {
+  display: block;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.ubicacion__ciudad {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--texto-2);
+}
+
+/* Ventanas emergentes (popups) de Leaflet adaptadas a la marca */
+.leaflet-popup-content-wrapper {
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie);
+  color: var(--texto);
+  box-shadow: var(--sombra);
+}
+
+.leaflet-popup-tip {
+  background: var(--superficie);
+}
+
+.leaflet-popup-content {
+  margin: var(--esp-4);
+  font-family: var(--fuente-texto);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.leaflet-popup-content h3 {
+  margin: 0 0 var(--esp-1);
+  font-size: 1.05rem;
+}
+
+.leaflet-popup-content p {
+  margin: var(--esp-2) 0;
+}
+
+.leaflet-container a.leaflet-popup-close-button {
+  color: var(--texto-2);
+}
+
+.popup__tipo {
+  font-family: var(--fuente-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cian);
+}
+
+.leaflet-container {
+  font-family: var(--fuente-texto);
+  background: var(--fondo-2);
+}
+
+
+/* ---------------------------------------------------------------------
+   9. AI TIMELINE
+   --------------------------------------------------------------------- */
+/* Versión horizontal de la portada: desplazamiento lateral con Flexbox */
+.cronologia-mini {
+  display: flex;
+  gap: var(--esp-4);
+  margin: 0;
+  padding: 0 0 var(--esp-4);
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+}
+
+.cronologia-mini__item {
+  position: relative;
+  flex: 0 0 260px;
+  padding: var(--esp-6) var(--esp-4) var(--esp-4);
+  border-top: 2px solid var(--borde);
+  scroll-snap-align: start;
+}
+
+.cronologia-mini__item::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: var(--esp-4);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cat, var(--azul));
+  box-shadow: 0 0 0 4px var(--fondo);
+}
+
+.cronologia-mini__fecha {
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+  color: var(--cian);
+}
+
+.cronologia-mini__item h3 {
+  margin: var(--esp-2) 0;
+  font-size: 1.02rem;
+}
+
+.cronologia-mini__item p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--texto-2);
+}
+
+/* Versión vertical completa de modelos.html */
+.cronologia {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 var(--esp-6);
+  list-style: none;
+}
+
+/* Línea vertical continua dibujada con un pseudoelemento */
+.cronologia::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 7px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--azul), var(--cian), var(--violeta));
+}
+
+.cronologia__mes {
+  margin: var(--esp-6) 0 var(--esp-3);
+  font-family: var(--fuente-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+
+.cronologia__mes:first-child {
+  margin-top: 0;
+}
+
+.evento {
+  position: relative;
+  margin-bottom: var(--esp-3);
+}
+
+.evento::before {
+  content: "";
+  position: absolute;
+  top: 22px;
+  left: calc(var(--esp-6) * -1 + 1px);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid var(--fondo);
+  background: var(--cat, var(--azul));
+}
+
+.evento--previsto::before {
+  background: var(--fondo);
+  border: 2px dashed var(--cat, var(--azul));
+}
+
+.evento__boton {
+  display: grid;
+  grid-template-columns: 120px 1fr auto;
+  align-items: center;
+  gap: var(--esp-4);
+  width: 100%;
+  padding: var(--esp-4);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie);
+  text-align: left;
+  transition: border-color var(--transicion), background-color var(--transicion);
+}
+
+.evento__boton:hover,
+.evento.abierto .evento__boton {
+  border-color: var(--cat, var(--azul));
+  background: var(--superficie-2);
+}
+
+.evento__fecha {
+  font-family: var(--fuente-mono);
+  font-size: 0.8rem;
+  color: var(--cian);
+}
+
+.evento__titulo {
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.evento__flecha {
+  transition: transform var(--transicion);
+  color: var(--texto-2);
+}
+
+.evento.abierto .evento__flecha {
+  transform: rotate(180deg);
+}
+
+/* El detalle está oculto y se despliega con slideToggle() de jQuery */
+.evento__detalle {
+  display: none;
+  padding: var(--esp-4) var(--esp-4) var(--esp-2);
+  color: var(--texto-2);
+}
+
+.evento__detalle p {
+  margin-bottom: var(--esp-3);
+}
+
+.evento__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+}
+
+.estado-evento {
+  font-family: var(--fuente-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ambar);
+}
+
+
+/* ---------------------------------------------------------------------
+   10. PULSO DE LA COMUNIDAD (API EXTERNA DE HACKER NEWS)
+   --------------------------------------------------------------------- */
+.comunidad {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: var(--esp-6);
+}
+
+.comunidad__panel {
+  padding: var(--esp-6);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  align-self: start;
+}
+
+.comunidad__estado {
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin: var(--esp-4) 0;
+  font-family: var(--fuente-mono);
+  font-size: 0.78rem;
+  color: var(--texto-2);
+}
+
+.comunidad__estado.error {
+  color: var(--rojo);
+}
+
+.comunidad__lista {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.externo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  padding: var(--esp-4);
+  border: 1px solid var(--borde);
+  border-left: 3px solid var(--ambar);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie);
+}
+
+.externo__titulo {
+  color: var(--texto);
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.externo__titulo:hover {
+  color: var(--cian);
+}
+
+.externo__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  font-family: var(--fuente-mono);
+  font-size: 0.72rem;
+  color: var(--texto-3);
+}
+
+.etiqueta-externo {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px var(--esp-2);
+  border: 1px solid var(--ambar);
+  border-radius: 6px;
+  color: var(--ambar);
+  font-family: var(--fuente-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.icono-girando {
+  animation: girar 0.9s linear infinite;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ---------------------------------------------------------------------
+   11. FUENTES ORIGINALES
+   --------------------------------------------------------------------- */
+.lista-fuentes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fuente-item a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding: var(--esp-4);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie);
+  color: var(--texto);
+  transition: border-color var(--transicion), transform 0.2s ease;
+}
+
+.fuente-item a:hover {
+  border-color: var(--cian);
+  transform: translateY(-2px);
+}
+
+.fuente-item__nombre {
+  font-weight: 600;
+}
+
+.fuente-item__total {
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+  color: var(--texto-2);
+}
+
+
+/* ---------------------------------------------------------------------
+   12. PANEL "MIS NOTICIAS", AVISOS FLOTANTES Y VOLVER ARRIBA
+   --------------------------------------------------------------------- */
+/* Capa oscura detrás del panel lateral */
+.capa-fondo {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  display: none;
+  background: rgba(3, 6, 12, 0.6);
+}
+
+/* Panel lateral deslizante: se desplaza con transform y la clase .abierto */
+.panel-guardadas {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 100%);
+  background: var(--fondo-2);
+  border-left: 1px solid var(--borde);
+  box-shadow: var(--sombra);
+  transform: translateX(105%);
+  visibility: hidden;
+  transition: transform 0.35s ease, visibility 0.35s;
+}
+
+.panel-guardadas.abierto {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.panel-guardadas__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding: var(--esp-5);
+  border-bottom: 1px solid var(--borde);
+}
+
+.panel-guardadas__cabecera h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.panel-guardadas__cuerpo {
+  flex: 1;
+  padding: var(--esp-5);
+  overflow-y: auto;
+}
+
+.panel-guardadas__pie {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  padding: var(--esp-4) var(--esp-5);
+  border-top: 1px solid var(--borde);
+  font-size: 0.8rem;
+  color: var(--texto-2);
+}
+
+.lista-guardadas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item-guardado {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: var(--esp-3);
+  align-items: center;
+  padding: var(--esp-3);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie);
+}
+
+.item-guardado img {
+  width: 72px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.item-guardado a {
+  color: var(--texto);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.item-guardado a:hover {
+  color: var(--cian);
+}
+
+/* Aviso flotante (toast) que confirma acciones del usuario */
+.aviso-flotante {
+  position: fixed;
+  left: 50%;
+  bottom: var(--esp-6);
+  z-index: 300;
+  display: none;
+  align-items: center;
+  gap: var(--esp-2);
+  padding: var(--esp-3) var(--esp-5);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  background: var(--superficie);
+  box-shadow: var(--sombra);
+  color: var(--texto);
+  font-size: 0.9rem;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.aviso-flotante .icono {
+  color: var(--verde);
+}
+
+/* Botón para volver arriba: jQuery lo muestra con fadeIn() al desplazarse */
+.volver-arriba {
+  position: fixed;
+  right: var(--esp-5);
+  bottom: var(--esp-5);
+  z-index: 150;
+  display: none;
+  width: 48px;
+  height: 48px;
+  box-shadow: var(--sombra-suave);
+}
+
+
+/* ---------------------------------------------------------------------
+   13. PÁGINA DE DETALLE Y MODO ENFOQUE
+   --------------------------------------------------------------------- */
+/* Barra de progreso de lectura: su ancho se actualiza con jQuery en scroll */
+.progreso-lectura {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 250;
+  width: 0;
+  height: 3px;
+  background: var(--degradado-marca);
+}
+
+.articulo {
+  padding: var(--esp-6) 0 var(--esp-7);
+}
+
+.migas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2);
+  margin: 0 0 var(--esp-5);
+  padding: 0;
+  list-style: none;
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+  color: var(--texto-2);
+}
+
+.migas li + li::before {
+  content: "/";
+  margin-right: var(--esp-2);
+  color: var(--texto-3);
+}
+
+.migas a {
+  color: var(--texto-2);
+}
+
+.migas a:hover {
+  color: var(--texto);
+}
+
+/* Estructura de dos columnas: artículo (8) + barra lateral (4) */
+.articulo__rejilla {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: var(--esp-7);
+  align-items: start;
+}
+
+.articulo__cabecera {
+  margin-bottom: var(--esp-5);
+}
+
+.articulo__titulo {
+  margin: var(--esp-3) 0 var(--esp-4);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+}
+
+.articulo__subtitulo {
+  color: var(--texto-2);
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+
+.articulo__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-3) var(--esp-5);
+  padding: var(--esp-4) 0;
+  border-top: 1px solid var(--borde);
+  border-bottom: 1px solid var(--borde);
+  font-family: var(--fuente-mono);
+  font-size: 0.78rem;
+  color: var(--texto-2);
+}
+
+.articulo__meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.articulo__herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin: var(--esp-5) 0;
+}
+
+.articulo__figura {
+  margin: 0 0 var(--esp-6);
+}
+
+.articulo__figura img {
+  width: 100%;
+  border-radius: var(--radio);
+  border: 1px solid var(--borde);
+}
+
+.articulo__figura figcaption {
+  margin-top: var(--esp-2);
+  font-size: 0.8rem;
+  color: var(--texto-3);
+}
+
+/* Cuerpo del artículo: tamaño de letra ajustable con los botones A-/A+ */
+.articulo__cuerpo {
+  --tam-texto: 1.12rem;
+  max-width: 70ch;
+  font-size: var(--tam-texto);
+  line-height: 1.75;
+}
+
+.articulo__cuerpo p:first-child::first-letter {
+  float: left;
+  margin: 6px var(--esp-3) 0 0;
+  font-family: var(--fuente-titular);
+  font-size: 3.6em;
+  font-weight: 700;
+  line-height: 0.8;
+  color: var(--cian);
+}
+
+.claves {
+  margin: 0 0 var(--esp-6);
+  padding: var(--esp-5);
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--cian);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie);
+}
+
+.claves h2 {
+  margin-bottom: var(--esp-3);
+  font-family: var(--fuente-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cian);
+}
+
+.claves ul {
+  margin: 0;
+  padding-left: var(--esp-5);
+}
+
+.claves li {
+  margin-bottom: var(--esp-2);
+}
+
+.contexto {
+  margin: var(--esp-6) 0;
+  padding: var(--esp-5);
+  border-radius: var(--radio-pequeno);
+  background: var(--fondo-2);
+  border: 1px solid var(--borde);
+}
+
+.contexto h2,
+.fuentes-originales h2 {
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.contexto p {
+  margin: 0;
+  color: var(--texto-2);
+}
+
+.fuentes-originales ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  margin: 0 0 var(--esp-5);
+  padding: 0;
+  list-style: none;
+}
+
+.fuentes-originales a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin: var(--esp-5) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.etiquetas li {
+  padding: 2px var(--esp-3);
+  border: 1px solid var(--borde);
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: var(--texto-2);
+}
+
+/* Barra lateral fija mientras se lee (position: sticky) */
+.articulo__lateral {
+  position: sticky;
+  top: calc(var(--alto-cabecera) + var(--esp-5));
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-5);
+}
+
+.ficha {
+  padding: var(--esp-5);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+}
+
+.ficha h2 {
+  margin-bottom: var(--esp-4);
+  font-family: var(--fuente-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--texto-2);
+}
+
+.ficha dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--esp-2) var(--esp-4);
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+.ficha dt {
+  color: var(--texto-3);
+}
+
+.ficha dd {
+  margin: 0;
+  color: var(--texto);
+}
+
+.relacionadas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.relacionadas a {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: var(--esp-3);
+  align-items: center;
+  color: var(--texto);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.relacionadas a:hover {
+  color: var(--cian);
+}
+
+.relacionadas img {
+  width: 80px;
+  height: 52px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.navegacion-noticias {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--esp-4);
+  margin-top: var(--esp-7);
+}
+
+.navegacion-noticias a {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-1);
+  padding: var(--esp-4);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  color: var(--texto);
+  font-weight: 600;
+  transition: border-color var(--transicion);
+}
+
+.navegacion-noticias a:hover {
+  border-color: var(--cian);
+}
+
+.navegacion-noticias a span {
+  font-family: var(--fuente-mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--texto-2);
+}
+
+.navegacion-noticias .siguiente {
+  text-align: right;
+}
+
+/* MODO ENFOQUE: jQuery añade .modo-enfoque al <body> y se ocultan los
+   elementos secundarios para leer sin distracciones */
+.modo-enfoque .barra-superior,
+.modo-enfoque .nav-categorias,
+.modo-enfoque .articulo__lateral,
+.modo-enfoque .pie,
+.modo-enfoque .navegacion-noticias,
+.modo-enfoque .migas {
+  display: none;
+}
+
+.modo-enfoque .articulo__rejilla {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.modo-enfoque .articulo__cuerpo {
+  max-width: none;
+}
+
+.boton.activo {
+  background: var(--cian);
+  color: #04121A;
+}
+
+
+/* ---------------------------------------------------------------------
+   14. FORMULARIO DE CONTACTO Y ACORDEÓN (jQuery UI)
+   --------------------------------------------------------------------- */
+.contacto {
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  gap: var(--esp-7);
+  align-items: start;
+}
+
+.formulario {
+  padding: var(--esp-6);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+}
+
+.formulario__rejilla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--esp-4);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+}
+
+.campo--completo {
+  grid-column: 1 / -1;
+}
+
+.campo label {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: var(--esp-3) var(--esp-4);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--fondo-2);
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.campo textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  outline: none;
+  border-color: var(--azul);
+  box-shadow: 0 0 0 4px rgba(57, 123, 255, 0.18);
+}
+
+/* Estado de error: clase añadida por js/contacto.js tras validar */
+.campo--invalido input,
+.campo--invalido select,
+.campo--invalido textarea {
+  border-color: var(--rojo);
+}
+
+.campo__error {
+  display: none;
+  color: var(--rojo);
+  font-size: 0.8rem;
+}
+
+.campo--invalido .campo__error {
+  display: block;
+}
+
+.campo__ayuda {
+  color: var(--texto-3);
+  font-size: 0.78rem;
+}
+
+.casilla {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-3);
+  font-size: 0.88rem;
+  color: var(--texto-2);
+}
+
+.casilla input {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: var(--azul);
+}
+
+.formulario__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-4);
+  margin-top: var(--esp-5);
+}
+
+.formulario__resultado {
+  display: none;
+  margin-top: var(--esp-5);
+  padding: var(--esp-4);
+  border: 1px solid var(--verde);
+  border-radius: var(--radio-pequeno);
+  background: rgba(46, 211, 154, 0.08);
+}
+
+.contador-caracteres {
+  align-self: flex-end;
+  font-family: var(--fuente-mono);
+  font-size: 0.72rem;
+  color: var(--texto-3);
+}
+
+/* Acordeón de preguntas frecuentes: jQuery UI genera las clases
+   .ui-accordion-header y .ui-accordion-content; aquí se les da el
+   aspecto de la marca sin cargar el tema visual de jQuery UI */
+.acordeon .ui-accordion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--esp-3);
+  margin: var(--esp-2) 0 0;
+  padding: var(--esp-4) var(--esp-5);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie);
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color var(--transicion);
+}
+
+.acordeon .ui-accordion-header:hover,
+.acordeon .ui-accordion-header-active {
+  border-color: var(--cian);
+}
+
+.acordeon .ui-accordion-header-active {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.acordeon .ui-accordion-header::after {
+  content: "+";
+  font-family: var(--fuente-mono);
+  font-size: 1.2rem;
+  color: var(--cian);
+}
+
+.acordeon .ui-accordion-header-active::after {
+  content: "−";
+}
+
+.acordeon .ui-accordion-header-icon {
+  display: none;
+}
+
+.acordeon .ui-accordion-content {
+  padding: var(--esp-4) var(--esp-5);
+  border: 1px solid var(--cian);
+  border-top: 0;
+  border-radius: 0 0 var(--radio-pequeno) var(--radio-pequeno);
+  background: var(--fondo-2);
+  color: var(--texto-2);
+}
+
+.acordeon .ui-accordion-content p:last-child {
+  margin-bottom: 0;
+}
+
+/* Leyenda de tipos de fuente (transparencia editorial) */
+.leyenda-fuentes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--esp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.leyenda-fuentes li {
+  padding: var(--esp-5);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+}
+
+.leyenda-fuentes p {
+  margin: var(--esp-3) 0 0;
+  color: var(--texto-2);
+  font-size: 0.9rem;
+}
+
+
+/* ---------------------------------------------------------------------
+   15. CABECERA DE PÁGINAS INTERIORES Y AVISOS
+   --------------------------------------------------------------------- */
+.cabecera-pagina {
+  padding: var(--esp-7) 0 var(--esp-6);
+  border-bottom: 1px solid var(--borde);
+  background:
+    radial-gradient(ellipse at 90% 0%, rgba(57, 123, 255, 0.16), transparent 50%),
+    var(--fondo);
+}
+
+.cabecera-pagina h1 {
+  margin: var(--esp-3) 0;
+}
+
+.cabecera-pagina p {
+  max-width: 68ch;
+  margin: 0;
+  color: var(--texto-2);
+  font-size: 1.1rem;
+}
+
+.aviso {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--esp-3);
+  margin: var(--esp-5) 0;
+  padding: var(--esp-4) var(--esp-5);
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--azul);
+  border-radius: var(--radio-pequeno);
+  background: var(--superficie);
+  color: var(--texto-2);
+  font-size: 0.9rem;
+}
+
+.aviso .icono {
+  color: var(--azul);
+}
+
+.aviso p {
+  margin: 0;
+}
+
+.aviso--ambar {
+  border-left-color: var(--ambar);
+}
+
+.aviso--ambar .icono {
+  color: var(--ambar);
+}
+
+.subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin-top: var(--esp-5);
+}
