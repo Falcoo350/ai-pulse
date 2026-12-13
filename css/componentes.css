@@ -3076,3 +3076,38 @@ img[src*="img/noticias/"] {
   isolation: isolate;
   z-index: 0;
 }
+
+/* 18.5 Logotipo: cabecera tipográfica de periódico. El nombre con serifa
+   y el eslogan quedan entre un filete grueso arriba y uno fino abajo, como
+   la mancheta de un diario impreso. Sin imagen: es texto con la fuente
+   Source Serif 4, así que se lee igual de nítido a cualquier tamaño */
+.logo__texto {
+  align-items: center;
+  padding: 5px 2px 4px;
+  border-top: 3px solid var(--tinta);
+  border-bottom: 1px solid var(--tinta);
+  text-align: center;
+}
+
+.logo__nombre {
+  font-size: 1.75rem;
+  letter-spacing: -0.015em;
+}
+
+.logo__lema {
+  margin-top: 3px;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--texto);
+}
+
+/* La mancheta pierde el eslogan en móvil; se conservan los filetes */
+@media screen and (max-width: 480px) {
+  .logo__texto {
+    padding: 3px 2px 2px;
+  }
+
+  .logo__nombre {
+    font-size: 1.6rem;
+  }
+}

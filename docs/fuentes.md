@@ -47,7 +47,7 @@ Cobertura independiente: se revisó la sección de IA de TechCrunch (6-13 de dic
 
 | Recurso | Origen | Licencia |
 |---|---|---|
-| Logotipo, símbolo y favicon (`img/branding/`, `favicon/`) | Diseño original del proyecto en SVG: una «P» con remates y punto final sobre cuadrado rojo, dibujada con trazados (sin tipografía). Los PNG/ICO se exportaron desde ese mismo SVG. | Propio |
+| Logotipo, símbolo y favicon (`img/branding/`, `favicon/`) | Diseño original del proyecto. El logotipo es una cabecera tipográfica (nombre en Source Serif 4 entre filetes). El favicon es una «A» blanca sobre tinta con un filete rojo; la letra es el glifo de DejaVu Serif Bold (licencia libre de Bitstream Vera/DejaVu) convertido en trazado SVG. Los PNG/ICO se exportaron desde ese mismo SVG. | Propio |
 | Ilustraciones de noticias (`img/noticias/n001.svg` … `n017.svg`) | Ilustraciones vectoriales planas (tinta sobre papel) creadas para el proyecto. **No son fotografías** de los acontecimientos y así se indica en cada pie de imagen. | Propio |
 | Marcadores del mapa (`img/iconos/pin-*.svg`) | Diseño original en SVG. | Propio |
 | Iconos de la interfaz | [Material Symbols](https://fonts.google.com/icons) de Google, cargados como fuente (02_IWI_2.pdf, p. 39). | Apache 2.0 |

@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Logotipo horizontal de AI PULSE: símbolo «P.» + nombre con serifa + eslogan.
-     Versión para fondos claros. -->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" width="320" height="64" role="img" aria-labelledby="t">
+<!-- Logotipo de AI PULSE: cabecera tipográfica de periódico. Nombre con
+     serifa entre un filete grueso superior y uno fino inferior, con el
+     eslogan espaciado debajo. Versión para fondos claros. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 92" width="300" height="92" role="img" aria-labelledby="t">
   <title id="t">AI PULSE · The Intelligence Behind Tomorrow</title>
-  <!-- Símbolo (idéntico a simbolo.svg) -->
-  <rect width="64" height="64" rx="6" fill="#C8102E"/>
-  <path fill-rule="evenodd" fill="#FAF9F6" d="M10 12 H38 A13 13 0 0 1 38 38 H28 V47 H33 V52 H10 V47 H15 V17 H10 Z M28 18 H36 A7 7 0 0 1 36 32 H28 Z"/>
-  <rect x="42" y="45" width="8" height="7" fill="#141414"/>
-  <!-- Nombre con serifa, en tinta -->
-  <text x="80" y="38" font-family="'Source Serif 4', Georgia, serif" font-size="31" font-weight="700" fill="#141414">AI Pulse</text>
-  <!-- Eslogan -->
-  <text x="81" y="56" font-family="'IBM Plex Sans', Arial, sans-serif" font-size="9.5" letter-spacing="1.4" fill="#545454">THE INTELLIGENCE BEHIND TOMORROW</text>
+  <!-- Filete superior grueso -->
+  <rect x="0" y="0" width="300" height="4" fill="#141414"/>
+  <!-- Nombre con serifa, centrado -->
+  <text x="150" y="52" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="44" font-weight="700" letter-spacing="-0.4" fill="#141414">AI Pulse</text>
+  <!-- Eslogan espaciado -->
+  <text x="150" y="74" text-anchor="middle" font-family="'IBM Plex Sans', Arial, sans-serif" font-size="9.5" letter-spacing="2.4" fill="#141414">THE INTELLIGENCE BEHIND TOMORROW</text>
+  <!-- Filete inferior fino -->
+  <rect x="0" y="86" width="300" height="1.5" fill="#141414"/>
 </svg>

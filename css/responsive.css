@@ -387,14 +387,6 @@
     gap: var(--esp-2);
   }
 
-  .logo__simbolo {
-    width: 34px;
-    height: 34px;
-  }
-
-  .logo__nombre {
-    font-size: 1.15rem;
-  }
 
   .ultima-hora__etiqueta {
     padding: 0 var(--esp-3);

@@ -429,11 +429,6 @@ main {
   color: var(--texto);
 }
 
-.logo__simbolo {
-  width: 40px;
-  height: 40px;
-  transition: transform var(--transicion);
-}
 
 
 .logo__texto {

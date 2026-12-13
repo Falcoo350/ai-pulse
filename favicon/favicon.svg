@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Símbolo de AI PULSE: una «P» de palo seco con remates rectos seguida de
-     un punto, como la inicial de una cabecera de periódico. El cuadrado rojo
-     es el color de acento del sitio y el punto negro cierra la marca.
-     Dibujado con trazados (sin tipografía) para que se vea igual en todos
-     los navegadores. Diseño original del proyecto. -->
+<!-- Símbolo de AI PULSE (favicon): la inicial «A» con serifa en blanco sobre
+     un cuadrado de tinta, subrayada con un filete rojo, el color de acento.
+     Remite a la cabecera tipográfica del sitio, como los periódicos que usan
+     su inicial como icono. La letra es un trazado (glifo de DejaVu Serif Bold,
+     licencia libre) para que se vea igual sin cargar ninguna tipografía. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
   <title id="t">Símbolo de AI PULSE</title>
-  <!-- Fondo: cuadrado rojo de esquinas suavizadas -->
-  <rect width="64" height="64" rx="6" fill="#C8102E"/>
-  <!-- Letra P: asta con remates y panza; la contraforma se vacía con evenodd -->
-  <path fill-rule="evenodd" fill="#FAF9F6" d="M10 12 H38 A13 13 0 0 1 38 38 H28 V47 H33 V52 H10 V47 H15 V17 H10 Z M28 18 H36 A7 7 0 0 1 36 32 H28 Z"/>
-  <!-- Punto final -->
-  <rect x="42" y="45" width="8" height="7" fill="#141414"/>
+  <!-- Fondo de tinta -->
+  <rect width="64" height="64" fill="#141414"/>
+  <!-- Letra A -->
+  <path fill="#FAF9F6" d="M13.46 46V43.24H16.24L29.04 12H34.48L47.3 43.24H50.54V46H34.62V43.24H37.94L35.14 36.3H22.37L19.52 43.24H23.57V46ZM23.48 33.54H34.03L28.79 20.54Z"/>
+  <!-- Filete rojo bajo la letra -->
+  <rect x="12" y="51" width="40" height="4" fill="#C8102E"/>
 </svg>
