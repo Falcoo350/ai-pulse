@@ -100,29 +100,6 @@
     display: none;
   }
 
-  /* Reglas de la antigua portada con noticia principal y columna lateral, se conservan aunque esas clases ya no aparecen */
-  .portada__principal,
-  .portada__lateral {
-    grid-column: span 12;
-  }
-
-  .portada__lateral {
-    flex-direction: row;
-  }
-
-  .portada__lateral .tarjeta {
-    flex: 1 1 0;
-  }
-
-  .portada__lateral .tarjeta:not(.tarjeta--compacta) {
-    flex-direction: column;
-  }
-
-  .portada__lateral .tarjeta--horizontal .tarjeta__enlace-imagen {
-    flex: none;
-    aspect-ratio: 16 / 9;
-  }
-
   .principal {
     min-height: 480px;
   }
@@ -209,19 +186,6 @@
 
   .portada {
     padding-top: var(--esp-5);
-  }
-
-  /* Más reglas de la antigua portada que se mantienen sin efecto */
-  .principal__contenido {
-    padding: var(--esp-6) var(--esp-5) var(--esp-5);
-  }
-
-  .portada__lateral {
-    flex-direction: column;
-  }
-
-  .portada__lateral .tarjeta {
-    flex: 0 0 auto;
   }
 
   /* Las destacadas se apilan en una sola columna */
@@ -390,26 +354,9 @@
     min-height: 440px;
   }
 
-  .principal__titulo {
-    font-size: 1.65rem;
-  }
-
-  .principal__resumen {
-    font-size: 0.95rem;
-  }
-
   /* Tarjetas con menos relleno y las horizontales pasan a vertical */
   .tarjeta__cuerpo {
     padding: var(--esp-4);
-  }
-
-  .tarjeta--horizontal {
-    flex-direction: column;
-  }
-
-  .tarjeta--horizontal .tarjeta__enlace-imagen {
-    flex: none;
-    aspect-ratio: 16 / 9;
   }
 
   /* Los desplegables del explorador se apilan y el resumen puede saltar de línea */
@@ -419,15 +366,6 @@
 
   .explorador__resumen {
     flex-wrap: wrap;
-  }
-
-  /* Reglas de unas cifras que ya no se usan en la portada */
-  .radar-acceso__cifras {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .cifra__valor {
-    font-size: 1.6rem;
   }
 
   /* El formulario de contacto pasa a una columna */

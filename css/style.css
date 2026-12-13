@@ -58,6 +58,8 @@
   --ancho-max: 1240px;
   --transicion: 0.2s ease;
   --alto-cabecera: 72px;
+  --lamina: #EDEAE2;
+  --lamina-banda: #FFFFFF;
 }
 
 /* Tema oscuro: cuando la etiqueta html tiene data-tema oscuro se sustituyen los mismos colores por su versión oscura */
@@ -83,6 +85,8 @@
   --sobre-acento: #151515;
   --vidrio: #1F1F1F;
   --fondo-cabecera: #151515;
+  --lamina: #E6E2D8;
+  --lamina-banda: #F4F2EC;
 }
 
 /* box-sizing border-box hace que el relleno y el borde cuenten dentro del ancho, así las medidas son predecibles */
@@ -142,6 +146,7 @@ a {
   color: var(--enlace);
   text-decoration: none;
   transition: color var(--transicion);
+  text-underline-offset: 3px;
 }
 
 a:hover {
@@ -238,27 +243,6 @@ p {
   margin: 0 0 var(--esp-4);
 }
 
-/* Clase antigua para textos pequeños en mayúsculas sobre los títulos, se mantiene por compatibilidad */
-.antetitulo {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--esp-2);
-  font-family: var(--fuente-mono);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--texto-2);
-}
-
-/* Clase antigua de texto con degradado, en este diseño el degradado es un color plano */
-.texto-degradado {
-  background: var(--degradado-marca);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
 /* Contenedor centrado con ancho máximo y márgenes laterales, envuelve el contenido de cada sección */
 .contenedor {
   width: 100%;
@@ -277,6 +261,8 @@ p {
   background-color: var(--fondo-2);
   border-top: 1px solid var(--borde);
   border-bottom: 1px solid var(--borde);
+  background: var(--fondo-2);
+  border: 0;
 }
 
 /* Cabecera de cada sección con Flexbox: título y descripción a la izquierda y el botón a la derecha */
@@ -286,8 +272,10 @@ p {
   justify-content: space-between;
   gap: var(--esp-5);
   margin-bottom: var(--esp-6);
-  padding-bottom: var(--esp-4);
-  border-bottom: 1px solid var(--borde);
+  border-top: 3px solid var(--tinta);
+  border-bottom: 0;
+  padding-top: var(--esp-4);
+  padding-bottom: 0;
 }
 
 .seccion__titulo {
@@ -298,11 +286,6 @@ p {
   max-width: 60ch;
   margin: var(--esp-2) 0 0;
   color: var(--texto-2);
-}
-
-/* Número de sección de una versión anterior, ya no aparece en el HTML */
-.seccion__numero {
-  color: var(--cian);
 }
 
 /* El contenido principal ocupa al menos la mayor parte de la pantalla para que el pie no suba */
@@ -353,9 +336,8 @@ main {
   height: 8px;
   border-radius: 50%;
   background: var(--rojo);
-  box-shadow: 0 0 0 0 rgba(255, 64, 87, 0.6);
-  /* La animación latido se repite cada dos segundos sin parar */
-  animation: latido 2s infinite;
+  animation: none;
+  box-shadow: none;
 }
 
 /* Animación con keyframes: una sombra que crece y se desvanece alrededor del punto */
@@ -372,16 +354,15 @@ main {
   /* z-index 100 la pone por encima del contenido, el panel lateral y los avisos van todavía más arriba */
   z-index: 100;
   background: var(--fondo-cabecera);
-  /* backdrop-filter desenfoca lo que pasa por debajo, se añade el prefijo webkit para Safari */
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--borde);
   transition: box-shadow var(--transicion);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 
 /* Estado de la cabecera cuando ya se ha bajado, lo pone y lo quita main.js */
 .cabecera.cabecera--desplazada {
-  box-shadow: var(--sombra-suave);
+  box-shadow: 0 1px 0 var(--borde);
 }
 
 /* Fila interior de la cabecera con el logotipo, el menú y los botones */
@@ -410,24 +391,31 @@ main {
   display: flex;
   flex-direction: column;
   line-height: 1;
+  align-items: center;
+  padding: 5px 2px 4px;
+  border-top: 3px solid var(--tinta);
+  border-bottom: 1px solid var(--tinta);
+  text-align: center;
 }
 
 /* Nombre con la tipografía con serifa de los titulares */
 .logo__nombre {
   font-family: var(--fuente-titular);
   font-weight: 700;
-  font-size: 1.5rem;
-  letter-spacing: -0.01em;
+  font-size: 1.75rem;
+  letter-spacing: -0.015em;
 }
 
 /* Eslogan pequeño, espaciado y en mayúsculas */
 .logo__lema {
-  margin-top: 4px;
   font-family: var(--fuente-mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.16em;
-  color: var(--texto-2);
   text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  margin-top: 3px;
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  color: var(--texto);
 }
 
 /* Menú principal: ocupa todo el espacio libre y coloca los enlaces en fila con Flexbox */
@@ -450,19 +438,21 @@ main {
   align-items: center;
   gap: 6px;
   padding: var(--esp-2) var(--esp-3);
-  border-radius: 999px;
   color: var(--texto-2);
   font-size: 0.92rem;
   font-weight: 500;
   white-space: nowrap;
   transition: color var(--transicion), background-color var(--transicion);
+  border-radius: 0;
+  padding-left: 0;
+  padding-right: 0;
+  margin-right: var(--esp-4);
 }
 
 /* El enlace de la página actual y el que tiene el ratón encima se destacan */
 .nav-principal__enlace:hover,
 .nav-principal__enlace.activo {
   color: var(--texto);
-  background: var(--superficie);
 }
 
 .nav-principal__enlace.activo {
@@ -557,7 +547,6 @@ main {
 .nav-categorias__enlace:hover,
 .nav-categorias__enlace.activo {
   color: var(--texto);
-  border-bottom-color: var(--cian);
 }
 
 /* La categoría Última hora va siempre en rojo */
@@ -574,7 +563,6 @@ main {
 .ultima-hora {
   display: flex;
   align-items: stretch;
-  background: var(--fondo-2);
   border-bottom: 1px solid var(--borde);
   overflow: hidden;
 }
@@ -585,15 +573,15 @@ main {
   align-items: center;
   gap: var(--esp-2);
   padding: 0 var(--esp-5);
-  background: var(--rojo);
-  color: #FFFFFF;
-  font-family: var(--fuente-mono);
   font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
   text-transform: uppercase;
   white-space: nowrap;
   z-index: 1;
+  border-right: 1px solid var(--borde);
+  color: var(--rojo);
+  font-family: var(--fuente-texto);
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
 /* La ventana de titulares se puede desplazar en horizontal con el dedo o el ratón, no se mueve sola */
@@ -603,6 +591,9 @@ main {
   position: relative;
   overflow-x: auto;
   scrollbar-width: thin;
+  -webkit-mask-image: none;
+  mask-image: none;
+  scrollbar-color: var(--borde) transparent;
 }
 
 /* La lista ocupa todo lo que miden sus titulares para poder desplazarla */
@@ -645,10 +636,9 @@ main {
 .pie {
   margin-top: var(--esp-8);
   padding: var(--esp-8) 0 var(--esp-6);
-  background: var(--fondo-2);
-  border-top: 1px solid var(--borde);
   color: var(--texto-2);
   font-size: 0.92rem;
+  background: var(--negro);
 }
 
 /* Cuatro columnas con Grid: la de la marca es más ancha que las de enlaces */

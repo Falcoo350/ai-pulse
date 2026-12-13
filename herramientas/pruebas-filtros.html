@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- Página de pruebas de la búsqueda y los filtros de js/filtros.js, no forma parte de la web publicada -->
+<!-- Se abre en el navegador y muestra en verde las comprobaciones que pasan y en rojo las que fallan -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pruebas de filtros · AI PULSE</title>
+  <!-- Estilos mínimos para leer el resultado -->
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; color: #141414; }
+    li { margin: 0.3rem 0; }
+    .bien { color: #2F6B3F; }
+    .mal { color: #C8102E; font-weight: bold; }
+  </style>
+  <!-- jQuery y los dos archivos que se prueban, con rutas relativas desde esta carpeta -->
+  <script src="../libs/jquery/jquery-4.0.0.min.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/filtros.js"></script>
+</head>
+<body>
+  <h1>Pruebas de la búsqueda y los filtros</h1>
+  <!-- Resumen con el número de pruebas superadas -->
+  <p id="resumen"></p>
+  <!-- Lista con el resultado de cada prueba -->
+  <ul id="resultados"></ul>
+
+  <script>
+    // main.js intenta leer la fecha de la edición desde data, así que corregimos la ruta para esta carpeta
+    AIPulse.rutas.noticias = "../data/noticias.json";
+
+    // Noticias de prueba fijas, así el resultado no depende de lo que haya en noticias.json
+    var categorias = [
+      { id: "modelos", nombre: "Modelos IA" },
+      { id: "etica", nombre: "Ética y regulación" }
+    ];
+    var noticias = [
+      { id: "n101", titular: "Bruselas aprueba la regulación de la IA", subtitulo: "Nuevas normas", fuente: "Comisión Europea", categoria: "etica", tipoFuente: "regulacion", etiquetas: ["AI Act"], fechaPublicacion: "2026-12-02", ultimaHora: false },
+      { id: "n102", titular: "Llega un modelo de voz", subtitulo: "Traducción en directo", fuente: "Google", categoria: "modelos", tipoFuente: "anuncio", etiquetas: ["Gemini"], fechaPublicacion: "2026-12-10", ultimaHora: true },
+      { id: "n103", titular: "Análisis de los modelos abiertos", subtitulo: "Pesos publicados", fuente: "AI PULSE", categoria: "modelos", tipoFuente: "analisis", etiquetas: ["código abierto"], fechaPublicacion: "2026-12-05", ultimaHora: false }
+    ];
+
+    // Criterios por defecto del explorador, cada prueba cambia solo lo que necesita
+    function criterios(cambios) {
+      return $.extend({ categoria: "todas", texto: "", tipo: "todos", orden: "recientes" }, cambios);
+    }
+
+    // Devuelve solo los ids de las noticias filtradas, así es fácil compararlos
+    function ids(cambios) {
+      return $.map(AIPulse.filtrarNoticias(noticias, criterios(cambios), categorias), function (n) {
+        return n.id;
+      }).join(",");
+    }
+
+    // Lista de pruebas: un nombre, el valor obtenido y el valor esperado
+    var pruebas = [
+      ["normalizar quita tildes y mayúsculas", AIPulse.normalizar("Ética IA"), "etica ia"],
+      ["normalizar acepta un valor vacío", AIPulse.normalizar(null), ""],
+      ["buscar sin tilde encuentra la palabra con tilde", ids({ texto: "regulacion" }), "n101"],
+      ["buscar con tilde y mayúsculas también funciona", ids({ texto: "ANÁLISIS" }), "n103"],
+      ["la búsqueda mira también fuente, categoría y etiquetas", ids({ texto: "gemini" }), "n102"],
+      ["con varias palabras tienen que estar todas", ids({ texto: "modelo voz" }), "n102"],
+      ["una palabra que no está no devuelve nada", ids({ texto: "blockchain" }), ""],
+      ["la categoría Última hora deja solo las urgentes", ids({ categoria: "ultima" }), "n102"],
+      ["filtrar por categoría", ids({ categoria: "modelos" }), "n102,n103"],
+      ["filtrar por tipo de fuente", ids({ tipo: "regulacion" }), "n101"],
+      ["orden por defecto: de la más reciente a la más antigua", ids({}), "n102,n103,n101"],
+      ["orden de la más antigua a la más reciente", ids({ orden: "antiguas" }), "n101,n103,n102"],
+      ["orden alfabético del titular", ids({ orden: "alfabetico" }), "n103,n101,n102"]
+    ];
+
+    // Prueba del resaltado: la palabra marcada conserva su tilde original aunque se busque sin ella
+    var $titular = $("<p>");
+    AIPulse.resaltar($titular, "Nueva Ética europea", "etica");
+    pruebas.push(["resaltar marca la palabra con su tilde original", $titular.find("mark").text(), "Ética"]);
+    pruebas.push(["resaltar no cambia el texto completo", $titular.text(), "Nueva Ética europea"]);
+
+    // Recorremos las pruebas, pintamos cada resultado y contamos cuántas pasan
+    var superadas = 0;
+    $.each(pruebas, function (indice, prueba) {
+      var bien = prueba[1] === prueba[2];
+      if (bien) {
+        superadas++;
+      }
+      // console.assert deja el fallo también en la consola del navegador
+      console.assert(bien, prueba[0], "obtenido:", prueba[1], "esperado:", prueba[2]);
+      $("#resultados").append(
+        $("<li>", { "class": bien ? "bien" : "mal" })
+          .text((bien ? "Superada: " : "Fallida: ") + prueba[0] + (bien ? "" : ", se obtuvo «" + prueba[1] + "» y se esperaba «" + prueba[2] + "»"))
+      );
+    });
+    $("#resumen").text(superadas + " de " + pruebas.length + " pruebas superadas.");
+  </script>
+</body>
+</html>

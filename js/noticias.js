@@ -634,6 +634,10 @@
     $("#destacadas, #investigacion-principal, #investigacion-lista").empty();
     $("#resultados").empty().append($error.clone());
     $("#ticker-pista").empty().append($("<li>", { "class": "ultima-hora__item" }).text("Noticias no disponibles en este momento."));
+    // La cronología solo se pide si llegan las noticias, así que aquí se quita su esqueleto de carga
+    $("#cronologia-mini").empty();
+    // El contador deja de decir Cargando noticias porque ya no va a llegar ninguna
+    $("#contador-resultados").text("");
   }
 
   // Punto de entrada: cuando el HTML está listo arranca todo lo de la portada

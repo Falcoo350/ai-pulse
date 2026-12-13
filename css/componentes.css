@@ -10,25 +10,18 @@
   min-height: 44px;
   padding: var(--esp-2) var(--esp-5);
   border: 1px solid transparent;
-  border-radius: var(--radio-pequeno);
-  background: var(--azul);
-  color: var(--sobre-acento);
-  font-family: var(--fuente-mono);
-  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   line-height: 1.2;
   text-align: center;
   /* La transición suaviza el cambio de color al pasar el ratón */
   transition: transform 0.2s ease, background-color var(--transicion), border-color var(--transicion), color var(--transicion);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 /* Al pasar el ratón el botón se oscurece un poco */
 .boton:hover {
   transform: translateY(-2px);
-  color: var(--sobre-acento);
-  background: var(--azul);
   box-shadow: var(--resplandor);
 }
 
@@ -92,11 +85,6 @@
   transition: background-color var(--transicion), border-color var(--transicion), color var(--transicion), transform 0.2s ease;
 }
 
-.boton-icono:hover {
-  border-color: var(--azul);
-  transform: translateY(-1px);
-}
-
 /* Versión pequeña del botón de icono */
 .boton-icono--pequeno {
   width: 34px;
@@ -112,7 +100,6 @@
   min-width: 20px;
   height: 20px;
   padding: 0 5px;
-  border-radius: 999px;
   background: var(--rojo);
   color: #FFFFFF;
   font-family: var(--fuente-mono);
@@ -120,6 +107,7 @@
   font-weight: 600;
   line-height: 20px;
   text-align: center;
+  border-radius: 2px;
 }
 
 /* Si el contador vale cero el atributo data-valor la oculta */
@@ -147,13 +135,6 @@
   border-color: var(--cian);
 }
 
-/* Cuando la noticia ya está guardada el botón se colorea y el icono se rellena */
-.boton-guardar.guardada {
-  color: var(--cian);
-  border-color: var(--cian);
-  background: rgba(0, 229, 255, 0.08);
-}
-
 .boton-guardar.guardada .icono {
   font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
 }
@@ -174,16 +155,18 @@
   display: inline-flex;
   align-items: center;
   gap: var(--esp-2);
-  min-height: 38px;
-  padding: var(--esp-1) var(--esp-4);
-  border: 1px solid var(--borde);
-  border-radius: 999px;
-  background: var(--superficie);
-  color: var(--texto-2);
   font-size: 0.85rem;
   font-weight: 500;
   white-space: nowrap;
   transition: all var(--transicion);
+  min-height: 34px;
+  padding: var(--esp-1) 0;
+  margin-right: var(--esp-4);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: none;
+  color: var(--texto-2);
 }
 
 /* Punto de color de la categoría delante del texto, el color llega por la variable cat */
@@ -200,16 +183,8 @@
   display: none;
 }
 
-/* Chip con el ratón encima y chip activo */
-.chip:hover {
-  color: var(--texto);
-  border-color: var(--cat);
-}
-
 .chip.activo {
-  background: var(--cat);
-  border-color: var(--cat);
-  color: var(--sobre-acento);
+  font-weight: 600;
 }
 
 .chip.activo::before {
@@ -222,12 +197,12 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--fuente-mono);
   font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--cat);
+  color: var(--texto);
+  font-family: var(--fuente-texto);
+  font-weight: 700;
+  letter-spacing: 0.06em;
 }
 
 /* Pequeña marca de color delante de la etiqueta */
@@ -236,6 +211,7 @@
   width: 14px;
   height: 2px;
   background: var(--cat);
+  display: none;
 }
 
 /* Etiqueta del tipo de fuente con un color distinto según el valor de data-tipo */
@@ -276,15 +252,15 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px var(--esp-2);
   border-radius: 6px;
-  background: var(--rojo);
-  color: #FFFFFF;
-  font-family: var(--fuente-mono);
   font-size: 0.65rem;
-  font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
+  padding: 0;
+  background: none;
+  color: var(--rojo);
+  font-family: var(--fuente-texto);
+  font-weight: 700;
 }
 
 /* Bloque de la antigua portada con noticia principal y columna lateral, se conserva aunque esas clases ya no se usan */
@@ -292,49 +268,17 @@
   padding: var(--esp-6) 0 var(--esp-7);
 }
 
-/* Rejilla de doce columnas con Grid */
-.portada__rejilla {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: var(--esp-5);
-}
-
-.portada__principal {
-  grid-column: span 8;
-}
-
-.portada__lateral {
-  grid-column: span 4;
-  display: flex;
-  flex-direction: column;
-  gap: var(--esp-5);
-}
-
 /* Antigua noticia principal con la imagen de fondo */
 .principal {
   position: relative;
-  display: flex;
   align-items: flex-end;
-  min-height: 520px;
   height: 100%;
-  border-radius: var(--radio);
-  overflow: hidden;
-  background: var(--superficie);
   isolation: isolate;
-}
-
-.principal__imagen {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-  transition: transform 0.8s ease;
-}
-
-.principal:hover .principal__imagen {
-  transform: scale(1.03);
+  display: block;
+  min-height: 0;
+  border-radius: 0;
+  background: none;
+  overflow: visible;
 }
 
 /* Degradado oscuro para que el texto se leyera sobre la imagen */
@@ -344,62 +288,11 @@
   inset: 0;
   z-index: -1;
   background: linear-gradient(180deg, rgba(8, 11, 18, 0) 25%, rgba(8, 11, 18, 0.82) 62%, rgba(8, 11, 18, 0.97) 100%);
-}
-
-.principal__contenido {
-  padding: var(--esp-7) var(--esp-6) var(--esp-6);
-  color: #F5F7FA;
-}
-
-.principal__meta {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: var(--esp-3);
-  margin-bottom: var(--esp-4);
-}
-
-.principal__titulo {
-  max-width: 22ch;
-  font-size: clamp(1.9rem, 3.6vw, 3.1rem);
-}
-
-.principal__titulo a {
-  color: #F5F7FA;
-}
-
-.principal__titulo a:hover {
-  color: #FFFFFF;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 6px;
-}
-
-.principal__resumen {
-  max-width: 60ch;
-  color: #C8D2E0;
-  font-size: 1.05rem;
-}
-
-.principal__pie {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--esp-4);
-  margin-top: var(--esp-5);
-  font-family: var(--fuente-mono);
-  font-size: 0.78rem;
-  color: #AEB9CA;
+  display: none;
 }
 
 .principal .tipo-fuente {
   border-color: rgba(245, 247, 250, 0.35);
-  color: #E2E8F0;
-}
-
-.principal .boton-guardar {
-  border-color: rgba(245, 247, 250, 0.35);
-  color: #F5F7FA;
 }
 
 /* Fila de destacadas con Grid: la primera tarjeta ocupa más columnas que las otras dos */
@@ -458,7 +351,7 @@
 
 /* Pequeño zoom de la imagen al pasar el ratón por la tarjeta */
 .tarjeta:hover .tarjeta__imagen {
-  transform: scale(1.05);
+  transform: none;
 }
 
 /* Cuerpo de la tarjeta con el texto */
@@ -467,7 +360,7 @@
   flex-direction: column;
   flex: 1;
   gap: var(--esp-3);
-  padding: var(--esp-5);
+  padding: var(--esp-4) 0 0;
 }
 
 /* Línea de etiquetas de la tarjeta */
@@ -513,11 +406,10 @@
   justify-content: space-between;
   gap: var(--esp-3);
   margin-top: auto;
-  padding-top: var(--esp-3);
-  border-top: 1px dashed var(--borde);
   font-family: var(--fuente-mono);
   font-size: 0.75rem;
   color: var(--texto-3);
+  padding-top: 0;
 }
 
 /* Variantes de la tarjeta: la grande tiene el titular más grande */
@@ -529,43 +421,11 @@
 .tarjeta--compacta {
   flex-direction: row;
   gap: var(--esp-4);
-  padding: var(--esp-5);
+  padding: var(--esp-4) 0 0;
 }
 
 .tarjeta--compacta .tarjeta__cuerpo {
   padding: 0;
-}
-
-/* La horizontal pone la imagen a la izquierda del texto */
-.tarjeta--horizontal {
-  flex-direction: row;
-}
-
-.tarjeta--horizontal .tarjeta__enlace-imagen {
-  flex: 0 0 38%;
-  aspect-ratio: auto;
-}
-
-.tarjeta--horizontal .tarjeta__titulo {
-  font-size: 1.08rem;
-}
-
-/* Ajustes de las tarjetas de la antigua columna lateral */
-.portada__lateral .tarjeta {
-  height: auto;
-  flex: 1 0 auto;
-}
-
-.portada__lateral .tarjeta__enlace-imagen {
-  aspect-ratio: 21 / 9;
-}
-
-.portada__lateral .tarjeta--compacta {
-  flex: 0 0 auto;
-}
-
-.portada__lateral .tarjeta__titulo {
-  font-size: 1.1rem;
 }
 
 /* Controles del explorador con Grid: el buscador ocupa más que los desplegables */
@@ -696,8 +556,8 @@
 }
 
 .conmutador-vista button.activo {
-  background: var(--azul);
-  color: var(--sobre-acento);
+  background: var(--tinta);
+  color: var(--fondo);
 }
 
 /* Rejilla de resultados con Grid: auto-fill y minmax crean tantas columnas de al menos 300 píxeles como quepan */
@@ -714,6 +574,8 @@
 
 .rejilla-noticias.vista-lista .tarjeta {
   flex-direction: row;
+  padding-bottom: var(--esp-5);
+  border-bottom: 1px solid var(--borde);
 }
 
 .rejilla-noticias.vista-lista .tarjeta__enlace-imagen {
@@ -842,6 +704,7 @@ mark {
   display: block;
   padding-bottom: var(--esp-4);
   border-bottom: 1px solid var(--borde);
+  padding-top: 0;
 }
 
 .investigacion__item h3 {
@@ -1015,17 +878,14 @@ mark {
 
 /* Bloque de acceso a AI Radar en la portada */
 .radar-acceso {
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
   gap: var(--esp-6);
   align-items: center;
-  padding: var(--esp-7);
-  border: 1px solid var(--borde);
-  border-radius: calc(var(--radio) * 1.5);
-  background:
-    radial-gradient(circle at 85% 50%, rgba(0, 229, 255, 0.16), transparent 55%),
-    var(--superficie);
   overflow: hidden;
+  background: var(--superficie);
+  padding: var(--esp-5) 0 0;
+  border: 0;
+  border-top: 3px solid var(--tinta);
+  border-radius: 0;
 }
 
 /* Página de AI Radar con Grid: el mapa a la izquierda y el listado de 360 píxeles a la derecha */
@@ -1263,7 +1123,7 @@ mark {
   bottom: 6px;
   left: 7px;
   width: 2px;
-  background: linear-gradient(180deg, var(--azul), var(--cian), var(--violeta));
+  background: var(--borde);
 }
 
 /* Separador de cada mes */
@@ -1381,11 +1241,11 @@ mark {
 }
 
 .comunidad__panel {
-  padding: var(--esp-6);
-  border: 1px solid var(--borde);
   border-radius: var(--radio);
-  background: var(--superficie);
   align-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
 }
 
 /* Línea de estado de la consulta, en rojo si hay error */
@@ -1418,11 +1278,12 @@ mark {
   display: flex;
   flex-direction: column;
   gap: var(--esp-2);
-  padding: var(--esp-4);
-  border: 1px solid var(--borde);
-  border-left: 3px solid var(--ambar);
-  border-radius: var(--radio-pequeno);
-  background: var(--superficie);
+  border-left: 2px solid var(--borde);
+  padding: var(--esp-4) 0;
+  border: 0;
+  border-top: 1px solid var(--borde);
+  border-radius: 0;
+  background: none;
 }
 
 .externo__titulo {
@@ -1449,14 +1310,15 @@ mark {
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  padding: 2px var(--esp-2);
-  border: 1px solid var(--ambar);
   border-radius: 6px;
-  color: var(--ambar);
-  font-family: var(--fuente-mono);
-  font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
+  align-self: flex-start;
+  padding: 0;
+  border: 0;
+  color: var(--ambar);
+  font-family: var(--fuente-texto);
+  font-size: 0.78rem;
 }
 
 /* Icono que gira mientras se consulta la API */
@@ -1492,8 +1354,8 @@ mark {
 }
 
 .fuente-item a:hover {
-  border-color: var(--cian);
-  transform: translateY(-2px);
+  transform: none;
+  border-color: var(--tinta);
 }
 
 .fuente-item__nombre {
@@ -1771,10 +1633,10 @@ mark {
 .claves {
   margin: 0 0 var(--esp-6);
   padding: var(--esp-5);
-  border: 1px solid var(--borde);
-  border-left: 4px solid var(--cian);
   border-radius: var(--radio-pequeno);
-  background: var(--superficie);
+  border-left: 3px solid var(--tinta);
+  border: 1px solid var(--borde);
+  background: var(--fondo-2);
 }
 
 .claves h2 {
@@ -1784,7 +1646,7 @@ mark {
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--cian);
+  color: var(--texto-2);
 }
 
 .claves ul {
@@ -1982,12 +1844,6 @@ mark {
   max-width: none;
 }
 
-/* Botón activo, por ejemplo el del modo enfoque cuando está encendido */
-.boton.activo {
-  background: var(--cian);
-  color: var(--sobre-acento);
-}
-
 /* Página de contacto con Grid: formulario a la izquierda y preguntas a la derecha */
 .contacto {
   display: grid;
@@ -2135,11 +1991,6 @@ mark {
   transition: border-color var(--transicion);
 }
 
-.acordeon .ui-accordion-header:hover,
-.acordeon .ui-accordion-header-active {
-  border-color: var(--cian);
-}
-
 .acordeon .ui-accordion-header-active {
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
@@ -2150,7 +2001,7 @@ mark {
   content: "+";
   font-family: var(--fuente-mono);
   font-size: 1.2rem;
-  color: var(--cian);
+  color: var(--texto);
 }
 
 .acordeon .ui-accordion-header-active::after {
@@ -2202,9 +2053,7 @@ mark {
 .cabecera-pagina {
   padding: var(--esp-7) 0 var(--esp-6);
   border-bottom: 1px solid var(--borde);
-  background:
-    radial-gradient(ellipse at 90% 0%, rgba(0, 245, 255, 0.1), transparent 50%),
-    var(--fondo);
+  background: var(--fondo);
 }
 
 .cabecera-pagina h1 {
@@ -2225,16 +2074,10 @@ mark {
   gap: var(--esp-3);
   margin: var(--esp-5) 0;
   padding: var(--esp-4) var(--esp-5);
-  border: 1px solid var(--borde);
-  border-left: 4px solid var(--azul);
   border-radius: var(--radio-pequeno);
-  background: var(--superficie);
   color: var(--texto-2);
   font-size: 0.9rem;
-}
-
-.aviso .icono {
-  color: var(--azul);
+  background: var(--fondo-2);
 }
 
 .aviso p {
@@ -2257,31 +2100,6 @@ mark {
   margin-top: var(--esp-5);
 }
 
-/* Estilo editorial: a partir de aquí se ajustan los componentes anteriores para el aspecto de periódico, papel y tinta */
-/* La cabecera deja de desenfocar el fondo y al bajar solo muestra una línea fina */
-.cabecera {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-.cabecera.cabecera--desplazada {
-  box-shadow: 0 1px 0 var(--borde);
-}
-
-/* El punto de la barra superior deja de latir */
-.punto-vivo {
-  animation: none;
-  box-shadow: none;
-}
-
-/* Los enlaces del menú pierden la forma de pastilla y se subrayan al estar activos */
-.nav-principal__enlace {
-  border-radius: 0;
-  padding-left: 0;
-  padding-right: 0;
-  margin-right: var(--esp-4);
-}
-
 .nav-principal__enlace:hover,
 .nav-principal__enlace.activo {
   background: none;
@@ -2300,42 +2118,6 @@ mark {
 
 .ultima-hora__etiqueta {
   background: none;
-  border-right: 1px solid var(--borde);
-  color: var(--rojo);
-  font-family: var(--fuente-texto);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-
-.ultima-hora__ventana {
-  -webkit-mask-image: none;
-  mask-image: none;
-}
-
-/* Antetítulo y cabecera de sección con una línea gruesa de tinta encima, como en la prensa */
-.antetitulo {
-  font-family: var(--fuente-texto);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--azul);
-}
-
-.seccion__cabecera {
-  border-top: 3px solid var(--tinta);
-  border-bottom: 0;
-  padding-top: var(--esp-4);
-  padding-bottom: 0;
-}
-
-/* Las bandas usan el beis sin bordes */
-.seccion--banda {
-  background: var(--fondo-2);
-  border: 0;
-}
-
-.cabecera-pagina {
-  background: var(--fondo);
 }
 
 /* Botones rectangulares de tinta, sin movimiento al pulsarlos */
@@ -2394,22 +2176,6 @@ mark {
   color: var(--azul);
 }
 
-.insignia {
-  border-radius: 2px;
-}
-
-/* Los chips pasan a ser pestañas subrayadas, sin caja ni punto de color */
-.chip {
-  min-height: 34px;
-  padding: var(--esp-1) 0;
-  margin-right: var(--esp-4);
-  border: 0;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  background: none;
-  color: var(--texto-2);
-}
-
 .chip::before {
   display: none;
 }
@@ -2423,19 +2189,6 @@ mark {
   background: none;
   border-color: var(--azul);
   color: var(--texto);
-  font-weight: 600;
-}
-
-/* Etiquetas de categoría como texto en mayúsculas sin marca de color */
-.etiqueta-cat {
-  color: var(--texto);
-  font-family: var(--fuente-texto);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-
-.etiqueta-cat::before {
-  display: none;
 }
 
 /* El tipo de fuente en cursiva gris */
@@ -2447,59 +2200,6 @@ mark {
   font-style: italic;
 }
 
-/* Última hora como texto rojo sin fondo */
-.etiqueta-urgente {
-  padding: 0;
-  background: none;
-  color: var(--rojo);
-  font-family: var(--fuente-texto);
-  font-weight: 700;
-}
-
-/* Ajustes de la antigua noticia principal: imagen arriba y titular debajo */
-.principal {
-  display: block;
-  min-height: 0;
-  border-radius: 0;
-  background: none;
-  overflow: visible;
-}
-
-.principal::after {
-  display: none;
-}
-
-.principal__imagen {
-  position: static;
-  width: 100%;
-  height: auto;
-}
-
-.principal:hover .principal__imagen {
-  transform: none;
-}
-
-.principal__contenido {
-  padding: var(--esp-5) 0 0;
-  color: var(--texto);
-}
-
-.principal__titulo {
-  max-width: none;
-  font-size: clamp(2rem, 3.4vw, 3rem);
-}
-
-.principal__titulo a,
-.principal__titulo a:hover {
-  color: var(--texto);
-}
-
-.principal__resumen {
-  color: var(--texto-2);
-  font-size: 1.1rem;
-}
-
-.principal__pie,
 .principal .tipo-fuente {
   color: var(--texto-3);
 }
@@ -2507,16 +2207,6 @@ mark {
 .principal .boton-guardar {
   border-color: var(--borde);
   color: var(--texto-2);
-}
-
-/* Columna lateral antigua separada por una línea vertical */
-.portada__lateral {
-  padding-left: var(--esp-5);
-  border-left: 1px solid var(--borde);
-}
-
-.portada__lateral .tarjeta {
-  flex: 0 0 auto;
 }
 
 /* Tarjetas sin caja: sin borde, sin fondo y sin moverse al pasar el ratón */
@@ -2529,18 +2219,8 @@ mark {
   transform: none;
 }
 
-/* La imagen ya no hace zoom */
-.tarjeta:hover .tarjeta__imagen {
-  transform: none;
-}
-
-.tarjeta__cuerpo {
-  padding: var(--esp-4) 0 0;
-}
-
 /* Los titulares se subrayan al pasar el ratón */
 .tarjeta__titulo a:hover,
-.principal__titulo a:hover,
 .investigacion__item h3 a:hover {
   color: inherit;
   text-decoration: underline;
@@ -2551,18 +2231,10 @@ mark {
 /* Pie de tarjeta con una línea fina encima */
 .tarjeta__pie {
   border-top: 0;
-  padding-top: 0;
 }
 
 .tarjeta--compacta {
-  padding: var(--esp-4) 0 0;
   border-top: 1px solid var(--borde);
-}
-
-/* En la vista lista las tarjetas se separan con líneas */
-.rejilla-noticias.vista-lista .tarjeta {
-  padding-bottom: var(--esp-5);
-  border-bottom: 1px solid var(--borde);
 }
 
 .rejilla-noticias.vista-lista .tarjeta__cuerpo {
@@ -2588,36 +2260,9 @@ mark {
   box-shadow: none;
 }
 
-.conmutador-vista button.activo {
-  background: var(--tinta);
-  color: var(--fondo);
-}
-
 /* Más componentes sin cajas: acceso al radar, cronología, enlaces externos, fuentes y recuadros */
 .radar-acceso {
   grid-template-columns: 1fr;
-  background: var(--superficie);
-}
-
-.cronologia::before {
-  background: var(--borde);
-}
-
-.externo {
-  border-left: 2px solid var(--borde);
-}
-
-.fuente-item a:hover {
-  transform: none;
-  border-color: var(--tinta);
-}
-
-.claves {
-  border-left: 3px solid var(--tinta);
-}
-
-.claves h2 {
-  color: var(--texto-2);
 }
 
 .aviso {
@@ -2638,10 +2283,6 @@ mark {
   border-color: var(--borde);
 }
 
-.acordeon .ui-accordion-header::after {
-  color: var(--texto);
-}
-
 /* Botones de zoom del mapa con los colores de la web */
 .leaflet-bar a,
 .leaflet-bar a:hover {
@@ -2652,16 +2293,7 @@ mark {
 
 /* Pie con fondo beis y una línea gruesa de tinta arriba */
 .pie {
-  background: var(--negro);
   border-top: 3px solid var(--tinta);
-}
-
-/* En tablet la columna lateral antigua pierde su línea */
-@media screen and (max-width: 1024px) {
-  .portada__lateral {
-    padding-left: 0;
-    border-left: 0;
-  }
 }
 
 /* Pulido final: últimos ajustes de lectura y accesibilidad tras la revisión de diseño */
@@ -2669,14 +2301,6 @@ mark {
 .boton {
   font-family: var(--fuente-texto);
   font-size: 0.9rem;
-  letter-spacing: 0;
-  text-transform: none;
-}
-
-/* El eslogan del logotipo nunca baja de un tamaño legible */
-.logo__lema {
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
 }
 
 /* Ningún texto con función baja de unos 12 píxeles */
@@ -2691,7 +2315,6 @@ mark {
 .externo__meta,
 .campo__ayuda,
 .contador-caracteres,
-.principal__pie,
 .articulo__meta,
 .articulo__figura figcaption {
   font-size: 0.78rem;
@@ -2727,49 +2350,13 @@ li {
   max-width: 66ch;
 }
 
-/* Recuadros de puntos clave y avisos con borde completo y un fondo muy suave */
-.claves {
-  border: 1px solid var(--borde);
-  background: var(--fondo-2);
-}
-
 .aviso {
   border: 1px solid var(--borde);
-  background: var(--fondo-2);
-}
-
-/* Enlaces externos de la comunidad separados por una línea, sin caja */
-.externo {
-  padding: var(--esp-4) 0;
-  border: 0;
-  border-top: 1px solid var(--borde);
-  border-radius: 0;
-  background: none;
-}
-
-.etiqueta-externo {
-  align-self: flex-start;
-  padding: 0;
-  border: 0;
-  color: var(--ambar);
-  font-family: var(--fuente-texto);
-  font-size: 0.78rem;
-}
-
-/* Panel de la comunidad sin caja */
-.comunidad__panel {
-  padding: 0;
-  border: 0;
-  background: none;
 }
 
 /* El acceso al radar es una frase con las cifras reales y una línea gruesa encima */
 .radar-acceso {
   display: block;
-  padding: var(--esp-5) 0 0;
-  border: 0;
-  border-top: 3px solid var(--tinta);
-  border-radius: 0;
   background: none;
 }
 
@@ -2786,11 +2373,6 @@ li {
 
 .radar-acceso__resumen strong {
   color: var(--texto);
-}
-
-/* Más aire entre los elementos de la lista de investigación */
-.investigacion__item {
-  padding-top: 0;
 }
 
 /* Números de ancho fijo en tablas y fechas para que se alineen en columna */
@@ -2813,11 +2395,6 @@ input[type="checkbox"] {
   accent-color: var(--tinta);
 }
 
-/* Separación entre el texto y su subrayado */
-a {
-  text-underline-offset: 3px;
-}
-
 /* Atribución del mapa con algo de relleno */
 .leaflet-container .leaflet-control-attribution {
   padding: 2px 8px;
@@ -2837,38 +2414,12 @@ a {
   max-width: 60ch;
 }
 
-/* En tablet y móvil el texto de la antigua noticia principal se alinea con el resto */
-@media screen and (max-width: 768px) {
-
-  .principal__contenido {
-    padding: var(--esp-4) 0 0;
-  }
-}
-
 /* En móvil se oculta el eslogan para que quepan los botones de la cabecera */
 @media screen and (max-width: 480px) {
 
   .logo__lema {
     display: none;
   }
-}
-
-/* Barra de scroll discreta en la franja de última hora */
-.ultima-hora__ventana {
-  scrollbar-color: var(--borde) transparent;
-}
-
-/* Láminas de las ilustraciones: las imágenes de las noticias no tienen fondo y el color lo pone el CSS según la sección */
-/* Sobre el papel claro la lámina es beis y dentro de las bandas beis es blanca, así siempre hay contraste */
-:root {
-  --lamina: #EDEAE2;
-  --lamina-banda: #FFFFFF;
-}
-
-/* En tema oscuro las láminas siguen siendo claras, como una foto impresa */
-[data-tema="oscuro"] {
-  --lamina: #E6E2D8;
-  --lamina-banda: #F4F2EC;
 }
 
 /* El selector de atributo localiza las imágenes cuya ruta contiene img/noticias sin añadir clases */
@@ -3135,29 +2686,6 @@ img[src*="img/noticias/"] {
 .leaflet-container {
   isolation: isolate;
   z-index: 0;
-}
-
-/* Logotipo como cabecera de periódico: el nombre y el eslogan entre una línea gruesa arriba y una fina abajo */
-.logo__texto {
-  align-items: center;
-  padding: 5px 2px 4px;
-  border-top: 3px solid var(--tinta);
-  border-bottom: 1px solid var(--tinta);
-  text-align: center;
-}
-
-/* Nombre del periódico con serifa */
-.logo__nombre {
-  font-size: 1.75rem;
-  letter-spacing: -0.015em;
-}
-
-/* Eslogan espaciado debajo */
-.logo__lema {
-  margin-top: 3px;
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
-  color: var(--texto);
 }
 
 /* En móvil las líneas se acercan al nombre y el nombre se reduce un poco */
