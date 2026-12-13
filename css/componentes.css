@@ -1,38 +1,13 @@
-/* =====================================================================
-   AI PULSE · componentes.css
-   ---------------------------------------------------------------------
-   Componentes visuales reutilizables. Cada bloque está pensado para
-   usarse en varias páginas y, en muchos casos, se genera dinámicamente
-   desde JavaScript/jQuery a partir de los archivos JSON.
-   Índice:
-     1. Botones, chips y etiquetas
-     2. Portada: noticia principal y destacadas
-     3. Tarjetas de noticia (variantes)
-     4. Explorador de noticias (filtros, búsqueda y resultados)
-     5. Estados de carga, vacío y error
-     6. Investigación destacada
-     7. Model Tracker
-     8. AI Radar (mapa y listado)
-     9. AI Timeline (cronología)
-    10. Pulso de la comunidad (API externa)
-    11. Fuentes originales
-    12. Panel "Mis noticias", avisos flotantes y botón de volver arriba
-    13. Página de detalle de noticia y modo enfoque
-    14. Formulario de contacto y acordeón (jQuery UI)
-    15. Cabecera de páginas interiores y avisos informativos
-   ===================================================================== */
+/* Componentes de AI PULSE: botones, tarjetas, explorador, tablas, mapa, cronología, artículo, formularios y carrusel de portada */
+/* El archivo va en orden: primero cada componente con su estilo original y al final los bloques del estilo editorial, que ajustan lo anterior */
 
-
-/* ---------------------------------------------------------------------
-   1. BOTONES, CHIPS Y ETIQUETAS
-   --------------------------------------------------------------------- */
-/* Botón base: inline-flex centra icono y texto en el eje vertical */
+/* Botón principal: Flexbox centra el icono y el texto, y la altura mínima de 44 píxeles facilita pulsarlo con el dedo */
 .boton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--esp-2);
-  min-height: 44px;                        /* Tamaño táctil mínimo recomendado */
+  min-height: 44px;
   padding: var(--esp-2) var(--esp-5);
   border: 1px solid transparent;
   border-radius: var(--radio-pequeno);
@@ -45,28 +20,31 @@
   text-transform: uppercase;
   line-height: 1.2;
   text-align: center;
+  /* La transición suaviza el cambio de color al pasar el ratón */
   transition: transform 0.2s ease, background-color var(--transicion), border-color var(--transicion), color var(--transicion);
 }
 
-/* Microinteracción: el botón se eleva 2 px al pasar el ratón
-   (mismo recurso que el ejemplo de 02_IWI_2.pdf, p. 16) */
+/* Al pasar el ratón el botón se oscurece un poco */
 .boton:hover {
   transform: translateY(-2px);
   color: var(--sobre-acento);
   background: var(--azul);
-  box-shadow: var(--resplandor);          /* Iluminación progresiva al pasar el ratón */
+  box-shadow: var(--resplandor);
 }
 
+/* Al pulsarlo baja un píxel para dar sensación de clic */
 .boton:active {
   transform: translateY(0);
 }
 
+/* Botón desactivado: más transparente y sin cursor de mano */
 .boton:disabled {
   opacity: 0.55;
   cursor: not-allowed;
   transform: none;
 }
 
+/* Botón secundario con fondo claro y borde */
 .boton--secundario {
   background: var(--superficie);
   border-color: var(--borde);
@@ -79,6 +57,7 @@
   color: var(--texto);
 }
 
+/* Botón fantasma: solo el borde, para acciones menos importantes */
 .boton--fantasma {
   background: transparent;
   border-color: var(--borde);
@@ -90,13 +69,14 @@
   color: var(--texto);
 }
 
+/* Versión pequeña de cualquier botón */
 .boton--pequeno {
   min-height: 36px;
   padding: var(--esp-1) var(--esp-4);
   font-size: 0.82rem;
 }
 
-/* Botón cuadrado solo con icono (tema, menú, guardar...) */
+/* Botón cuadrado que solo lleva un icono, como el del tema o el de Mis noticias */
 .boton-icono {
   display: inline-flex;
   align-items: center;
@@ -117,13 +97,14 @@
   transform: translateY(-1px);
 }
 
+/* Versión pequeña del botón de icono */
 .boton-icono--pequeno {
   width: 34px;
   height: 34px;
   font-size: 0.85rem;
 }
 
-/* Contador numérico sobre un botón (número de noticias guardadas) */
+/* Insignia roja con el número de noticias guardadas, va colocada sobre la esquina del botón */
 .insignia {
   position: absolute;
   top: -4px;
@@ -141,11 +122,12 @@
   text-align: center;
 }
 
+/* Si el contador vale cero el atributo data-valor la oculta */
 .insignia[data-valor="0"] {
   display: none;
 }
 
-/* Botón de guardar noticia: el icono se rellena cuando está activo */
+/* Botón de guardar noticia con forma de marcador */
 .boton-guardar {
   display: inline-flex;
   align-items: center;
@@ -165,6 +147,7 @@
   border-color: var(--cian);
 }
 
+/* Cuando la noticia ya está guardada el botón se colorea y el icono se rellena */
 .boton-guardar.guardada {
   color: var(--cian);
   border-color: var(--cian);
@@ -175,17 +158,17 @@
   font-variation-settings: "FILL" 1, "wght" 400, "GRAD" 0, "opsz" 24;
 }
 
-/* Animación breve al guardar (clase añadida y retirada con jQuery) */
+/* Animación corta que se lanza al pulsar el botón de guardar */
 .boton-guardar.pulso {
   animation: pulso-guardar 0.4s ease;
 }
 
+/* El botón crece un poco a mitad de la animación y vuelve a su tamaño */
 @keyframes pulso-guardar {
   50% { transform: scale(1.22); }
 }
 
-/* Chips de filtro: el color de cada categoría llega en la variable --cat,
-   que jQuery asigna con .css("--cat", color) desde noticias.json */
+/* Chips: los botones de filtro por categoría del explorador y de la cronología */
 .chip {
   --cat: var(--azul);
   display: inline-flex;
@@ -203,6 +186,7 @@
   transition: all var(--transicion);
 }
 
+/* Punto de color de la categoría delante del texto, el color llega por la variable cat */
 .chip::before {
   content: "";
   width: 8px;
@@ -211,10 +195,12 @@
   background: var(--cat);
 }
 
+/* Variante sin punto para los filtros que no son categorías */
 .chip--sin-punto::before {
   display: none;
 }
 
+/* Chip con el ratón encima y chip activo */
 .chip:hover {
   color: var(--texto);
   border-color: var(--cat);
@@ -230,7 +216,7 @@
   background: var(--sobre-acento);
 }
 
-/* Etiqueta de categoría en tarjetas y artículos */
+/* Etiqueta de categoría que aparece en las tarjetas y en el artículo */
 .etiqueta-cat {
   --cat: var(--azul);
   display: inline-flex;
@@ -244,6 +230,7 @@
   color: var(--cat);
 }
 
+/* Pequeña marca de color delante de la etiqueta */
 .etiqueta-cat::before {
   content: "";
   width: 14px;
@@ -251,7 +238,7 @@
   background: var(--cat);
 }
 
-/* Tipo de fuente (anuncio, preprint, análisis...): distingue el origen */
+/* Etiqueta del tipo de fuente con un color distinto según el valor de data-tipo */
 .tipo-fuente {
   display: inline-flex;
   align-items: center;
@@ -265,22 +252,26 @@
   white-space: nowrap;
 }
 
+/* Los preprints, que aún no tienen revisión por pares, en ámbar */
 .tipo-fuente[data-tipo="preprint"] {
   border-color: var(--ambar);
   color: var(--ambar);
 }
 
+/* Fuentes contrastadas y regulación en verde */
 .tipo-fuente[data-tipo="contrastada"],
 .tipo-fuente[data-tipo="regulacion"] {
   border-color: var(--verde);
   color: var(--verde);
 }
 
+/* Los análisis propios en violeta */
 .tipo-fuente[data-tipo="analisis"] {
   border-color: var(--violeta);
   color: var(--violeta);
 }
 
+/* Etiqueta roja de Última hora */
 .etiqueta-urgente {
   display: inline-flex;
   align-items: center;
@@ -296,16 +287,12 @@
   text-transform: uppercase;
 }
 
-
-/* ---------------------------------------------------------------------
-   2. PORTADA: NOTICIA PRINCIPAL Y DESTACADAS
-   Composición asimétrica con CSS Grid (02_IWI_2.pdf, p. 55): la noticia
-   principal ocupa 8 de 12 columnas y la columna lateral, 4.
-   --------------------------------------------------------------------- */
+/* Bloque de la antigua portada con noticia principal y columna lateral, se conserva aunque esas clases ya no se usan */
 .portada {
   padding: var(--esp-6) 0 var(--esp-7);
 }
 
+/* Rejilla de doce columnas con Grid */
 .portada__rejilla {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -323,7 +310,7 @@
   gap: var(--esp-5);
 }
 
-/* Noticia principal: imagen de fondo con degradado y texto superpuesto */
+/* Antigua noticia principal con la imagen de fondo */
 .principal {
   position: relative;
   display: flex;
@@ -350,7 +337,7 @@
   transform: scale(1.03);
 }
 
-/* Degradado inferior que garantiza la legibilidad del texto sobre la imagen */
+/* Degradado oscuro para que el texto se leyera sobre la imagen */
 .principal::after {
   content: "";
   position: absolute;
@@ -415,7 +402,7 @@
   color: #F5F7FA;
 }
 
-/* Fila de destacadas con tamaños diferentes: 5 + 4 + 3 columnas */
+/* Fila de destacadas con Grid: la primera tarjeta ocupa más columnas que las otras dos */
 .destacadas {
   display: grid;
   grid-template-columns: 5fr 4fr 3fr;
@@ -423,12 +410,7 @@
   margin-top: var(--esp-5);
 }
 
-
-/* ---------------------------------------------------------------------
-   3. TARJETAS DE NOTICIA
-   La misma estructura HTML (generada en js/noticias.js) se presenta de
-   formas distintas según la clase modificadora.
-   --------------------------------------------------------------------- */
+/* Tarjeta de noticia: Flexbox en columna para que el pie quede siempre abajo */
 .tarjeta {
   display: flex;
   flex-direction: column;
@@ -440,29 +422,31 @@
   transition: transform 0.3s ease, border-color var(--transicion), box-shadow var(--transicion);
 }
 
+/* Al pasar el ratón la tarjeta sube cuatro píxeles y el borde toma el color de acento */
 .tarjeta:hover {
   transform: translateY(-4px);
+  /* color-mix mezcla el acento con el color del borde */
   border-color: color-mix(in srgb, var(--azul) 55%, var(--borde));
   box-shadow: var(--sombra);
 }
 
-/* Navegadores sin color-mix(): se usa el azul directamente */
+/* Si el navegador no entiende color-mix usamos directamente el color de acento */
 @supports not (color: color-mix(in srgb, red 50%, blue)) {
   .tarjeta:hover {
     border-color: var(--azul);
   }
 }
 
+/* Hueco de la imagen con proporción fija de 16 a 9 gracias a aspect-ratio */
 .tarjeta__enlace-imagen {
-  position: relative;                      /* Referencia para la imagen absoluta */
+  position: relative;
   display: block;
   overflow: hidden;
   aspect-ratio: 16 / 9;
   background: var(--fondo-2);
 }
 
-/* La imagen se posiciona sobre todo el contenedor y object-fit: cover la
-   recorta sin deformarla, sea cual sea la proporción de la tarjeta */
+/* La imagen llena el hueco y object-fit cover la recorta sin deformarla */
 .tarjeta__imagen {
   position: absolute;
   inset: 0;
@@ -472,10 +456,12 @@
   transition: transform 0.6s ease;
 }
 
+/* Pequeño zoom de la imagen al pasar el ratón por la tarjeta */
 .tarjeta:hover .tarjeta__imagen {
   transform: scale(1.05);
 }
 
+/* Cuerpo de la tarjeta con el texto */
 .tarjeta__cuerpo {
   display: flex;
   flex-direction: column;
@@ -484,6 +470,7 @@
   padding: var(--esp-5);
 }
 
+/* Línea de etiquetas de la tarjeta */
 .tarjeta__meta {
   display: flex;
   align-items: center;
@@ -491,6 +478,7 @@
   gap: var(--esp-2) var(--esp-3);
 }
 
+/* Titular de la tarjeta con la tipografía con serifa */
 .tarjeta__titulo {
   margin: 0;
   font-size: 1.2rem;
@@ -505,11 +493,12 @@
   color: var(--cian);
 }
 
+/* Resumen limitado a tres líneas, lo que sobra se corta con puntos suspensivos */
 .tarjeta__resumen {
   margin: 0;
   color: var(--texto-2);
   font-size: 0.93rem;
-  /* Limita el resumen a 3 líneas con puntos suspensivos */
+
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
@@ -517,12 +506,13 @@
   overflow: hidden;
 }
 
+/* Pie de la tarjeta con la fuente, la fecha y el botón de guardar */
 .tarjeta__pie {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--esp-3);
-  margin-top: auto;                         /* Empuja el pie al fondo de la tarjeta */
+  margin-top: auto;
   padding-top: var(--esp-3);
   border-top: 1px dashed var(--borde);
   font-family: var(--fuente-mono);
@@ -530,12 +520,12 @@
   color: var(--texto-3);
 }
 
-/* Variante grande: titular más visible (primera destacada) */
+/* Variantes de la tarjeta: la grande tiene el titular más grande */
 .tarjeta--grande .tarjeta__titulo {
   font-size: 1.55rem;
 }
 
-/* Variante compacta: sin imagen, con número de orden grande */
+/* La compacta no tiene imagen */
 .tarjeta--compacta {
   flex-direction: row;
   gap: var(--esp-4);
@@ -546,9 +536,7 @@
   padding: 0;
 }
 
-
-
-/* Variante horizontal: imagen a la izquierda (columna lateral y vista lista) */
+/* La horizontal pone la imagen a la izquierda del texto */
 .tarjeta--horizontal {
   flex-direction: row;
 }
@@ -562,13 +550,12 @@
   font-size: 1.08rem;
 }
 
+/* Ajustes de las tarjetas de la antigua columna lateral */
 .portada__lateral .tarjeta {
-  height: auto;                            /* Anula height: 100% de .tarjeta dentro de la columna */
-  flex: 1 0 auto;                          /* Crece, pero nunca se encoge por debajo de su contenido */
+  height: auto;
+  flex: 1 0 auto;
 }
 
-/* En la columna lateral las imágenes son más panorámicas para que las
-   dos tarjetas igualen la altura de la noticia principal */
 .portada__lateral .tarjeta__enlace-imagen {
   aspect-ratio: 21 / 9;
 }
@@ -581,10 +568,7 @@
   font-size: 1.1rem;
 }
 
-
-/* ---------------------------------------------------------------------
-   4. EXPLORADOR DE NOTICIAS
-   --------------------------------------------------------------------- */
+/* Controles del explorador con Grid: el buscador ocupa más que los desplegables */
 .explorador__controles {
   display: grid;
   grid-template-columns: 1fr auto;
@@ -593,6 +577,7 @@
   margin-bottom: var(--esp-5);
 }
 
+/* Campo de búsqueda con la lupa dentro del propio campo */
 .campo-busqueda {
   position: relative;
 }
@@ -623,7 +608,7 @@
   box-shadow: 0 0 0 4px rgba(0, 245, 255, 0.16);
 }
 
-/* Botón para limpiar la búsqueda: jQuery lo muestra solo si hay texto */
+/* Botón para borrar la búsqueda, colocado dentro del campo a la derecha */
 .campo-busqueda__limpiar {
   position: absolute;
   top: 50%;
@@ -632,6 +617,7 @@
   display: none;
 }
 
+/* Desplegables de tipo de fuente y de orden */
 .explorador__selectores {
   display: flex;
   gap: var(--esp-3);
@@ -651,6 +637,7 @@
   color: var(--texto);
 }
 
+/* Fila de chips de categoría que salta de línea si no cabe */
 .explorador__chips {
   display: flex;
   flex-wrap: wrap;
@@ -658,6 +645,7 @@
   margin-bottom: var(--esp-5);
 }
 
+/* Línea con el número de resultados y el conmutador de vista */
 .explorador__resumen {
   display: flex;
   align-items: center;
@@ -673,7 +661,7 @@
   color: var(--texto);
 }
 
-/* Conmutador de vista cuadrícula/lista */
+/* Conmutador de cuadrícula y lista, dos botones unidos */
 .conmutador-vista {
   display: inline-flex;
   padding: 3px;
@@ -699,14 +687,14 @@
   color: var(--sobre-acento);
 }
 
-/* Rejilla de resultados: auto-fill crea tantas columnas como quepan */
+/* Rejilla de resultados con Grid: auto-fill y minmax crean tantas columnas de al menos 300 píxeles como quepan */
 .rejilla-noticias {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: var(--esp-5);
 }
 
-/* Vista de lista: una sola columna con tarjetas horizontales */
+/* En la vista lista hay una sola columna y la tarjeta pone la imagen a un lado */
 .rejilla-noticias.vista-lista {
   grid-template-columns: 1fr;
 }
@@ -720,13 +708,14 @@
   aspect-ratio: auto;
 }
 
+/* Contenedor centrado del botón Mostrar más */
 .explorador__mas {
   display: flex;
   justify-content: center;
   margin-top: var(--esp-6);
 }
 
-/* Resaltado del texto buscado dentro de los titulares */
+/* Palabras resaltadas en los resultados de búsqueda */
 mark {
   padding: 0 2px;
   border-radius: 3px;
@@ -734,10 +723,7 @@ mark {
   color: inherit;
 }
 
-
-/* ---------------------------------------------------------------------
-   5. ESTADOS DE CARGA, VACÍO Y ERROR
-   --------------------------------------------------------------------- */
+/* Mensaje de estado vacío o de error, centrado y con un icono grande */
 .estado {
   display: flex;
   flex-direction: column;
@@ -748,7 +734,7 @@ mark {
   border-radius: var(--radio);
   color: var(--texto-2);
   text-align: center;
-  grid-column: 1 / -1;                     /* Ocupa todo el ancho dentro de una rejilla */
+  grid-column: 1 / -1;
 }
 
 .estado .icono {
@@ -756,6 +742,7 @@ mark {
   color: var(--texto-3);
 }
 
+/* En los errores el icono va en rojo */
 .estado--error .icono {
   color: var(--rojo);
 }
@@ -769,7 +756,7 @@ mark {
   color: var(--texto);
 }
 
-/* Esqueleto de carga: bloques grises con un brillo que se desplaza */
+/* Esqueletos de carga: rectángulos grises con un brillo que se mueve mientras llegan los datos */
 .esqueleto {
   border-radius: var(--radio);
   background: linear-gradient(90deg, var(--superficie) 0%, var(--superficie-2) 50%, var(--superficie) 100%);
@@ -777,6 +764,7 @@ mark {
   animation: brillo 1.4s ease-in-out infinite;
 }
 
+/* Alturas aproximadas de lo que va a aparecer para que la página no salte al cargar */
 .esqueleto--principal {
   min-height: 560px;
 }
@@ -789,12 +777,13 @@ mark {
   min-height: 64px;
 }
 
+/* El brillo se consigue moviendo un degradado de un lado a otro */
 @keyframes brillo {
   from { background-position: 200% 0; }
   to   { background-position: -200% 0; }
 }
 
-/* Aviso que aparece si los datos se cargan desde el respaldo local */
+/* Franja que avisa de que se usan los datos de respaldo al abrir la web sin servidor, empieza oculta */
 .aviso-respaldo {
   display: none;
   padding: var(--esp-3) 0;
@@ -814,10 +803,7 @@ mark {
   color: var(--ambar);
 }
 
-
-/* ---------------------------------------------------------------------
-   6. INVESTIGACIÓN DESTACADA
-   --------------------------------------------------------------------- */
+/* Sección de investigación con Grid: la noticia principal a la izquierda y la lista a la derecha */
 .investigacion {
   display: grid;
   grid-template-columns: 7fr 5fr;
@@ -829,6 +815,7 @@ mark {
   font-size: 1.8rem;
 }
 
+/* Lista de investigaciones con una línea separando cada elemento */
 .investigacion__lista {
   display: flex;
   flex-direction: column;
@@ -843,7 +830,6 @@ mark {
   padding-bottom: var(--esp-4);
   border-bottom: 1px solid var(--borde);
 }
-
 
 .investigacion__item h3 {
   margin: var(--esp-1) 0 var(--esp-2);
@@ -864,23 +850,22 @@ mark {
   font-size: 0.9rem;
 }
 
-
-/* ---------------------------------------------------------------------
-   7. MODEL TRACKER
-   --------------------------------------------------------------------- */
+/* Contenedor de la tabla que permite desplazarla en horizontal si no cabe */
 .tabla-contenedor {
-  overflow-x: auto;                        /* La tabla se desplaza dentro de su caja si no cabe */
+  overflow-x: auto;
   border: 1px solid var(--borde);
   border-radius: var(--radio);
   background: var(--superficie);
 }
 
+/* Tabla de modelos a todo el ancho con las celdas pegadas */
 .tabla-modelos {
   width: 100%;
-  border-collapse: collapse;               /* Bordes unificados (02_IWI_2.pdf, p. 46) */
+  border-collapse: collapse;
   font-size: 0.92rem;
 }
 
+/* Nota al pie de la tabla con la fuente de los datos */
 .tabla-modelos caption {
   padding: var(--esp-4);
   color: var(--texto-2);
@@ -897,6 +882,7 @@ mark {
   vertical-align: top;
 }
 
+/* Cabecera de la tabla en letra pequeña y mayúsculas */
 .tabla-modelos thead th {
   background: var(--fondo-2);
   font-family: var(--fuente-mono);
@@ -908,7 +894,7 @@ mark {
   white-space: nowrap;
 }
 
-/* Cabeceras que permiten ordenar la tabla al hacer clic */
+/* Los títulos que se pueden ordenar son botones para que funcionen con el teclado */
 .tabla-modelos th button {
   display: inline-flex;
   align-items: center;
@@ -927,6 +913,7 @@ mark {
   color: var(--texto);
 }
 
+/* Las filas se iluminan al pasar el ratón */
 .tabla-modelos tbody tr {
   transition: background-color var(--transicion);
 }
@@ -939,6 +926,7 @@ mark {
   border-bottom: 0;
 }
 
+/* Nombre del modelo en negrita con la organización debajo */
 .modelo__nombre {
   font-weight: 600;
   color: var(--texto);
@@ -950,6 +938,7 @@ mark {
   font-size: 0.82rem;
 }
 
+/* Dato clave y fecha con números de ancho fijo para que se alineen */
 .modelo__dato {
   font-family: var(--fuente-mono);
   font-size: 0.8rem;
@@ -962,6 +951,7 @@ mark {
   white-space: nowrap;
 }
 
+/* Etiqueta del tipo de modelo y marca de pesos abiertos */
 .tipo-modelo {
   display: inline-block;
   padding: 2px var(--esp-2);
@@ -978,6 +968,7 @@ mark {
   font-weight: 600;
 }
 
+/* Controles del Model Tracker: chips, buscador y casilla */
 .tracker__controles {
   display: flex;
   flex-wrap: wrap;
@@ -993,6 +984,7 @@ mark {
   gap: var(--esp-2);
 }
 
+/* Interruptor de solo pesos abiertos */
 .interruptor {
   display: inline-flex;
   align-items: center;
@@ -1008,11 +1000,7 @@ mark {
   accent-color: var(--azul);
 }
 
-
-/* ---------------------------------------------------------------------
-   8. AI RADAR
-   --------------------------------------------------------------------- */
-/* Tarjeta de acceso al radar en la portada */
+/* Bloque de acceso a AI Radar en la portada */
 .radar-acceso {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
@@ -1027,15 +1015,7 @@ mark {
   overflow: hidden;
 }
 
-
-
-
-
-
-
-
-
-/* Página del radar: mapa a la izquierda, listado a la derecha */
+/* Página de AI Radar con Grid: el mapa a la izquierda y el listado de 360 píxeles a la derecha */
 .radar {
   display: grid;
   grid-template-columns: 1fr 360px;
@@ -1043,6 +1023,7 @@ mark {
   align-items: start;
 }
 
+/* Contenedor del mapa con altura fija, Leaflet necesita que el contenedor tenga altura */
 .mapa-contenedor {
   position: relative;
   height: 620px;
@@ -1052,17 +1033,18 @@ mark {
   background: var(--fondo-2);
 }
 
-/* Elemento con id="map" requerido por Leaflet (UAX – IWI 2026.pdf, p. 2) */
+/* El div del mapa ocupa todo su contenedor, en clase se vio que Leaflet necesita un elemento con id map */
 #map {
   width: 100%;
   height: 100%;
 }
 
-/* En modo oscuro se oscurecen las teselas para integrarlas en el diseño */
+/* En tema oscuro las teselas se invierten y se apagan para que el mapa no deslumbre */
 [data-tema="oscuro"] .leaflet-tile-pane {
   filter: invert(1) hue-rotate(180deg) brightness(0.78) contrast(1.15) saturate(0.35);
 }
 
+/* Aviso que aparece encima del mapa si Leaflet no carga */
 .mapa-aviso {
   position: absolute;
   inset: 0;
@@ -1074,6 +1056,7 @@ mark {
   color: var(--texto-2);
 }
 
+/* Leyenda con una casilla por tipo de lugar */
 .leyenda {
   display: flex;
   flex-wrap: wrap;
@@ -1103,6 +1086,7 @@ mark {
   accent-color: var(--azul);
 }
 
+/* Listado de ubicaciones con scroll propio */
 .lista-ubicaciones {
   display: flex;
   flex-direction: column;
@@ -1114,6 +1098,7 @@ mark {
   list-style: none;
 }
 
+/* Cada ubicación es un botón con su icono, nombre y ciudad */
 .ubicacion {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -1127,6 +1112,7 @@ mark {
   transition: border-color var(--transicion), background-color var(--transicion);
 }
 
+/* La ubicación seleccionada se marca con el color de acento */
 .ubicacion:hover,
 .ubicacion.activa {
   border-color: var(--cian);
@@ -1151,7 +1137,7 @@ mark {
   color: var(--texto-2);
 }
 
-/* Ventanas emergentes (popups) de Leaflet adaptadas a la marca */
+/* Ventanas emergentes de Leaflet adaptadas a los colores de la web */
 .leaflet-popup-content-wrapper {
   border-radius: var(--radio-pequeno);
   background: var(--superficie);
@@ -1183,6 +1169,7 @@ mark {
   color: var(--texto-2);
 }
 
+/* Tipo de lugar en pequeño encima del nombre */
 .popup__tipo {
   font-family: var(--fuente-mono);
   font-size: 0.7rem;
@@ -1191,16 +1178,13 @@ mark {
   color: var(--cian);
 }
 
+/* Tipografía y fondo del mapa mientras cargan las teselas */
 .leaflet-container {
   font-family: var(--fuente-texto);
   background: var(--fondo-2);
 }
 
-
-/* ---------------------------------------------------------------------
-   9. AI TIMELINE
-   --------------------------------------------------------------------- */
-/* Versión horizontal de la portada: desplazamiento lateral con Flexbox */
+/* Cronología corta de la portada en horizontal con scroll */
 .cronologia-mini {
   display: flex;
   gap: var(--esp-4);
@@ -1211,6 +1195,7 @@ mark {
   scroll-snap-type: x mandatory;
 }
 
+/* Cada hito tiene un ancho fijo y una línea de color arriba */
 .cronologia-mini__item {
   position: relative;
   flex: 0 0 260px;
@@ -1219,6 +1204,7 @@ mark {
   scroll-snap-align: start;
 }
 
+/* Punto de color de la categoría sobre la línea */
 .cronologia-mini__item::before {
   content: "";
   position: absolute;
@@ -1248,7 +1234,7 @@ mark {
   color: var(--texto-2);
 }
 
-/* Versión vertical completa de modelos.html */
+/* Cronología completa de modelos.html en vertical */
 .cronologia {
   position: relative;
   margin: 0;
@@ -1256,7 +1242,7 @@ mark {
   list-style: none;
 }
 
-/* Línea vertical continua dibujada con un pseudoelemento */
+/* Línea vertical que une todos los hitos */
 .cronologia::before {
   content: "";
   position: absolute;
@@ -1267,6 +1253,7 @@ mark {
   background: linear-gradient(180deg, var(--azul), var(--cian), var(--violeta));
 }
 
+/* Separador de cada mes */
 .cronologia__mes {
   margin: var(--esp-6) 0 var(--esp-3);
   font-family: var(--fuente-mono);
@@ -1280,6 +1267,7 @@ mark {
   margin-top: 0;
 }
 
+/* Cada hito con su punto en la línea vertical */
 .evento {
   position: relative;
   margin-bottom: var(--esp-3);
@@ -1297,11 +1285,13 @@ mark {
   background: var(--cat, var(--azul));
 }
 
+/* Los hitos previstos llevan el punto vacío */
 .evento--previsto::before {
   background: var(--fondo);
   border: 2px dashed var(--cat, var(--azul));
 }
 
+/* Botón del hito con la fecha, el título y una flecha */
 .evento__boton {
   display: grid;
   grid-template-columns: 120px 1fr auto;
@@ -1316,6 +1306,7 @@ mark {
   transition: border-color var(--transicion), background-color var(--transicion);
 }
 
+/* El hito abierto se destaca */
 .evento__boton:hover,
 .evento.abierto .evento__boton {
   border-color: var(--cat, var(--azul));
@@ -1333,6 +1324,7 @@ mark {
   color: var(--texto);
 }
 
+/* La flecha gira 180 grados cuando el hito está abierto */
 .evento__flecha {
   transition: transform var(--transicion);
   color: var(--texto-2);
@@ -1342,7 +1334,7 @@ mark {
   transform: rotate(180deg);
 }
 
-/* El detalle está oculto y se despliega con slideToggle() de jQuery */
+/* El detalle empieza oculto y jQuery lo despliega con slideToggle */
 .evento__detalle {
   display: none;
   padding: var(--esp-4) var(--esp-4) var(--esp-2);
@@ -1359,6 +1351,7 @@ mark {
   gap: var(--esp-3);
 }
 
+/* Marca de Previsto en ámbar */
 .estado-evento {
   font-family: var(--fuente-mono);
   font-size: 0.68rem;
@@ -1367,10 +1360,7 @@ mark {
   color: var(--ambar);
 }
 
-
-/* ---------------------------------------------------------------------
-   10. PULSO DE LA COMUNIDAD (API EXTERNA DE HACKER NEWS)
-   --------------------------------------------------------------------- */
+/* Sección Pulso de la comunidad */
 .comunidad {
   display: grid;
   grid-template-columns: 4fr 8fr;
@@ -1385,6 +1375,7 @@ mark {
   align-self: start;
 }
 
+/* Línea de estado de la consulta, en rojo si hay error */
 .comunidad__estado {
   display: flex;
   align-items: center;
@@ -1399,6 +1390,7 @@ mark {
   color: var(--rojo);
 }
 
+/* Lista de enlaces externos en dos columnas */
 .comunidad__lista {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -1408,6 +1400,7 @@ mark {
   list-style: none;
 }
 
+/* Cada enlace externo con su etiqueta, título y datos */
 .externo {
   display: flex;
   flex-direction: column;
@@ -1438,6 +1431,7 @@ mark {
   color: var(--texto-3);
 }
 
+/* Etiqueta de Externo y sin verificar */
 .etiqueta-externo {
   display: inline-flex;
   align-items: center;
@@ -1452,6 +1446,7 @@ mark {
   letter-spacing: 0.08em;
 }
 
+/* Icono que gira mientras se consulta la API */
 .icono-girando {
   animation: girar 0.9s linear infinite;
 }
@@ -1460,10 +1455,7 @@ mark {
   to { transform: rotate(360deg); }
 }
 
-
-/* ---------------------------------------------------------------------
-   11. FUENTES ORIGINALES
-   --------------------------------------------------------------------- */
+/* Lista de fuentes originales en rejilla */
 .lista-fuentes {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
@@ -1501,11 +1493,7 @@ mark {
   color: var(--texto-2);
 }
 
-
-/* ---------------------------------------------------------------------
-   12. PANEL "MIS NOTICIAS", AVISOS FLOTANTES Y VOLVER ARRIBA
-   --------------------------------------------------------------------- */
-/* Capa oscura detrás del panel lateral */
+/* Capa oscura que cubre la página cuando se abre el panel de Mis noticias */
 .capa-fondo {
   position: fixed;
   inset: 0;
@@ -1514,7 +1502,7 @@ mark {
   background: rgba(3, 6, 12, 0.6);
 }
 
-/* Panel lateral deslizante: se desplaza con transform y la clase .abierto */
+/* Panel lateral de Mis noticias: fijo a la derecha y escondido fuera de la pantalla con translateX */
 .panel-guardadas {
   position: fixed;
   top: 0;
@@ -1523,20 +1511,24 @@ mark {
   z-index: 200;
   display: flex;
   flex-direction: column;
+  /* min hace que mida 420 píxeles o todo el ancho si la pantalla es más estrecha */
   width: min(420px, 100%);
   background: var(--fondo-2);
   border-left: 1px solid var(--borde);
   box-shadow: var(--sombra);
   transform: translateX(105%);
+  /* visibility hidden evita que el teclado llegue a los botones del panel cerrado */
   visibility: hidden;
   transition: transform 0.35s ease, visibility 0.35s;
 }
 
+/* Al abrirlo vuelve a su sitio con una transición */
 .panel-guardadas.abierto {
   transform: translateX(0);
   visibility: visible;
 }
 
+/* Cabecera, cuerpo con scroll propio y pie del panel */
 .panel-guardadas__cabecera {
   display: flex;
   align-items: center;
@@ -1567,6 +1559,7 @@ mark {
   color: var(--texto-2);
 }
 
+/* Lista de noticias guardadas con miniatura, titular y botón de quitar */
 .lista-guardadas {
   display: flex;
   flex-direction: column;
@@ -1605,7 +1598,7 @@ mark {
   color: var(--cian);
 }
 
-/* Aviso flotante (toast) que confirma acciones del usuario */
+/* Aviso flotante centrado abajo que aparece unos segundos */
 .aviso-flotante {
   position: fixed;
   left: 50%;
@@ -1629,7 +1622,7 @@ mark {
   color: var(--verde);
 }
 
-/* Botón para volver arriba: jQuery lo muestra con fadeIn() al desplazarse */
+/* Botón redondo de volver arriba, fijo abajo a la derecha y oculto hasta que se baja */
 .volver-arriba {
   position: fixed;
   right: var(--esp-5);
@@ -1641,11 +1634,7 @@ mark {
   box-shadow: var(--sombra-suave);
 }
 
-
-/* ---------------------------------------------------------------------
-   13. PÁGINA DE DETALLE Y MODO ENFOQUE
-   --------------------------------------------------------------------- */
-/* Barra de progreso de lectura: su ancho se actualiza con jQuery en scroll */
+/* Barra fina de progreso de lectura pegada arriba, su ancho lo cambia jQuery */
 .progreso-lectura {
   position: fixed;
   top: 0;
@@ -1656,10 +1645,12 @@ mark {
   background: var(--degradado-marca);
 }
 
+/* Página de detalle de la noticia */
 .articulo {
   padding: var(--esp-6) 0 var(--esp-7);
 }
 
+/* Migas de pan con una barra separando cada paso */
 .migas {
   display: flex;
   flex-wrap: wrap;
@@ -1687,7 +1678,7 @@ mark {
   color: var(--texto);
 }
 
-/* Estructura de dos columnas: artículo (8) + barra lateral (4) */
+/* Rejilla del artículo con Grid: el texto ocupa dos tercios y la barra lateral el tercio restante */
 .articulo__rejilla {
   display: grid;
   grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
@@ -1699,6 +1690,7 @@ mark {
   margin-bottom: var(--esp-5);
 }
 
+/* Titular, subtítulo y datos de publicación */
 .articulo__titulo {
   margin: var(--esp-3) 0 var(--esp-4);
   font-size: clamp(2rem, 4vw, 3.2rem);
@@ -1729,6 +1721,7 @@ mark {
   gap: 6px;
 }
 
+/* Herramientas de lectura del artículo */
 .articulo__herramientas {
   display: flex;
   flex-wrap: wrap;
@@ -1736,6 +1729,7 @@ mark {
   margin: var(--esp-5) 0;
 }
 
+/* Imagen principal con su pie de foto */
 .articulo__figura {
   margin: 0 0 var(--esp-6);
 }
@@ -1752,7 +1746,7 @@ mark {
   color: var(--texto-3);
 }
 
-/* Cuerpo del artículo: tamaño de letra ajustable con los botones A-/A+ */
+/* Cuerpo del texto, el tamaño sale de la variable tam-texto que cambian los botones de tamaño */
 .articulo__cuerpo {
   --tam-texto: 1.12rem;
   max-width: 70ch;
@@ -1760,7 +1754,7 @@ mark {
   line-height: 1.75;
 }
 
-
+/* Recuadro de puntos clave */
 .claves {
   margin: 0 0 var(--esp-6);
   padding: var(--esp-5);
@@ -1789,6 +1783,7 @@ mark {
   margin-bottom: var(--esp-2);
 }
 
+/* Recuadro de contexto y lista de fuentes originales */
 .contexto {
   margin: var(--esp-6) 0;
   padding: var(--esp-5);
@@ -1825,6 +1820,7 @@ mark {
   font-weight: 500;
 }
 
+/* Etiquetas de la noticia como pequeñas pastillas */
 .etiquetas {
   display: flex;
   flex-wrap: wrap;
@@ -1842,7 +1838,7 @@ mark {
   color: var(--texto-2);
 }
 
-/* Barra lateral fija mientras se lee (position: sticky) */
+/* Barra lateral que se queda fija al bajar con position sticky */
 .articulo__lateral {
   position: sticky;
   top: calc(var(--alto-cabecera) + var(--esp-5));
@@ -1851,6 +1847,7 @@ mark {
   gap: var(--esp-5);
 }
 
+/* Ficha técnica con una lista de definiciones dl, dt y dd */
 .ficha {
   padding: var(--esp-5);
   border: 1px solid var(--borde);
@@ -1885,6 +1882,7 @@ mark {
   color: var(--texto);
 }
 
+/* Noticias relacionadas con su miniatura */
 .relacionadas {
   display: flex;
   flex-direction: column;
@@ -1916,6 +1914,7 @@ mark {
   object-fit: cover;
 }
 
+/* Enlaces a la noticia anterior y la siguiente en dos columnas */
 .navegacion-noticias {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1950,8 +1949,7 @@ mark {
   text-align: right;
 }
 
-/* MODO ENFOQUE: jQuery añade .modo-enfoque al <body> y se ocultan los
-   elementos secundarios para leer sin distracciones */
+/* Modo enfoque: se ocultan todos los elementos que distraen y el texto queda en una columna centrada */
 .modo-enfoque .barra-superior,
 .modo-enfoque .nav-categorias,
 .modo-enfoque .articulo__lateral,
@@ -1971,15 +1969,13 @@ mark {
   max-width: none;
 }
 
+/* Botón activo, por ejemplo el del modo enfoque cuando está encendido */
 .boton.activo {
   background: var(--cian);
   color: var(--sobre-acento);
 }
 
-
-/* ---------------------------------------------------------------------
-   14. FORMULARIO DE CONTACTO Y ACORDEÓN (jQuery UI)
-   --------------------------------------------------------------------- */
+/* Página de contacto con Grid: formulario a la izquierda y preguntas a la derecha */
 .contacto {
   display: grid;
   grid-template-columns: 5fr 7fr;
@@ -1987,6 +1983,7 @@ mark {
   align-items: start;
 }
 
+/* Formulario y su rejilla de dos columnas */
 .formulario {
   padding: var(--esp-6);
   border: 1px solid var(--borde);
@@ -2000,6 +1997,7 @@ mark {
   gap: var(--esp-4);
 }
 
+/* Cada campo con su etiqueta, el control y el mensaje de error */
 .campo {
   display: flex;
   flex-direction: column;
@@ -2032,6 +2030,7 @@ mark {
   resize: vertical;
 }
 
+/* Al recibir el foco el borde toma el color de acento */
 .campo input:focus,
 .campo select:focus,
 .campo textarea:focus {
@@ -2040,13 +2039,14 @@ mark {
   box-shadow: 0 0 0 4px rgba(0, 245, 255, 0.16);
 }
 
-/* Estado de error: clase añadida por js/contacto.js tras validar */
+/* Campos con error en rojo */
 .campo--invalido input,
 .campo--invalido select,
 .campo--invalido textarea {
   border-color: var(--rojo);
 }
 
+/* El mensaje de error está vacío hasta que la validación lo rellena */
 .campo__error {
   display: none;
   color: var(--rojo);
@@ -2062,6 +2062,7 @@ mark {
   font-size: 0.78rem;
 }
 
+/* Casilla de privacidad con su texto */
 .casilla {
   display: flex;
   align-items: flex-start;
@@ -2085,6 +2086,7 @@ mark {
   margin-top: var(--esp-5);
 }
 
+/* Resumen que aparece al enviar el formulario */
 .formulario__resultado {
   display: none;
   margin-top: var(--esp-5);
@@ -2094,6 +2096,7 @@ mark {
   background: rgba(46, 211, 154, 0.08);
 }
 
+/* Contador de caracteres del mensaje */
 .contador-caracteres {
   align-self: flex-end;
   font-family: var(--fuente-mono);
@@ -2101,9 +2104,7 @@ mark {
   color: var(--texto-3);
 }
 
-/* Acordeón de preguntas frecuentes: jQuery UI genera las clases
-   .ui-accordion-header y .ui-accordion-content; aquí se les da el
-   aspecto de la marca sin cargar el tema visual de jQuery UI */
+/* Acordeón de preguntas frecuentes: estilos propios para las clases que genera jQuery UI */
 .acordeon .ui-accordion-header {
   display: flex;
   align-items: center;
@@ -2131,6 +2132,7 @@ mark {
   border-bottom-right-radius: 0;
 }
 
+/* Signo más a la derecha de cada pregunta que se convierte en menos al abrirla */
 .acordeon .ui-accordion-header::after {
   content: "+";
   font-family: var(--fuente-mono);
@@ -2142,6 +2144,7 @@ mark {
   content: "−";
 }
 
+/* Ocultamos el icono que trae jQuery UI porque usamos el nuestro */
 .acordeon .ui-accordion-header-icon {
   display: none;
 }
@@ -2159,7 +2162,7 @@ mark {
   margin-bottom: 0;
 }
 
-/* Leyenda de tipos de fuente (transparencia editorial) */
+/* Leyenda de los tipos de fuente en la página de contacto */
 .leyenda-fuentes {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -2182,10 +2185,7 @@ mark {
   font-size: 0.9rem;
 }
 
-
-/* ---------------------------------------------------------------------
-   15. CABECERA DE PÁGINAS INTERIORES Y AVISOS
-   --------------------------------------------------------------------- */
+/* Cabecera de las páginas interiores con su título y descripción */
 .cabecera-pagina {
   padding: var(--esp-7) 0 var(--esp-6);
   border-bottom: 1px solid var(--borde);
@@ -2205,6 +2205,7 @@ mark {
   font-size: 1.1rem;
 }
 
+/* Avisos informativos con icono, la variante ámbar para advertencias */
 .aviso {
   display: flex;
   align-items: flex-start;
@@ -2235,6 +2236,7 @@ mark {
   color: var(--ambar);
 }
 
+/* Submenú de la página de modelos */
 .subnav {
   display: flex;
   flex-wrap: wrap;
@@ -2242,18 +2244,8 @@ mark {
   margin-top: var(--esp-5);
 }
 
-
-/* =====================================================================
-   16. ESTILO EDITORIAL MINIMALISTA
-   ---------------------------------------------------------------------
-   Ajustes finales que dan a la web el aspecto sobrio de un periódico
-   digital: papel y tinta, reglas finas, titulares con serifa, un solo
-   color de acento y ninguna sombra, degradado ni brillo. Al estar al
-   final del archivo, estas reglas sobrescriben a las anteriores por el
-   efecto cascada (02_IWI_2.pdf, p. 11).
-   ===================================================================== */
-
-/* 16.1 Cabecera, menú y franja de última hora */
+/* Estilo editorial: a partir de aquí se ajustan los componentes anteriores para el aspecto de periódico, papel y tinta */
+/* La cabecera deja de desenfocar el fondo y al bajar solo muestra una línea fina */
 .cabecera {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -2263,11 +2255,13 @@ mark {
   box-shadow: 0 1px 0 var(--borde);
 }
 
+/* El punto de la barra superior deja de latir */
 .punto-vivo {
   animation: none;
   box-shadow: none;
 }
 
+/* Los enlaces del menú pierden la forma de pastilla y se subrayan al estar activos */
 .nav-principal__enlace {
   border-radius: 0;
   padding-left: 0;
@@ -2278,7 +2272,7 @@ mark {
 .nav-principal__enlace:hover,
 .nav-principal__enlace.activo {
   background: none;
-  box-shadow: inset 0 -2px 0 var(--azul);  /* Subrayado del apartado activo */
+  box-shadow: inset 0 -2px 0 var(--azul);
 }
 
 .nav-categorias__enlace:hover,
@@ -2286,6 +2280,7 @@ mark {
   border-bottom-color: var(--azul);
 }
 
+/* La franja de última hora usa el fondo de la página y la etiqueta queda como texto rojo */
 .ultima-hora {
   background: var(--fondo);
 }
@@ -2304,7 +2299,7 @@ mark {
   mask-image: none;
 }
 
-/* 16.2 Antetítulos y cabeceras de sección: regla gruesa superior */
+/* Antetítulo y cabecera de sección con una línea gruesa de tinta encima, como en la prensa */
 .antetitulo {
   font-family: var(--fuente-texto);
   font-size: 0.72rem;
@@ -2320,6 +2315,7 @@ mark {
   padding-bottom: 0;
 }
 
+/* Las bandas usan el beis sin bordes */
 .seccion--banda {
   background: var(--fondo-2);
   border: 0;
@@ -2329,7 +2325,7 @@ mark {
   background: var(--fondo);
 }
 
-/* 16.3 Botones: rectángulos sobrios, sin desplazamientos */
+/* Botones rectangulares de tinta, sin movimiento al pulsarlos */
 .boton,
 .boton:hover,
 .boton:active {
@@ -2347,6 +2343,7 @@ mark {
   color: var(--sobre-acento);
 }
 
+/* Los botones secundarios y fantasma solo con borde de tinta */
 .boton--secundario,
 .boton--fantasma {
   background: transparent;
@@ -2366,6 +2363,7 @@ mark {
   color: var(--sobre-acento);
 }
 
+/* Botones de icono y de guardar cuadrados con borde fino */
 .boton-icono,
 .boton-guardar {
   border-radius: var(--radio);
@@ -2387,7 +2385,7 @@ mark {
   border-radius: 2px;
 }
 
-/* 16.4 Filtros como pestañas de texto subrayadas */
+/* Los chips pasan a ser pestañas subrayadas, sin caja ni punto de color */
 .chip {
   min-height: 34px;
   padding: var(--esp-1) 0;
@@ -2415,7 +2413,7 @@ mark {
   font-weight: 600;
 }
 
-/* 16.5 Etiquetas: texto sencillo, sin cajas */
+/* Etiquetas de categoría como texto en mayúsculas sin marca de color */
 .etiqueta-cat {
   color: var(--texto);
   font-family: var(--fuente-texto);
@@ -2427,6 +2425,7 @@ mark {
   display: none;
 }
 
+/* El tipo de fuente en cursiva gris */
 .tipo-fuente,
 .tipo-fuente[data-tipo] {
   padding: 0;
@@ -2435,6 +2434,7 @@ mark {
   font-style: italic;
 }
 
+/* Última hora como texto rojo sin fondo */
 .etiqueta-urgente {
   padding: 0;
   background: none;
@@ -2443,7 +2443,7 @@ mark {
   font-weight: 700;
 }
 
-/* 16.6 Noticia principal: imagen arriba y titular grande debajo */
+/* Ajustes de la antigua noticia principal: imagen arriba y titular debajo */
 .principal {
   display: block;
   min-height: 0;
@@ -2459,7 +2459,7 @@ mark {
 .principal__imagen {
   position: static;
   width: 100%;
-  height: auto;                           /* Proporción natural de la ilustración (16:9) */
+  height: auto;
 }
 
 .principal:hover .principal__imagen {
@@ -2496,17 +2496,17 @@ mark {
   color: var(--texto-2);
 }
 
+/* Columna lateral antigua separada por una línea vertical */
 .portada__lateral {
   padding-left: var(--esp-5);
   border-left: 1px solid var(--borde);
 }
 
-/* Las tarjetas laterales miden lo que su contenido (sin estirarse) */
 .portada__lateral .tarjeta {
   flex: 0 0 auto;
 }
 
-/* 16.7 Tarjetas: sin caja; se separan por espacio y reglas finas */
+/* Tarjetas sin caja: sin borde, sin fondo y sin moverse al pasar el ratón */
 .tarjeta,
 .tarjeta:hover {
   border: 0;
@@ -2516,6 +2516,7 @@ mark {
   transform: none;
 }
 
+/* La imagen ya no hace zoom */
 .tarjeta:hover .tarjeta__imagen {
   transform: none;
 }
@@ -2524,6 +2525,7 @@ mark {
   padding: var(--esp-4) 0 0;
 }
 
+/* Los titulares se subrayan al pasar el ratón */
 .tarjeta__titulo a:hover,
 .principal__titulo a:hover,
 .investigacion__item h3 a:hover {
@@ -2533,6 +2535,7 @@ mark {
   text-underline-offset: 4px;
 }
 
+/* Pie de tarjeta con una línea fina encima */
 .tarjeta__pie {
   border-top: 0;
   padding-top: 0;
@@ -2543,8 +2546,7 @@ mark {
   border-top: 1px solid var(--borde);
 }
 
-
-
+/* En la vista lista las tarjetas se separan con líneas */
 .rejilla-noticias.vista-lista .tarjeta {
   padding-bottom: var(--esp-5);
   border-bottom: 1px solid var(--borde);
@@ -2554,7 +2556,7 @@ mark {
   padding: 0 0 0 var(--esp-5);
 }
 
-/* 16.8 Campos, conmutador y paneles */
+/* Campos y desplegables rectangulares con borde fino */
 .campo-busqueda input,
 .buscador-cabecera input,
 .selector,
@@ -2563,6 +2565,7 @@ mark {
   border-radius: var(--radio);
 }
 
+/* Al recibir el foco el borde pasa a tinta */
 .campo-busqueda input:focus,
 .buscador-cabecera input:focus,
 .campo input:focus,
@@ -2577,11 +2580,11 @@ mark {
   color: var(--fondo);
 }
 
+/* Más componentes sin cajas: acceso al radar, cronología, enlaces externos, fuentes y recuadros */
 .radar-acceso {
   grid-template-columns: 1fr;
   background: var(--superficie);
 }
-
 
 .cronologia::before {
   background: var(--borde);
@@ -2604,7 +2607,6 @@ mark {
   color: var(--texto-2);
 }
 
-
 .aviso {
   border-left: 3px solid var(--tinta);
 }
@@ -2613,6 +2615,7 @@ mark {
   color: var(--texto-2);
 }
 
+/* Acordeón con el mismo estilo plano */
 .acordeon .ui-accordion-header:hover,
 .acordeon .ui-accordion-header-active {
   border-color: var(--tinta);
@@ -2626,7 +2629,7 @@ mark {
   color: var(--texto);
 }
 
-/* 16.9 Mapa: controles de zoom integrados en la paleta */
+/* Botones de zoom del mapa con los colores de la web */
 .leaflet-bar a,
 .leaflet-bar a:hover {
   background-color: var(--superficie);
@@ -2634,12 +2637,13 @@ mark {
   color: var(--texto);
 }
 
-/* 16.10 Pie de página */
+/* Pie con fondo beis y una línea gruesa de tinta arriba */
 .pie {
   background: var(--negro);
   border-top: 3px solid var(--tinta);
 }
 
+/* En tablet la columna lateral antigua pierde su línea */
 @media screen and (max-width: 1024px) {
   .portada__lateral {
     padding-left: 0;
@@ -2647,7 +2651,8 @@ mark {
   }
 }
 
-/* 16.11 Texto de los botones en tipografía normal (sin mayúsculas forzadas) */
+/* Pulido final: últimos ajustes de lectura y accesibilidad tras la revisión de diseño */
+/* Botones en minúsculas con la tipografía del texto */
 .boton {
   font-family: var(--fuente-texto);
   font-size: 0.9rem;
@@ -2655,17 +2660,13 @@ mark {
   text-transform: none;
 }
 
-/* =====================================================================
-   17. PULIDO FINAL (legibilidad, accesibilidad y detalles del navegador)
-   ===================================================================== */
-
-/* Tamaño mínimo de 12 px para cualquier texto con función (etiquetas,
-   metadatos, fechas): por debajo de 11 px deja de leerse bien. */
+/* El eslogan del logotipo nunca baja de un tamaño legible */
 .logo__lema {
   font-size: 0.7rem;
   letter-spacing: 0.08em;
 }
 
+/* Ningún texto con función baja de unos 12 píxeles */
 .etiqueta-cat,
 .etiqueta-urgente,
 .tipo-fuente,
@@ -2683,27 +2684,27 @@ mark {
   font-size: 0.78rem;
 }
 
+/* Títulos pequeños de fichas, recuadros y cabeceras de tabla */
 .ficha h2,
 .claves h2,
 .tabla-modelos thead th {
   font-size: 0.78rem;
 }
 
-/* Dato auxiliar (contadores de resultados): texto sencillo, sin mayúsculas */
+/* Texto de apoyo, por ejemplo los contadores de resultados */
 .dato-auxiliar {
   margin: 0 0 var(--esp-3);
   color: var(--texto-2);
   font-size: 0.9rem;
 }
 
-/* Párrafos sin palabras huérfanas en la última línea (si el navegador lo
-   admite) y titulares equilibrados */
+/* text-wrap pretty evita que un párrafo termine con una palabra sola en la última línea */
 p,
 li {
   text-wrap: pretty;
 }
 
-/* Longitud de línea cómoda (unos 65-70 caracteres) en los textos largos */
+/* Los textos largos no pasan de unos 66 caracteres por línea para leerse cómodos */
 .articulo__subtitulo,
 .contexto p,
 .claves ul,
@@ -2713,7 +2714,7 @@ li {
   max-width: 66ch;
 }
 
-/* Recuadros informativos con borde completo en lugar de una barra lateral */
+/* Recuadros de puntos clave y avisos con borde completo y un fondo muy suave */
 .claves {
   border: 1px solid var(--borde);
   background: var(--fondo-2);
@@ -2724,7 +2725,7 @@ li {
   background: var(--fondo-2);
 }
 
-/* Enlaces externos de la comunidad: separados por una regla superior */
+/* Enlaces externos de la comunidad separados por una línea, sin caja */
 .externo {
   padding: var(--esp-4) 0;
   border: 0;
@@ -2742,14 +2743,14 @@ li {
   font-size: 0.78rem;
 }
 
-/* El panel de la comunidad deja de ser una caja (evita cajas anidadas) */
+/* Panel de la comunidad sin caja */
 .comunidad__panel {
   padding: 0;
   border: 0;
   background: none;
 }
 
-/* Acceso a AI Radar: bloque de texto sin caja, con una regla superior */
+/* El acceso al radar es una frase con las cifras reales y una línea gruesa encima */
 .radar-acceso {
   display: block;
   padding: var(--esp-5) 0 0;
@@ -2774,12 +2775,12 @@ li {
   color: var(--texto);
 }
 
-/* Lista de investigación sin numeración decorativa */
+/* Más aire entre los elementos de la lista de investigación */
 .investigacion__item {
   padding-top: 0;
 }
 
-/* Cifras y fechas con números de ancho fijo para que se alineen */
+/* Números de ancho fijo en tablas y fechas para que se alineen en columna */
 .tabla-modelos,
 .modelo__fecha,
 .evento__fecha,
@@ -2789,7 +2790,7 @@ li {
   font-variant-numeric: tabular-nums;
 }
 
-/* Detalles del navegador con los colores de la marca */
+/* El cursor de escritura en color de acento y las casillas en tinta */
 input,
 textarea {
   caret-color: var(--azul);
@@ -2799,18 +2800,17 @@ input[type="checkbox"] {
   accent-color: var(--tinta);
 }
 
+/* Separación entre el texto y su subrayado */
 a {
   text-underline-offset: 3px;
 }
 
-/* Atribución del mapa con margen interior suficiente (el selector incluye
-   .leaflet-container para superar la especificidad de leaflet.css) */
+/* Atribución del mapa con algo de relleno */
 .leaflet-container .leaflet-control-attribution {
   padding: 2px 8px;
 }
 
-/* Medida de lectura del artículo: en IBM Plex Sans 60ch equivalen a unos
-   70-75 caracteres reales por línea (también en el modo enfoque) */
+/* Líneas del artículo de unos 60 caracteres, también en el modo enfoque */
 .articulo__cuerpo,
 .modo-enfoque .articulo__cuerpo {
   max-width: 60ch;
@@ -2824,61 +2824,52 @@ a {
   max-width: 60ch;
 }
 
-/* Ajustes del estilo editorial en pantallas pequeñas */
+/* En tablet y móvil el texto de la antigua noticia principal se alinea con el resto */
 @media screen and (max-width: 768px) {
-  /* La noticia principal se alinea con el resto del contenido */
+
   .principal__contenido {
     padding: var(--esp-4) 0 0;
   }
 }
 
+/* En móvil se oculta el eslogan para que quepan los botones de la cabecera */
 @media screen and (max-width: 480px) {
-  /* Se oculta el eslogan para que quepan los botones de la cabecera */
+
   .logo__lema {
     display: none;
   }
 }
 
-
-/* Barra de desplazamiento discreta en la franja de última hora */
+/* Barra de scroll discreta en la franja de última hora */
 .ultima-hora__ventana {
   scrollbar-color: var(--borde) transparent;
 }
 
-
-/* =====================================================================
-   18. ESCAPARATE DE PORTADA, LÁMINAS DE LAS ILUSTRACIONES Y MAPA
-   ===================================================================== */
-
-/* 18.1 Lámina de las ilustraciones
-   Los SVG de img/noticias/ tienen el fondo transparente y el color de la
-   lámina lo pone el CSS. Así cada ilustración contrasta con la sección en
-   la que está: sobre el papel claro, lámina beis; dentro de las bandas
-   (fondo beis), lámina blanca. El selector de atributo [src*=""] (CSS3)
-   localiza las imágenes de noticias sin añadir clases nuevas. */
+/* Láminas de las ilustraciones: las imágenes de las noticias no tienen fondo y el color lo pone el CSS según la sección */
+/* Sobre el papel claro la lámina es beis y dentro de las bandas beis es blanca, así siempre hay contraste */
 :root {
   --lamina: #EDEAE2;
   --lamina-banda: #FFFFFF;
 }
 
-/* En tema oscuro las ilustraciones conservan una lámina clara, como una
-   fotografía impresa: sus trazos están pensados para tinta sobre papel */
+/* En tema oscuro las láminas siguen siendo claras, como una foto impresa */
 [data-tema="oscuro"] {
   --lamina: #E6E2D8;
   --lamina-banda: #F4F2EC;
 }
 
+/* El selector de atributo localiza las imágenes cuya ruta contiene img/noticias sin añadir clases */
 img[src*="img/noticias/"] {
   background: var(--lamina);
 }
 
+/* Dentro de las bandas la lámina pasa a ser blanca */
 .seccion--banda img[src*="img/noticias/"],
 .seccion--banda .tarjeta__enlace-imagen {
   background: var(--lamina-banda);
 }
 
-/* 18.2 Titular de entrada de la portada: mezcla una frase en palo seco con
-   otra con serifa, como el sumario de una cabecera de prensa */
+/* Titular de entrada de la portada, grande y repartido en líneas equilibradas */
 .escaparate__lema {
   max-width: 22ch;
   margin: var(--esp-7) 0 var(--esp-6);
@@ -2890,52 +2881,58 @@ img[src*="img/noticias/"] {
   text-wrap: balance;
 }
 
+/* La primera parte va en letra sin serifa y negrita y el resto con serifa, como el sumario de un periódico */
 .escaparate__lema span {
   font-family: var(--fuente-texto);
   font-weight: 600;
   letter-spacing: -0.035em;
 }
 
-/* 18.3 Escaparate: carrusel horizontal de las tres noticias principales.
-   El marco recorta (overflow: hidden) una pista en fila con Flexbox; cada
-   diapositiva mide el 100 % del marco y la pista se desplaza con
-   transform: translateX(), que anima la GPU sin recalcular la página */
+/* Carrusel de la portada con las tres noticias principales */
 .escaparate {
   position: relative;
 }
 
-/* El recorte lateral (clip-path) lo ajusta jQuery al bajar: el marco
-   empieza alineado con la columna de texto y se abre a todo el ancho */
+/* El marco recorta lo que se sale y tiene una línea gruesa de tinta arriba, su recorte lateral lo cambia jQuery al bajar */
 .escaparate__marco {
   position: relative;
   overflow: hidden;
+  /* clamp da una altura que crece con la pantalla entre un mínimo y un máximo */
   height: clamp(30rem, 74vh, 46rem);
   background: var(--lamina);
   border-top: 3px solid var(--tinta);
 }
 
+/* La pista pone las diapositivas en fila con Flexbox y se mueve con translateX */
 .escaparate__pista {
   display: flex;
   height: 100%;
-  touch-action: pan-y;                      /* El gesto vertical sigue bajando la página */
+  /* touch-action pan-y deja que el gesto vertical siga bajando la página y solo el horizontal mueve el carrusel */
+  touch-action: pan-y;
+  /* El cursor de mano indica que se puede arrastrar */
   cursor: grab;
+  /* La transición hace que el cambio de noticia se deslice de forma suave */
   transition: transform 0.6s cubic-bezier(0.22, 0.7, 0.2, 1);
   will-change: transform;
 }
 
+/* Mientras se arrastra el cursor cambia a mano cerrada */
 .escaparate__pista:active {
   cursor: grabbing;
 }
 
+/* Esqueleto de carga a todo el tamaño del marco */
 .escaparate__pista > .esqueleto {
   flex: 0 0 100%;
   height: 100%;
 }
 
+/* Cada diapositiva mide exactamente lo mismo que el marco */
 .escaparate__diapositiva {
   position: relative;
   flex: 0 0 100%;
-  overflow: hidden;                         /* La ilustración ampliada no invade la diapositiva vecina */
+  /* overflow hidden evita que la ilustración ampliada invada la diapositiva de al lado */
+  overflow: hidden;
   height: 100%;
   display: flex;
   align-items: center;
@@ -2943,9 +2940,7 @@ img[src*="img/noticias/"] {
   padding: var(--esp-6) var(--esp-6) 5.5rem;
 }
 
-/* Ilustración de fondo, tenue: acompaña sin competir con el titular.
-   Se amplía para que el motivo asome alrededor de la ficha y, al
-   activarse, se acerca despacio (zoom de 1,75 a 1,6) */
+/* Ilustración de fondo tenue: ampliada para que el dibujo asome alrededor de la ficha */
 .escaparate__fondo {
   position: absolute;
   inset: 0;
@@ -2953,19 +2948,23 @@ img[src*="img/noticias/"] {
   height: 100%;
   object-fit: cover;
   background: none;
+  /* Poca opacidad y algo de gris para que acompañe sin quitar protagonismo al titular */
   opacity: 0.4;
   filter: grayscale(0.3);
+  /* Empieza más ampliada y al activarse se acerca despacio */
   transform: scale(1.75);
   transition: transform 1.6s ease-out;
+  /* No recibe clics ni se puede seleccionar */
   pointer-events: none;
   user-select: none;
 }
 
+/* Al ser la diapositiva activa la ilustración termina su acercamiento */
 .escaparate__diapositiva.activa .escaparate__fondo {
   transform: scale(1.6);
 }
 
-/* Ficha grande con la noticia: papel, filete de tinta y titular con serifa */
+/* Ficha grande con la noticia: fondo de papel, borde de tinta y mucho espacio interior */
 .escaparate__ficha {
   position: relative;
   width: min(54rem, 100%);
@@ -2975,6 +2974,7 @@ img[src*="img/noticias/"] {
   color: var(--texto);
 }
 
+/* Categoría y fecha */
 .escaparate__meta {
   display: flex;
   flex-wrap: wrap;
@@ -2984,6 +2984,7 @@ img[src*="img/noticias/"] {
   color: var(--texto-2);
 }
 
+/* Titular grande con serifa */
 .escaparate__titular {
   font-family: var(--fuente-titular);
   font-size: clamp(1.75rem, 1rem + 2.6vw, 3.25rem);
@@ -2996,12 +2997,14 @@ img[src*="img/noticias/"] {
   color: var(--texto);
 }
 
+/* El titular se subraya al pasar el ratón */
 .escaparate__titular a:hover {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 5px;
 }
 
+/* Subtítulo de la noticia */
 .escaparate__resumen {
   max-width: 60ch;
   margin-top: var(--esp-4);
@@ -3010,6 +3013,7 @@ img[src*="img/noticias/"] {
   color: var(--texto-2);
 }
 
+/* Línea inferior con la fuente a un lado y el enlace Leer la noticia al otro */
 .escaparate__fuente {
   display: flex;
   flex-wrap: wrap;
@@ -3030,7 +3034,7 @@ img[src*="img/noticias/"] {
   text-underline-offset: 4px;
 }
 
-/* Controles bajo la ficha: flechas y botones numerados */
+/* Controles del carrusel centrados en la parte de abajo del marco */
 .escaparate__controles {
   position: absolute;
   left: 50%;
@@ -3046,6 +3050,7 @@ img[src*="img/noticias/"] {
   gap: var(--esp-2);
 }
 
+/* Flechas y botones numerados del mismo tamaño, cuadrados y con borde de tinta */
 .escaparate__paso,
 .escaparate__flecha {
   min-width: 2.5rem;
@@ -3065,6 +3070,7 @@ img[src*="img/noticias/"] {
   justify-content: center;
 }
 
+/* Con el ratón encima o activos se rellenan de tinta */
 .escaparate__paso:hover,
 .escaparate__flecha:hover,
 .escaparate__paso.activo {
@@ -3072,11 +3078,12 @@ img[src*="img/noticias/"] {
   color: var(--fondo);
 }
 
-/* La fila de destacadas empieza tras el escaparate con aire suficiente */
+/* Espacio entre el carrusel y la fila de destacadas */
 .portada .destacadas {
   margin-top: var(--esp-7);
 }
 
+/* En móvil el carrusel crece según su contenido y la ficha baja a la parte inferior */
 @media screen and (max-width: 768px) {
   .escaparate__lema {
     margin: var(--esp-6) 0 var(--esp-5);
@@ -3101,7 +3108,7 @@ img[src*="img/noticias/"] {
   }
 }
 
-/* Movimiento reducido: el carrusel cambia sin deslizamiento ni zoom */
+/* Si el usuario pide menos movimiento el carrusel cambia sin deslizarse ni hacer zoom */
 @media (prefers-reduced-motion: reduce) {
   .escaparate__pista,
   .escaparate__fondo {
@@ -3109,19 +3116,15 @@ img[src*="img/noticias/"] {
   }
 }
 
-/* 18.4 Mapa: Leaflet usa z-index altos (400-1000) en sus capas. isolation
-   crea un contexto de apilamiento propio para que el mapa no pase por
-   encima de la cabecera fija al desplazarse */
+/* Mapa: Leaflet usa valores de z-index muy altos y pasaba por encima de la cabecera al hacer scroll */
+/* isolation isolate encierra esas capas en su propio contexto y así el mapa queda por debajo de la cabecera */
 .mapa-contenedor,
 .leaflet-container {
   isolation: isolate;
   z-index: 0;
 }
 
-/* 18.5 Logotipo: cabecera tipográfica de periódico. El nombre con serifa
-   y el eslogan quedan entre un filete grueso arriba y uno fino abajo, como
-   la mancheta de un diario impreso. Sin imagen: es texto con la fuente
-   Source Serif 4, así que se lee igual de nítido a cualquier tamaño */
+/* Logotipo como cabecera de periódico: el nombre y el eslogan entre una línea gruesa arriba y una fina abajo */
 .logo__texto {
   align-items: center;
   padding: 5px 2px 4px;
@@ -3130,11 +3133,13 @@ img[src*="img/noticias/"] {
   text-align: center;
 }
 
+/* Nombre del periódico con serifa */
 .logo__nombre {
   font-size: 1.75rem;
   letter-spacing: -0.015em;
 }
 
+/* Eslogan espaciado debajo */
 .logo__lema {
   margin-top: 3px;
   font-size: 0.7rem;
@@ -3142,7 +3147,7 @@ img[src*="img/noticias/"] {
   color: var(--texto);
 }
 
-/* La mancheta pierde el eslogan en móvil; se conservan los filetes */
+/* En móvil las líneas se acercan al nombre y el nombre se reduce un poco */
 @media screen and (max-width: 480px) {
   .logo__texto {
     padding: 3px 2px 2px;

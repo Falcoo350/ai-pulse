@@ -1,40 +1,19 @@
-/* =====================================================================
-   AI PULSE · responsive.css
-   ---------------------------------------------------------------------
-   Adaptaciones por dispositivo mediante Media Queries
-   (02_IWI_2.pdf, p. 57-61). Se carga en último lugar para que, por el
-   efecto cascada, estas reglas sobrescriban a las generales.
+/* Diseño responsive: adapta la web a cada tamaño de pantalla con media queries, se carga la última para poder sobrescribir lo anterior */
+/* Puntos de corte: pantallas grandes desde 1600, portátil hasta 1200, tablet hasta 1024, tablet vertical hasta 768, móvil hasta 480 y móvil pequeño hasta 360 */
 
-   Puntos de ruptura (breakpoints) basados en los rangos orientativos
-   de clase (02_IWI_2.pdf, p. 60):
-     · ≥ 1600 px  Pantallas grandes y monitores de escritorio amplios
-     · ≤ 1200 px  Ordenadores portátiles y escritorios pequeños
-     · ≤ 1024 px  Tablets en horizontal y portátiles pequeños
-     · ≤ 768 px   Tablets en vertical
-     · ≤ 480 px   Móviles
-     · ≤ 360 px   Móviles estrechos
-   Además se incluyen ajustes para usuarios que prefieren menos
-   movimiento y una hoja para impresión.
-   ===================================================================== */
-
-
-/* ---------------------------------------------------------------------
-   PANTALLAS GRANDES (≥ 1600 px): se amplía el ancho útil del contenedor
-   --------------------------------------------------------------------- */
+/* Pantallas muy grandes de 1600 píxeles o más: el contenido puede ser más ancho */
 @media screen and (min-width: 1600px) {
   :root {
     --ancho-max: 1480px;
   }
 
+  /* Regla de una versión anterior de la portada, la clase principal ya no se usa */
   .principal {
     min-height: 640px;
   }
 }
 
-
-/* ---------------------------------------------------------------------
-   PORTÁTILES (≤ 1200 px)
-   --------------------------------------------------------------------- */
+/* Portátiles de hasta 1200 píxeles: el menú y el buscador se estrechan para que quepa todo en la cabecera */
 @media screen and (max-width: 1200px) {
   .cabecera__interior {
     gap: var(--esp-4);
@@ -53,6 +32,7 @@
     width: 210px;
   }
 
+  /* El pie pasa a tres columnas y la marca ocupa una fila entera */
   .pie__rejilla {
     grid-template-columns: 1.4fr 1fr 1fr;
   }
@@ -61,30 +41,28 @@
     grid-column: 1 / -1;
   }
 
+  /* En AI Radar el listado lateral se estrecha un poco */
   .radar {
     grid-template-columns: 1fr 320px;
   }
 }
 
-
-/* ---------------------------------------------------------------------
-   TABLETS EN HORIZONTAL (≤ 1024 px)
-   La navegación principal se transforma en un menú desplegable que
-   jQuery abre y cierra con slideToggle() (js/main.js).
-   --------------------------------------------------------------------- */
+/* Tablets de hasta 1024 píxeles: el menú principal se convierte en un menú desplegable */
 @media screen and (max-width: 1024px) {
-  /* Botón hamburguesa visible */
+
+  /* Aparece el botón de menú */
   .cabecera .boton-menu {
     display: inline-flex;
   }
 
-  /* Menú: panel bajo la cabecera, oculto hasta que se pulsa el botón */
+  /* El menú se oculta y al abrirlo con jQuery cae debajo de la cabecera ocupando todo el ancho */
   .nav-principal {
     display: none;
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
+    /* Si el menú es más alto que la pantalla se puede desplazar por dentro */
     max-height: calc(100vh - var(--alto-cabecera));
     padding: var(--esp-4) var(--esp-6) var(--esp-6);
     overflow-y: auto;
@@ -93,12 +71,14 @@
     box-shadow: var(--sombra);
   }
 
+  /* Los enlaces del menú pasan a estar uno debajo del otro */
   .nav-principal__lista {
     flex-direction: column;
     align-items: stretch;
     gap: var(--esp-1);
   }
 
+  /* En el menú móvil sí se ven los iconos de cada enlace */
   .nav-principal__enlace .icono {
     display: inline-block;
   }
@@ -110,7 +90,7 @@
     font-size: 1rem;
   }
 
-  /* Buscador dentro del menú móvil */
+  /* Dentro del menú aparece el buscador y el de la cabecera se oculta, important gana a los estilos que pone jQuery al animar */
   .nav-principal__buscador {
     display: block !important;
     margin-bottom: var(--esp-4);
@@ -120,8 +100,7 @@
     display: none;
   }
 
-  /* Portada: la noticia principal ocupa todo el ancho y las laterales
-     pasan a una fila de dos columnas */
+  /* Reglas de la antigua portada con noticia principal y columna lateral, se conservan aunque esas clases ya no aparecen */
   .portada__principal,
   .portada__lateral {
     grid-column: span 12;
@@ -148,6 +127,7 @@
     min-height: 480px;
   }
 
+  /* La fila de destacadas pasa a dos columnas y la primera ocupa el ancho completo */
   .destacadas {
     grid-template-columns: 1fr 1fr;
   }
@@ -156,11 +136,11 @@
     grid-column: 1 / -1;
   }
 
-  /* La destacada que ocupa todo el ancho usa una imagen más panorámica */
   .destacadas > :first-child .tarjeta__enlace-imagen {
     aspect-ratio: 21 / 9;
   }
 
+  /* Las secciones con dos columnas pasan a una sola */
   .investigacion,
   .comunidad,
   .contacto,
@@ -172,6 +152,7 @@
     grid-template-columns: 1fr;
   }
 
+  /* El mapa se hace más bajo y el listado de lugares se reparte en dos columnas */
   .mapa-contenedor {
     height: 480px;
   }
@@ -182,6 +163,7 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
+  /* En la noticia la barra lateral baja debajo del texto y deja de ser fija */
   .articulo__rejilla {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--esp-6);
@@ -192,15 +174,14 @@
   }
 }
 
-
-/* ---------------------------------------------------------------------
-   TABLETS EN VERTICAL (≤ 768 px)
-   --------------------------------------------------------------------- */
+/* Tablets en vertical y móviles grandes de hasta 768 píxeles */
 @media screen and (max-width: 768px) {
+  /* La cabecera es un poco más baja */
   :root {
     --alto-cabecera: 64px;
   }
 
+  /* Menos margen a los lados del contenido */
   .contenedor {
     padding: 0 var(--esp-5);
   }
@@ -210,15 +191,18 @@
     padding-right: var(--esp-5);
   }
 
+  /* Las secciones tienen menos espacio arriba y abajo */
   .seccion {
     padding: var(--esp-7) 0;
   }
 
+  /* En la cabecera de cada sección el botón pasa debajo del título */
   .seccion__cabecera {
     flex-direction: column;
     align-items: flex-start;
   }
 
+  /* Se oculta el texto de noticias verificadas de la barra superior para ahorrar espacio */
   .barra-superior__fuentes {
     display: none;
   }
@@ -227,6 +211,7 @@
     padding-top: var(--esp-5);
   }
 
+  /* Más reglas de la antigua portada que se mantienen sin efecto */
   .principal__contenido {
     padding: var(--esp-6) var(--esp-5) var(--esp-5);
   }
@@ -235,16 +220,16 @@
     flex-direction: column;
   }
 
-  /* En columna, cada tarjeta lateral mide lo que su contenido */
   .portada__lateral .tarjeta {
     flex: 0 0 auto;
   }
 
+  /* Las destacadas se apilan en una sola columna */
   .destacadas {
     grid-template-columns: 1fr;
   }
 
-  /* Controles del explorador apilados */
+  /* Los controles del explorador se colocan uno debajo del otro y los dos desplegables en dos columnas */
   .explorador__controles {
     grid-template-columns: 1fr;
   }
@@ -258,7 +243,7 @@
     width: 100%;
   }
 
-  /* Los chips se desplazan en horizontal en lugar de ocupar varias filas */
+  /* Los botones de categoría no saltan de línea, se desplazan en horizontal */
   .explorador__chips,
   .tracker__chips {
     flex-wrap: nowrap;
@@ -267,6 +252,7 @@
     scrollbar-width: thin;
   }
 
+  /* En la vista en lista las tarjetas vuelven a tener la imagen arriba */
   .rejilla-noticias.vista-lista .tarjeta {
     flex-direction: column;
   }
@@ -276,6 +262,7 @@
     aspect-ratio: 16 / 9;
   }
 
+  /* La lista de la comunidad y la de ubicaciones pasan a una columna y el mapa baja de altura */
   .comunidad__lista {
     grid-template-columns: 1fr;
   }
@@ -292,8 +279,7 @@
     height: 420px;
   }
 
-  /* Tabla de modelos convertida en tarjetas: cada celda muestra su
-     etiqueta mediante el atributo data-etiqueta y ::before */
+  /* La tabla de modelos se transforma en tarjetas: se oculta la cabecera y cada celda pasa a ser una fila */
   .tabla-modelos thead {
     display: none;
   }
@@ -306,7 +292,7 @@
     width: 100%;
   }
 
-  /* La nota de la tabla ocupa todo el ancho en el modo tarjetas */
+  /* La nota al pie de la tabla también ocupa todo el ancho */
   .tabla-modelos caption {
     display: block;
     width: 100%;
@@ -317,6 +303,7 @@
     border-bottom: 1px solid var(--borde);
   }
 
+  /* Cada celda se divide en dos columnas con Grid: la etiqueta a la izquierda y el dato a la derecha */
   .tabla-modelos td {
     display: grid;
     grid-template-columns: 110px 1fr;
@@ -325,6 +312,7 @@
     border: 0;
   }
 
+  /* La etiqueta sale del atributo data-etiqueta de la celda gracias a content attr */
   .tabla-modelos td::before {
     content: attr(data-etiqueta);
     font-family: var(--fuente-mono);
@@ -334,6 +322,7 @@
     color: var(--texto-3);
   }
 
+  /* En la cronología la fecha pasa encima del título de cada hito */
   .evento__boton {
     grid-template-columns: 1fr auto;
   }
@@ -342,6 +331,7 @@
     grid-column: 1 / -1;
   }
 
+  /* El pie pasa a dos columnas y el subtítulo de la noticia se hace más pequeño */
   .pie__rejilla {
     grid-template-columns: 1fr 1fr;
   }
@@ -351,11 +341,9 @@
   }
 }
 
-
-/* ---------------------------------------------------------------------
-   MÓVILES (≤ 480 px)
-   --------------------------------------------------------------------- */
+/* Móviles de hasta 480 píxeles */
 @media screen and (max-width: 480px) {
+  /* Todavía menos margen lateral */
   .contenedor {
     padding: 0 var(--esp-4);
   }
@@ -365,10 +353,12 @@
     padding-right: var(--esp-4);
   }
 
+  /* El titular principal de la página se reduce */
   h1 {
     font-size: 1.9rem;
   }
 
+  /* La barra superior se compacta y se oculta la fecha de consulta */
   .barra-superior__interior {
     min-height: 36px;
   }
@@ -377,7 +367,6 @@
     display: none;
   }
 
-  /* La fecha de edición cabe en una sola línea junto al botón de tema */
   .barra-superior {
     font-size: 0.68rem;
   }
@@ -387,7 +376,7 @@
     gap: var(--esp-2);
   }
 
-
+  /* En la franja de última hora solo queda el punto rojo, sin el texto */
   .ultima-hora__etiqueta {
     padding: 0 var(--esp-3);
   }
@@ -396,6 +385,7 @@
     display: none;
   }
 
+  /* Más reglas de la antigua portada que se mantienen sin efecto */
   .principal {
     min-height: 440px;
   }
@@ -408,6 +398,7 @@
     font-size: 0.95rem;
   }
 
+  /* Tarjetas con menos relleno y las horizontales pasan a vertical */
   .tarjeta__cuerpo {
     padding: var(--esp-4);
   }
@@ -421,6 +412,7 @@
     aspect-ratio: 16 / 9;
   }
 
+  /* Los desplegables del explorador se apilan y el resumen puede saltar de línea */
   .explorador__selectores {
     grid-template-columns: 1fr;
   }
@@ -429,6 +421,7 @@
     flex-wrap: wrap;
   }
 
+  /* Reglas de unas cifras que ya no se usan en la portada */
   .radar-acceso__cifras {
     grid-template-columns: 1fr 1fr;
   }
@@ -437,6 +430,7 @@
     font-size: 1.6rem;
   }
 
+  /* El formulario de contacto pasa a una columna */
   .formulario {
     padding: var(--esp-5);
   }
@@ -445,6 +439,7 @@
     grid-template-columns: 1fr;
   }
 
+  /* Los enlaces de noticia anterior y siguiente se apilan */
   .navegacion-noticias {
     grid-template-columns: 1fr;
   }
@@ -453,6 +448,7 @@
     text-align: left;
   }
 
+  /* El texto de la noticia empieza un poco más pequeño */
   .articulo__cuerpo {
     --tam-texto: 1.05rem;
   }
@@ -461,6 +457,7 @@
     gap: var(--esp-2) var(--esp-4);
   }
 
+  /* Miniaturas más pequeñas en el panel de Mis noticias */
   .item-guardado {
     grid-template-columns: 56px 1fr auto;
   }
@@ -470,10 +467,12 @@
     height: 40px;
   }
 
+  /* El pie pasa a una sola columna */
   .pie__rejilla {
     grid-template-columns: 1fr;
   }
 
+  /* El aviso flotante ocupa casi todo el ancho y su texto puede partirse en varias líneas */
   .aviso-flotante {
     left: var(--esp-4);
     right: var(--esp-4);
@@ -482,10 +481,7 @@
   }
 }
 
-
-/* ---------------------------------------------------------------------
-   MÓVILES ESTRECHOS (≤ 360 px)
-   --------------------------------------------------------------------- */
+/* Móviles muy pequeños de hasta 360 píxeles: se quita el eslogan y se encogen los botones de la cabecera */
 @media screen and (max-width: 360px) {
   .logo__lema {
     display: none;
@@ -500,20 +496,14 @@
     height: 38px;
   }
 
+  /* En la tabla de modelos la etiqueta y el dato se apilan */
   .tabla-modelos td {
     grid-template-columns: 1fr;
     gap: 2px;
   }
 }
 
-
-/* ---------------------------------------------------------------------
-   PREFERENCIA DE MOVIMIENTO REDUCIDO
-   Si el sistema indica que el usuario prefiere menos movimiento, se
-   detienen las únicas animaciones continuas (brillo de los esqueletos de
-   carga e icono giratorio) y el desplazamiento suave. Los cambios de
-   estado siguen siendo visibles porque no dependen de la animación.
-   --------------------------------------------------------------------- */
+/* Si el usuario pide menos movimiento en su sistema se quitan el desplazamiento suave y las animaciones continuas */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -525,11 +515,7 @@
   }
 }
 
-
-/* ---------------------------------------------------------------------
-   IMPRESIÓN (mediatype print, 02_IWI_2.pdf, p. 59)
-   Al imprimir una noticia solo se conserva el contenido principal.
-   --------------------------------------------------------------------- */
+/* Estilos de impresión: se ocultan la cabecera, el pie, los botones y los paneles para imprimir solo la noticia */
 @media print {
   .barra-superior,
   .cabecera,
@@ -544,11 +530,13 @@
     display: none !important;
   }
 
+  /* Fondo blanco y texto negro para ahorrar tinta */
   body {
     background: #FFFFFF;
     color: #000000;
   }
 
+  /* El artículo ocupa todo el ancho del papel */
   .articulo__rejilla {
     grid-template-columns: 1fr;
   }

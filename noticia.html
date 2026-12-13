@@ -1,58 +1,57 @@
 <!DOCTYPE html>
-<!--
-  =====================================================================
-  AI PULSE · noticia.html — PÁGINA DE DETALLE DE NOTICIA
-  ---------------------------------------------------------------------
-  Cumple el requisito del enunciado: "las noticias detalladas se abrirán
-  en una URL diferente al index". Es una PLANTILLA ÚNICA: la noticia se
-  elige con el parámetro de la URL, por ejemplo noticia.html?id=n001.
-  js/detalle.js lee ese parámetro, carga data/noticias.json con AJAX y
-  rellena los elementos vacíos de esta página. Así no hay que crear un
-  archivo HTML por noticia ni duplicar contenido.
-  La cabecera, la navegación y el pie son los mismos que en index.html.
-  =====================================================================
--->
+<!-- Página de detalle de una noticia, se abre con una dirección del tipo noticia.html?id=n001 -->
+<!-- Es una plantilla vacía: detalle.js lee el id, busca la noticia en el JSON y rellena cada hueco -->
+
+<!-- El idioma español ayuda a lectores de pantalla y buscadores, data-tema guarda el tema claro u oscuro que usa el CSS -->
 <html lang="es" data-tema="claro">
+<!-- En la cabeza van los metadatos, el favicon, las fuentes, las hojas de estilo y los scripts que tienen que cargar primero -->
 <head>
-  <!-- ===== Metadatos (02_IWI.pdf, p. 12-14) ===== -->
+
+  <!-- Codificación UTF-8 para que se vean bien las tildes y la eñe -->
   <meta charset="UTF-8">
-  <!-- viewport: adapta el ancho al dispositivo (imprescindible para el diseño responsive) -->
+
+  <!-- El viewport adapta el ancho al dispositivo, es imprescindible para que el diseño responsive funcione en el móvil -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Título que aparece en la pestaña del navegador -->
   <title>Noticia · AI PULSE</title>
+  <!-- Descripción, palabras clave y autor para los buscadores -->
   <meta name="description" content="Noticia de AI PULSE con su contenido completo, contexto y enlace a la fuente original.">
   <meta name="keywords" content="inteligencia artificial, noticias IA, modelos de lenguaje, investigación, regulación IA, AI Act">
   <meta name="author" content="AI PULSE · Proyecto final de Ingeniería Web I (UAX)">
+  <!-- Color que usan algunos navegadores móviles para su barra superior -->
   <meta name="theme-color" content="#FAF9F6">
 
-  <!-- ===== Favicon propio (carpeta favicon/, 02_IWI.pdf, p. 15-17) ===== -->
+  <!-- Favicon propio en varios formatos: ICO para navegadores antiguos, SVG para los modernos, PNG y el icono para la pantalla de inicio de Apple -->
   <link rel="icon" href="favicon/favicon.ico?v=3" sizes="any">
   <link rel="icon" type="image/svg+xml" href="favicon/favicon.svg?v=3">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon/favicon-32x32.png?v=3">
   <link rel="apple-touch-icon" sizes="180x180" href="favicon/apple-touch-icon.png?v=3">
 
-  <!-- ===== Fuentes de Google Fonts (02_IWI_2.pdf, p. 36) e iconos Material Symbols (p. 39) ===== -->
+  <!-- Preconnect adelanta la conexión con los servidores de Google Fonts para que las fuentes lleguen antes -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- Fuentes de Google: Source Serif 4 para los titulares e IBM Plex Sans para el texto -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+  <!-- Iconos de Material Symbols, solo se descargan los iconos que usa la web gracias a icon_names -->
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=arrow_back,arrow_downward,arrow_forward,arrow_outward,arrow_upward,bookmark,bookmark_added,bookmark_remove,bookmarks,calendar_today,center_focus_strong,check_circle,close,dark_mode,delete,error,expand_more,explore,grid_view,home,hub,info,light_mode,list,mail,map,memory,menu,my_location,newspaper,open_in_new,pause,play_arrow,print,public,radar,refresh,schedule,science,search,search_off,text_decrease,text_increase,timeline,travel_explore,unfold_more,verified,view_agenda,warning,wifi_off&display=block">
 
-  <!-- ===== Hojas de estilo propias (orden: base > componentes > responsive) ===== -->
+  <!-- Hojas de estilo propias en orden: la base, los componentes y por último las adaptaciones a cada pantalla -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/componentes.css">
   <link rel="stylesheet" href="css/responsive.css">
 
-  <!-- ===== Scripts de cabecera =====
-       jQuery 4.0.0 (copia local de la versión oficial, 04_IWI.pdf, p. 7-9) y
-       preferencias.js, que aplica el tema guardado antes de pintar la página. -->
+  <!-- jQuery 4 en copia local y preferencias.js, que aplica el tema guardado antes de pintar la página para que no parpadee -->
   <script src="libs/jquery/jquery-4.0.0.min.js"></script>
   <script src="js/preferencias.js"></script>
 </head>
 
+<!-- El atributo data-pagina le dice a los scripts en qué página estamos -->
 <body data-pagina="detalle">
-  <!-- Enlace de accesibilidad para saltar directamente al contenido -->
+
+  <!-- Enlace oculto que aparece con el tabulador para saltar directamente al contenido, pensado para la navegación con teclado -->
   <a class="saltar-contenido" href="#contenido">Saltar al contenido principal</a>
 
-  <!-- Aviso que solo aparece si los datos se cargan desde el respaldo local (file://) -->
+  <!-- Aviso que solo aparece si la web se abre sin servidor y los datos salen del respaldo local -->
   <div class="aviso-respaldo" id="aviso-respaldo" role="status">
     <div class="contenedor">
       <span class="icono" aria-hidden="true">info</span>
@@ -60,18 +59,21 @@
     </div>
   </div>
 
-  <!-- ===================== BARRA SUPERIOR ===================== -->
+  <!-- Barra superior con la fecha de la edición, la fecha de consulta y el botón de tema -->
   <div class="barra-superior">
     <div class="contenedor barra-superior__interior">
       <div class="barra-superior__edicion">
         <span class="punto-vivo" aria-hidden="true"></span>
-        <!-- La fecha de edición se lee de data/noticias.json (js/main.js) -->
+
+        <!-- La fecha de la edición la escribe main.js leyéndola de data/noticias.json -->
         <span>Edición del <strong class="fecha-edicion">13 de diciembre de 2026</strong></span>
+        <!-- La fecha de hoy también la pone main.js -->
         <span class="barra-superior__actualizacion">Consulta: <span id="fecha-hoy"></span></span>
         <span class="barra-superior__fuentes">Noticias verificadas en fuentes originales</span>
       </div>
       <div class="barra-superior__acciones">
-        <!-- Conmutador de tema claro/oscuro (js/preferencias.js) -->
+
+        <!-- Botón para cambiar entre tema claro y oscuro, lo controla preferencias.js -->
         <button class="boton-icono boton-icono--pequeno" id="boton-tema" type="button" aria-label="Activar modo oscuro">
           <span class="icono" aria-hidden="true">dark_mode</span>
         </button>
@@ -79,10 +81,11 @@
     </div>
   </div>
 
-  <!-- ===================== CABECERA ===================== -->
+  <!-- Cabecera fija con el logotipo, el menú, el buscador y los botones -->
   <header class="cabecera">
     <div class="contenedor cabecera__interior">
-      <!-- Logotipo propio: cabecera tipográfica de periódico (nombre con serifa entre filetes) -->
+
+      <!-- Logotipo de texto al estilo de la cabecera de un periódico, enlaza a la portada -->
       <a class="logo" href="index.html" aria-label="AI PULSE, ir a la portada">
         <span class="logo__texto">
           <span class="logo__nombre">AI Pulse</span>
@@ -90,14 +93,17 @@
         </span>
       </a>
 
-      <!-- Navegación principal. En móvil se convierte en menú desplegable (js/main.js) -->
+      <!-- Menú principal, en tablet y móvil se convierte en un desplegable que abre el botón de menú -->
       <nav class="nav-principal" id="nav-principal" aria-label="Navegación principal">
-        <!-- Buscador visible solo dentro del menú móvil. method="get" envía ?q=texto a la portada -->
+
+        <!-- Buscador que solo se ve dentro del menú móvil, con method get envía el texto como q a la portada -->
         <form class="form-busqueda nav-principal__buscador campo-busqueda" action="index.html" method="get" role="search">
+          <!-- La etiqueta está oculta a la vista pero la leen los lectores de pantalla -->
           <label class="solo-lector" for="q-menu">Buscar noticias</label>
           <span class="icono" aria-hidden="true">search</span>
           <input id="q-menu" type="search" name="q" placeholder="Buscar noticias…" autocomplete="off" maxlength="80">
         </form>
+        <!-- Enlaces del menú, data-pagina sirve para marcar el de la página actual -->
         <ul class="nav-principal__lista">
           <li><a class="nav-principal__enlace" data-pagina="inicio" href="index.html"><span class="icono" aria-hidden="true">home</span>Portada</a></li>
           <li><a class="nav-principal__enlace" data-pagina="explorar" href="index.html#explorador"><span class="icono" aria-hidden="true">travel_explore</span>Explorar</a></li>
@@ -108,26 +114,30 @@
         </ul>
       </nav>
 
+      <!-- Grupo de la derecha con el buscador de escritorio, Mis noticias y el botón de menú -->
       <div class="cabecera__acciones">
-        <!-- Buscador de escritorio -->
+
+        <!-- Buscador de escritorio, también envía la búsqueda a la portada -->
         <form class="buscador-cabecera form-busqueda" action="index.html" method="get" role="search">
           <label class="solo-lector" for="q-cabecera">Buscar noticias</label>
           <span class="icono" aria-hidden="true">search</span>
           <input id="q-cabecera" type="search" name="q" placeholder="Buscar noticias…" autocomplete="off" maxlength="80">
         </form>
-        <!-- Botón "Mis noticias" con contador (js/preferencias.js) -->
+
+        <!-- Botón que abre el panel de Mis noticias con el contador de noticias guardadas -->
         <button class="boton-icono abrir-guardadas" id="boton-guardadas" type="button" aria-controls="panel-guardadas" aria-expanded="false" aria-label="Abrir Mis noticias" title="Mis noticias">
           <span class="icono" aria-hidden="true">bookmarks</span>
           <span class="insignia insignia-guardadas" data-valor="0">0</span>
         </button>
-        <!-- Botón de menú para tablet y móvil -->
+
+        <!-- Botón de menú que solo aparece en tablet y móvil, aria-expanded indica si está abierto -->
         <button class="boton-icono boton-menu" id="boton-menu" type="button" aria-controls="nav-principal" aria-expanded="false" aria-label="Abrir menú">
           <span class="icono" aria-hidden="true">menu</span>
         </button>
       </div>
     </div>
 
-    <!-- Barra de categorías: en la portada filtra el explorador sin recargar -->
+    <!-- Barra de categorías, en la portada filtra el explorador sin recargar la página -->
     <nav class="nav-categorias" aria-label="Categorías de noticias">
       <div class="contenedor">
         <ul class="nav-categorias__lista">
@@ -143,16 +153,16 @@
     </nav>
   </header>
 
-  <!-- Barra de progreso de lectura (js/detalle.js) -->
   <div class="progreso-lectura" id="progreso-lectura" aria-hidden="true"></div>
 
+  <!-- Contenido principal, el enlace de saltar al contenido lleva aquí -->
   <main id="contenido">
-    <!-- ===================== ARTÍCULO =====================
-         Plantilla única para todas las noticias. js/detalle.js lee el
-         parámetro ?id= de la URL y rellena cada elemento con su id. -->
+
+    <!-- Artículo completo, aria-busy indica que todavía se está cargando -->
     <article class="articulo" id="articulo" aria-busy="true">
       <div class="contenedor">
-        <!-- Migas de pan -->
+
+        <!-- Migas de pan: Portada, la categoría y el titular actual -->
         <nav aria-label="Ruta de navegación">
           <ol class="migas">
             <li><a href="index.html">Portada</a></li>
@@ -161,9 +171,11 @@
           </ol>
         </nav>
 
+        <!-- Rejilla de dos columnas: el texto a la izquierda y la barra lateral a la derecha -->
         <div class="articulo__rejilla">
-          <!-- Columna principal -->
+
           <div class="articulo__principal">
+            <!-- Cabecera del artículo con categoría, tipo de fuente, titular, subtítulo y datos -->
             <header class="articulo__cabecera">
               <div class="tarjeta__meta">
                 <span class="etiqueta-cat" id="articulo-categoria">Categoría</span>
@@ -171,6 +183,7 @@
               </div>
               <h1 class="articulo__titulo" id="articulo-titulo">Cargando noticia…</h1>
               <p class="articulo__subtitulo" id="articulo-subtitulo"></p>
+              <!-- Fuente, fecha de publicación y minutos de lectura -->
               <div class="articulo__meta">
                 <span><span class="icono" aria-hidden="true">newspaper</span> <span id="meta-fuente">—</span></span>
                 <span><span class="icono" aria-hidden="true">calendar_today</span> <time id="meta-fecha">—</time></span>
@@ -178,52 +191,55 @@
               </div>
             </header>
 
-            <!-- Herramientas de lectura (eventos en js/detalle.js) -->
+            <!-- Herramientas de lectura: volver, guardar, modo enfoque, tamaño de letra e imprimir -->
             <div class="articulo__herramientas" role="toolbar" aria-label="Herramientas de lectura">
               <a class="boton boton--secundario boton--pequeno" href="index.html"><span class="icono" aria-hidden="true">arrow_back</span> Volver a la portada</a>
               <button class="boton-guardar" id="boton-guardar-detalle" type="button" aria-pressed="false" aria-label="Guardar en Mis noticias"><span class="icono" aria-hidden="true">bookmark</span></button>
               <button class="boton boton--secundario boton--pequeno" id="boton-enfoque" type="button" aria-pressed="false"><span class="icono" aria-hidden="true">center_focus_strong</span> <span class="boton__texto">Modo enfoque</span></button>
+              <!-- data-cambio indica si el botón reduce o aumenta el tamaño de la letra -->
               <button class="boton boton--fantasma boton--pequeno boton-tamano" type="button" data-cambio="-1" aria-label="Reducir el tamaño del texto"><span class="icono" aria-hidden="true">text_decrease</span></button>
               <button class="boton boton--fantasma boton--pequeno boton-tamano" type="button" data-cambio="1" aria-label="Aumentar el tamaño del texto"><span class="icono" aria-hidden="true">text_increase</span></button>
               <button class="boton boton--fantasma boton--pequeno" id="boton-imprimir" type="button"><span class="icono" aria-hidden="true">print</span> Imprimir</button>
             </div>
 
-            <!-- Imagen principal con su procedencia -->
+            <!-- Imagen principal con su pie, empieza con el símbolo de la web hasta que llega la ilustración -->
             <figure class="articulo__figura">
               <img id="articulo-imagen" src="img/branding/simbolo.svg?v=3" alt="" width="1200" height="675">
               <figcaption id="articulo-credito"></figcaption>
             </figure>
 
-            <!-- Puntos clave -->
+            <!-- Recuadro con los puntos clave de la noticia -->
             <aside class="claves" id="claves" aria-labelledby="titulo-claves">
               <h2 id="titulo-claves">Puntos clave</h2>
               <ul id="lista-claves"></ul>
             </aside>
 
-            <!-- Contenido desarrollado: un párrafo por elemento del JSON -->
+            <!-- Cuerpo de la noticia, detalle.js pone un párrafo por cada elemento del contenido -->
             <div class="articulo__cuerpo" id="articulo-cuerpo"></div>
 
-            <!-- Contexto -->
+            <!-- Contexto de la noticia -->
             <section class="contexto" id="contexto" aria-labelledby="titulo-contexto">
               <h2 id="titulo-contexto">Contexto</h2>
               <p id="contexto-texto"></p>
             </section>
 
-            <!-- Enlaces a la publicación original -->
+            <!-- Enlaces a las fuentes originales y botón para ir a la principal -->
             <section class="fuentes-originales" aria-labelledby="titulo-fuentes-originales">
               <h2 id="titulo-fuentes-originales">Fuentes originales</h2>
               <ul id="lista-fuentes-originales"></ul>
               <a class="boton" id="boton-fuente-original" href="#" target="_blank" rel="noopener noreferrer"><span class="icono" aria-hidden="true">open_in_new</span> Leer la publicación original</a>
             </section>
 
+            <!-- Etiquetas de la noticia -->
             <ul class="etiquetas" id="etiquetas" aria-label="Etiquetas"></ul>
 
-            <!-- Noticia anterior y siguiente -->
+            <!-- Enlaces a la noticia anterior y a la siguiente -->
             <nav class="navegacion-noticias" id="navegacion-noticias" aria-label="Otras noticias"></nav>
           </div>
 
-          <!-- Barra lateral: ficha de verificación y relacionadas -->
+          <!-- Barra lateral que se queda fija al bajar -->
           <div class="articulo__lateral">
+            <!-- Ficha de verificación con una lista de definiciones -->
             <section class="ficha" aria-labelledby="titulo-ficha">
               <h2 id="titulo-ficha">Ficha de verificación</h2>
               <dl>
@@ -235,6 +251,7 @@
                 <dt>Referencia</dt><dd id="ficha-id">—</dd>
               </dl>
             </section>
+            <!-- Tres noticias relacionadas -->
             <section class="ficha" aria-labelledby="titulo-relacionadas">
               <h2 id="titulo-relacionadas">Noticias relacionadas</h2>
               <ul class="relacionadas" id="relacionadas"></ul>
@@ -245,9 +262,10 @@
     </article>
   </main>
 
-  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <!-- Pie de página con la marca, tres columnas de enlaces y los créditos -->
   <footer class="pie">
     <div class="contenedor">
+      <!-- Rejilla de cuatro columnas hecha con Grid que en móvil pasa a una sola -->
       <div class="pie__rejilla">
         <div class="pie__marca">
           <a class="logo" href="index.html" aria-label="AI PULSE, ir a la portada">
@@ -256,6 +274,7 @@
           <p>El pulso mundial de la inteligencia artificial. Resúmenes propios de noticias verificadas en sus fuentes originales.</p>
         </div>
         <div>
+          <!-- Enlaces a las categorías de noticias -->
           <h2 class="pie__titulo">Secciones</h2>
           <ul class="pie__lista">
             <li><a href="index.html?cat=modelos">Modelos IA</a></li>
@@ -266,6 +285,7 @@
           </ul>
         </div>
         <div>
+          <!-- Enlaces a las herramientas de la web -->
           <h2 class="pie__titulo">Herramientas</h2>
           <ul class="pie__lista">
             <li><a href="modelos.html#tracker">Model Tracker</a></li>
@@ -275,6 +295,7 @@
           </ul>
         </div>
         <div>
+          <!-- Enlaces a la parte de transparencia y contacto -->
           <h2 class="pie__titulo">Proyecto</h2>
           <ul class="pie__lista">
             <li><a href="contacto.html">Fuentes y contacto</a></li>
@@ -283,6 +304,7 @@
           </ul>
         </div>
       </div>
+      <!-- Créditos del proyecto y de los mapas -->
       <div class="pie__inferior">
         <span>© 2026 AI PULSE · Proyecto académico de Ingeniería Web I · Universidad Alfonso X el Sabio</span>
         <span>Ilustraciones propias · Mapas © colaboradores de OpenStreetMap</span>
@@ -290,14 +312,15 @@
     </div>
   </footer>
 
-  <!-- ===================== ELEMENTOS FLOTANTES COMUNES ===================== -->
-  <!-- Panel lateral "Mis noticias" (js/preferencias.js) -->
+  <!-- Capa oscura que tapa la página cuando se abre el panel de Mis noticias -->
   <div class="capa-fondo" id="capa-fondo"></div>
+  <!-- Panel lateral de Mis noticias, su contenido lo genera preferencias.js con las noticias guardadas en el navegador -->
   <aside class="panel-guardadas" id="panel-guardadas" aria-hidden="true" aria-labelledby="titulo-guardadas">
     <div class="panel-guardadas__cabecera">
       <h2 id="titulo-guardadas">Mis noticias</h2>
       <button class="boton-icono cerrar-panel" type="button" aria-label="Cerrar Mis noticias"><span class="icono" aria-hidden="true">close</span></button>
     </div>
+    <!-- Aquí se pinta la lista de noticias guardadas -->
     <div class="panel-guardadas__cuerpo" id="panel-guardadas-cuerpo"></div>
     <div class="panel-guardadas__pie">
       <span>Se guardan solo en este navegador.</span>
@@ -305,22 +328,23 @@
     </div>
   </aside>
 
-  <!-- Aviso flotante para confirmar acciones -->
+  <!-- Aviso flotante que aparece unos segundos, role status hace que los lectores de pantalla lo lean -->
   <div class="aviso-flotante" id="aviso-flotante" role="status" aria-live="polite">
     <span class="icono" aria-hidden="true">check_circle</span>
     <span class="aviso-flotante__texto"></span>
   </div>
 
-  <!-- Botón para volver al inicio de la página -->
+  <!-- Botón de volver arriba, aparece al bajar por la página -->
   <button class="boton-icono volver-arriba" id="volver-arriba" type="button" aria-label="Volver arriba">
     <span class="icono" aria-hidden="true">arrow_upward</span>
   </button>
 
-  <!-- ===================== SCRIPTS =====================
-       respaldo.js (solo modo file://), núcleo común y lógica del detalle. -->
+  <!-- Scripts al final del body para que el HTML ya esté cargado: el respaldo de datos, el núcleo común y el script de esta página -->
   <script src="data/respaldo.js"></script>
   <script src="js/main.js"></script>
   <script src="js/filtros.js"></script>
   <script src="js/detalle.js"></script>
 </body>
+
+<!-- Fin del documento -->
 </html>

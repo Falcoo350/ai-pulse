@@ -1,69 +1,48 @@
-/* =====================================================================
-   AI PULSE · style.css
-   ---------------------------------------------------------------------
-   Hoja de estilos BASE del proyecto. Contiene:
-     1. Variables de diseño (colores, tipografías, espaciados) para el
-        modo oscuro (por defecto) y el modo claro.
-     2. Reinicio y estilos generales de los elementos HTML.
-     3. Sistema tipográfico.
-     4. Estructura (layout) común: contenedor, secciones y cabeceras.
-     5. Cabecera del sitio, navegación y franja de última hora.
-     6. Pie de página.
-   Los componentes reutilizables (tarjetas, botones, formularios...) están
-   en componentes.css y las adaptaciones por dispositivo en responsive.css.
-   Orden de carga en el HTML: style.css > componentes.css > responsive.css,
-   de modo que el efecto cascada permite que las media queries
-   sobrescriban a las reglas generales (02_IWI_2.pdf, p. 11).
-   ===================================================================== */
+/* Hoja de estilos base de AI PULSE: colores, tipografías, reglas generales, cabecera, franja de última hora y pie */
+/* Se carga la primera, después van componentes.css con los bloques de cada página y responsive.css con las adaptaciones por pantalla */
 
-
-/* ---------------------------------------------------------------------
-   1. VARIABLES DE DISEÑO
-   Se definen como propiedades personalizadas de CSS en :root para poder
-   reutilizarlas en todo el proyecto y cambiar el tema (oscuro/claro)
-   modificando un único atributo del elemento <html> desde JavaScript.
-   --------------------------------------------------------------------- */
-/* Sistema cromático editorial: papel claro, tinta casi negra y un único
-   color de acento (rojo «pulso») para señalar lo importante: última hora,
-   elemento activo y enlaces destacados. Se evitan degradados y brillos.
-   Los nombres de las variables se mantienen en todo el proyecto:
-   --azul y --cian guardan ahora el color de acento. */
+/* Variables de CSS del tema claro, que es el que se ve por defecto, así cambiar un color en un solo sitio lo cambia en toda la web */
 :root {
-  /* Tema claro (predeterminado) */
-  --negro: #EDEBE4;             /* Fondo del pie de página */
-  --fondo: #FAF9F6;             /* Papel: fondo principal */
-  --fondo-2: #F2F0EA;           /* Bandas alternas */
-  --superficie: #FFFFFF;        /* Paneles y campos */
-  --superficie-2: #F5F4EF;      /* Superficie al pasar el ratón */
-  --borde: #E1DED5;             /* Líneas finas de separación */
-  --tinta: #141414;             /* Reglas gruesas y botón principal */
-  --azul: #C8102E;              /* Acento único (rojo pulso) */
-  --cian: #C8102E;              /* Acento único (mismo valor) */
-  --violeta: #5B4B8A;           /* Colores apagados para tipos de fuente */
-  --rojo: #C8102E;              /* Última hora y errores */
+
+  /* Colores de fondo, del más general al de las tarjetas, y el color de los bordes */
+  --negro: #EDEBE4;
+  --fondo: #FAF9F6;
+  --fondo-2: #F2F0EA;
+  --superficie: #FFFFFF;
+  --superficie-2: #F5F4EF;
+  --borde: #E1DED5;
+  /* Tinta casi negra para las líneas gruesas y el botón principal */
+  --tinta: #141414;
+  /* Azul y cian son nombres heredados de una versión anterior, ahora guardan el mismo rojo de acento que rojo */
+  --azul: #C8102E;
+  --cian: #C8102E;
+  /* Colores secundarios que se usan en las categorías y en los marcadores del mapa */
+  --violeta: #5B4B8A;
+  --rojo: #C8102E;
   --ambar: #9A5B00;
   --verde: #2F6B3F;
-  --texto: #141414;             /* Texto principal */
-  --texto-2: #545454;           /* Texto secundario */
-  --texto-3: #6E6E6E;           /* Metadatos */
-  --enlace: #141414;            /* Enlaces: tinta subrayada */
-  --sobre-acento: #FFFFFF;      /* Texto sobre el acento o la tinta */
+  /* Tres niveles de gris para el texto: principal, secundario y de apoyo */
+  --texto: #141414;
+  --texto-2: #545454;
+  --texto-3: #6E6E6E;
+  /* Color de los enlaces y del texto que va encima del color de acento */
+  --enlace: #141414;
+  --sobre-acento: #FFFFFF;
+  /* Variables de efectos que en este diseño están desactivadas, se dejan para no romper las reglas que las usan */
   --vidrio: #FFFFFF;
   --resplandor: none;
   --fondo-cabecera: #FAF9F6;
-  --degradado-marca: linear-gradient(var(--azul), var(--azul)); /* Color plano */
+  --degradado-marca: linear-gradient(var(--azul), var(--azul));
   --sombra: none;
   --sombra-suave: none;
 
-  /* Tipografías (familias genéricas de 02_IWI_2.pdf, p. 29; Google Fonts,
-     p. 36): serifa para titulares, como en la prensa, y sin serifa para la
-     interfaz y la lectura. La monoespaciada queda solo para fechas y datos. */
+  /* Tipografías: Source Serif 4 con serifa para los titulares e IBM Plex Sans para el resto, con fuentes de reserva por si no cargan */
   --fuente-titular: "Source Serif 4", Georgia, "Times New Roman", serif;
   --fuente-texto: "IBM Plex Sans", "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
   --fuente-mono: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
   --fuente-hud: "IBM Plex Sans", "Segoe UI", Arial, sans-serif;
 
-  /* Escala de espaciado (múltiplos de 4 px expresados en rem) */
+  /* Escala de espacios, siempre usamos estos valores para que los márgenes tengan un ritmo coherente */
   --esp-1: 0.25rem;
   --esp-2: 0.5rem;
   --esp-3: 0.75rem;
@@ -73,7 +52,7 @@
   --esp-7: 3rem;
   --esp-8: 4.5rem;
 
-  /* Radios casi nulos, anchos y transiciones */
+  /* Radio de las esquinas, ancho máximo del contenido, duración de las transiciones y alto de la cabecera */
   --radio: 2px;
   --radio-pequeno: 2px;
   --ancho-max: 1240px;
@@ -81,8 +60,7 @@
   --alto-cabecera: 72px;
 }
 
-/* Tema oscuro opcional: solo se redefinen las variables. Se activa cuando
-   js/preferencias.js añade data-tema="oscuro" al elemento <html>. */
+/* Tema oscuro: cuando la etiqueta html tiene data-tema oscuro se sustituyen los mismos colores por su versión oscura */
 [data-tema="oscuro"] {
   --negro: #0E0E0E;
   --fondo: #151515;
@@ -91,6 +69,7 @@
   --superficie-2: #262626;
   --borde: #333333;
   --tinta: #EDEDED;
+  /* En oscuro el acento rojo es más claro para que se lea bien sobre fondo negro */
   --azul: #FF4D5E;
   --cian: #FF4D5E;
   --violeta: #A99BD6;
@@ -106,26 +85,23 @@
   --fondo-cabecera: #151515;
 }
 
-
-/* ---------------------------------------------------------------------
-   2. REINICIO Y ESTILOS GENERALES
-   box-sizing: border-box hace que padding y border se incluyan dentro
-   del ancho declarado (modelo de caja, 02_IWI_2.pdf, p. 23-24), lo que
-   facilita calcular columnas en Grid y Flexbox.
-   --------------------------------------------------------------------- */
+/* box-sizing border-box hace que el relleno y el borde cuenten dentro del ancho, así las medidas son predecibles */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+/* Desplazamiento suave al pulsar enlaces internos y margen para que la cabecera fija no tape el destino */
 html {
-  scroll-behavior: smooth;                 /* Desplazamiento suave en anclas */
-  scroll-padding-top: calc(var(--alto-cabecera) + 16px); /* Evita que la cabecera fija tape el destino */
-  -webkit-text-size-adjust: 100%;          /* Evita que Safari en iOS agrande el texto al girar */
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--alto-cabecera) + 16px);
+  /* Evita que el móvil agrande el texto por su cuenta al girar la pantalla */
+  -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
+/* Estilo general de la página: fondo, color del texto, tipografía y altura de línea cómoda para leer */
 body {
   margin: 0;
   background-color: var(--fondo);
@@ -134,11 +110,13 @@ body {
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;                      /* Impide desplazamiento horizontal involuntario */
+  /* Evita que aparezca una barra de scroll horizontal por algún elemento que se salga */
+  overflow-x: hidden;
+  /* Al cambiar de tema el fondo y el texto cambian con una transición suave */
   transition: background-color var(--transicion), color var(--transicion);
 }
 
-/* Las imágenes nunca desbordan su contenedor (imágenes adaptables) */
+/* Las imágenes nunca se salen de su contenedor y mantienen su proporción */
 img,
 svg {
   display: block;
@@ -146,7 +124,7 @@ svg {
   height: auto;
 }
 
-/* Los controles de formulario heredan la tipografía del documento */
+/* Los controles de formulario usan la misma letra y color que el resto de la página */
 button,
 input,
 select,
@@ -159,8 +137,7 @@ button {
   cursor: pointer;
 }
 
-/* Enlaces: estados :link/:visited/:hover/:active en el orden
-   recomendado (02_IWI_2.pdf, p. 43) */
+/* Enlaces sin subrayado y con cambio de color al pasar el ratón */
 a {
   color: var(--enlace);
   text-decoration: none;
@@ -171,19 +148,20 @@ a:hover {
   color: var(--cian);
 }
 
-/* Indicador de foco visible para la navegación con teclado */
+/* Contorno visible cuando se navega con el teclado, es clave para la accesibilidad */
 :focus-visible {
   outline: 3px solid var(--cian);
   outline-offset: 3px;
   border-radius: 4px;
 }
 
+/* Color del texto seleccionado con el ratón */
 ::selection {
   background: var(--azul);
   color: var(--sobre-acento);
 }
 
-/* Enlace para saltar al contenido: oculto hasta recibir el foco */
+/* Enlace para saltar al contenido: está escondido arriba y aparece al recibir el foco con el tabulador */
 .saltar-contenido {
   position: absolute;
   left: var(--esp-4);
@@ -201,7 +179,7 @@ a:hover {
   color: var(--sobre-acento);
 }
 
-/* Texto solo para lectores de pantalla (accesibilidad) */
+/* Clase para ocultar algo a la vista pero dejarlo disponible para los lectores de pantalla */
 .solo-lector {
   position: absolute;
   width: 1px;
@@ -214,9 +192,7 @@ a:hover {
   border: 0;
 }
 
-/* Iconos de Material Symbols (fuente de iconos vista en 02_IWI_2.pdf,
-   p. 39). El ancho fijo y overflow: hidden evitan que, si la fuente no
-   carga, el nombre del icono se muestre como texto largo. */
+/* Iconos de Google Material Symbols: el nombre del icono se escribe como texto y la fuente lo convierte en dibujo */
 .icono {
   font-family: "Material Symbols Outlined";
   font-weight: normal;
@@ -228,19 +204,17 @@ a:hover {
   overflow: hidden;
   white-space: nowrap;
   vertical-align: middle;
+  /* Ajustes de la fuente variable: sin relleno, grosor normal y tamaño óptico de 24 */
   font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
-  /* Las ligaduras del icono no funcionan con mayúsculas ni con espaciado
-     entre letras heredados de elementos como .antetitulo */
+
+  /* Anulamos mayúsculas y espaciado heredados porque romperían el nombre del icono */
   letter-spacing: normal;
   text-transform: none;
   user-select: none;
   flex-shrink: 0;
 }
 
-
-/* ---------------------------------------------------------------------
-   3. SISTEMA TIPOGRÁFICO
-   --------------------------------------------------------------------- */
+/* Titulares: tipografía con serifa, negrita e interlineado ajustado, text-wrap balance reparte las líneas de forma equilibrada */
 h1,
 h2,
 h3,
@@ -250,19 +224,21 @@ h4 {
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.01em;
-  text-wrap: balance;                      /* Reparte mejor las líneas de los titulares */
+  text-wrap: balance;
 }
 
+/* Tamaños de los titulares, clamp los hace crecer con la pantalla entre un mínimo y un máximo */
 h1 { font-size: clamp(2rem, 4.2vw, 3.6rem); }
 h2 { font-size: clamp(1.6rem, 2.8vw, 2.4rem); }
 h3 { font-size: 1.3rem; }
 h4 { font-size: 1.05rem; }
 
+/* Margen inferior común de los párrafos */
 p {
   margin: 0 0 var(--esp-4);
 }
 
-/* Antetítulo en mayúsculas y monoespaciada: aporta el tono "tecnológico" */
+/* Clase antigua para textos pequeños en mayúsculas sobre los títulos, se mantiene por compatibilidad */
 .antetitulo {
   display: inline-flex;
   align-items: center;
@@ -275,6 +251,7 @@ p {
   color: var(--texto-2);
 }
 
+/* Clase antigua de texto con degradado, en este diseño el degradado es un color plano */
 .texto-degradado {
   background: var(--degradado-marca);
   -webkit-background-clip: text;
@@ -282,11 +259,7 @@ p {
   color: transparent;
 }
 
-
-/* ---------------------------------------------------------------------
-   4. ESTRUCTURA COMÚN
-   --------------------------------------------------------------------- */
-/* Contenedor centrado con ancho máximo: base de todas las secciones */
+/* Contenedor centrado con ancho máximo y márgenes laterales, envuelve el contenido de cada sección */
 .contenedor {
   width: 100%;
   max-width: var(--ancho-max);
@@ -294,19 +267,19 @@ p {
   padding: 0 var(--esp-6);
 }
 
+/* Cada sección de la página tiene un gran espacio arriba y abajo */
 .seccion {
   padding: var(--esp-8) 0;
 }
 
-/* Banda con fondo secundario para alternar el ritmo visual */
+/* Las bandas alternan un fondo beis para separar visualmente unas secciones de otras */
 .seccion--banda {
   background-color: var(--fondo-2);
   border-top: 1px solid var(--borde);
   border-bottom: 1px solid var(--borde);
 }
 
-/* Cabecera de sección: número + título a la izquierda y acción a la
-   derecha, alineados con Flexbox (02_IWI_2.pdf, p. 56) */
+/* Cabecera de cada sección con Flexbox: título y descripción a la izquierda y el botón a la derecha */
 .seccion__cabecera {
   display: flex;
   align-items: flex-end;
@@ -327,21 +300,18 @@ p {
   color: var(--texto-2);
 }
 
-/* Número de sección "01 —" al estilo de las revistas tecnológicas */
+/* Número de sección de una versión anterior, ya no aparece en el HTML */
 .seccion__numero {
   color: var(--cian);
 }
 
+/* El contenido principal ocupa al menos la mayor parte de la pantalla para que el pie no suba */
 main {
   display: block;
   min-height: 60vh;
 }
 
-
-/* ---------------------------------------------------------------------
-   5. CABECERA DEL SITIO
-   --------------------------------------------------------------------- */
-/* 5.1 Barra superior con fecha de edición y conmutador de tema */
+/* Barra superior con la fecha de la edición y el botón de tema */
 .barra-superior {
   background: var(--fondo);
   border-bottom: 1px solid var(--borde);
@@ -350,6 +320,7 @@ main {
   color: var(--texto-2);
 }
 
+/* Flexbox reparte la fecha a la izquierda y el botón a la derecha */
 .barra-superior__interior {
   display: flex;
   align-items: center;
@@ -376,39 +347,44 @@ main {
   gap: var(--esp-2);
 }
 
-/* Punto rojo parpadeante que indica "edición en curso" */
+/* Punto rojo que late para indicar que la edición está al día */
 .punto-vivo {
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--rojo);
   box-shadow: 0 0 0 0 rgba(255, 64, 87, 0.6);
+  /* La animación latido se repite cada dos segundos sin parar */
   animation: latido 2s infinite;
 }
 
+/* Animación con keyframes: una sombra que crece y se desvanece alrededor del punto */
 @keyframes latido {
   0%   { box-shadow: 0 0 0 0 rgba(255, 64, 87, 0.55); }
   70%  { box-shadow: 0 0 0 8px rgba(255, 64, 87, 0); }
   100% { box-shadow: 0 0 0 0 rgba(255, 64, 87, 0); }
 }
 
-/* 5.2 Cabecera principal: fija en la parte superior al hacer scroll */
+/* Cabecera fija: con position sticky se queda pegada arriba al hacer scroll */
 .cabecera {
   position: sticky;
   top: 0;
+  /* z-index 100 la pone por encima del contenido, el panel lateral y los avisos van todavía más arriba */
   z-index: 100;
   background: var(--fondo-cabecera);
+  /* backdrop-filter desenfoca lo que pasa por debajo, se añade el prefijo webkit para Safari */
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--borde);
   transition: box-shadow var(--transicion);
 }
 
-/* Clase añadida con jQuery al desplazarse: sombra para separar del contenido */
+/* Estado de la cabecera cuando ya se ha bajado, lo pone y lo quita main.js */
 .cabecera.cabecera--desplazada {
   box-shadow: var(--sombra-suave);
 }
 
+/* Fila interior de la cabecera con el logotipo, el menú y los botones */
 .cabecera__interior {
   display: flex;
   align-items: center;
@@ -416,7 +392,7 @@ main {
   min-height: var(--alto-cabecera);
 }
 
-/* Logotipo: símbolo SVG + logotipo tipográfico */
+/* Logotipo: es un enlace a la portada con el nombre y el eslogan en texto */
 .logo {
   display: inline-flex;
   align-items: center;
@@ -429,14 +405,14 @@ main {
   color: var(--texto);
 }
 
-
-
+/* El nombre y el eslogan van uno encima del otro */
 .logo__texto {
   display: flex;
   flex-direction: column;
   line-height: 1;
 }
 
+/* Nombre con la tipografía con serifa de los titulares */
 .logo__nombre {
   font-family: var(--fuente-titular);
   font-weight: 700;
@@ -444,7 +420,7 @@ main {
   letter-spacing: -0.01em;
 }
 
-
+/* Eslogan pequeño, espaciado y en mayúsculas */
 .logo__lema {
   margin-top: 4px;
   font-family: var(--fuente-mono);
@@ -454,7 +430,7 @@ main {
   text-transform: uppercase;
 }
 
-/* 5.3 Navegación principal */
+/* Menú principal: ocupa todo el espacio libre y coloca los enlaces en fila con Flexbox */
 .nav-principal {
   flex: 1;
 }
@@ -468,6 +444,7 @@ main {
   list-style: none;
 }
 
+/* Cada enlace del menú con un pequeño relleno */
 .nav-principal__enlace {
   display: inline-flex;
   align-items: center;
@@ -481,6 +458,7 @@ main {
   transition: color var(--transicion), background-color var(--transicion);
 }
 
+/* El enlace de la página actual y el que tiene el ratón encima se destacan */
 .nav-principal__enlace:hover,
 .nav-principal__enlace.activo {
   color: var(--texto);
@@ -491,8 +469,7 @@ main {
   box-shadow: inset 0 0 0 1px var(--borde);
 }
 
-/* Buscador incluido dentro del menú: solo se muestra en el menú móvil
-   (responsive.css lo hace visible por debajo de 1024 px) */
+/* El buscador que va dentro del menú solo se muestra en móvil, en escritorio está oculto */
 .nav-principal__buscador {
   display: none;
 }
@@ -501,7 +478,7 @@ main {
   width: 100%;
 }
 
-/* 5.4 Buscador de la cabecera y acciones (Mis noticias, menú) */
+/* Grupo de botones de la derecha, margin-left auto lo empuja hasta el borde */
 .cabecera__acciones {
   display: flex;
   align-items: center;
@@ -509,12 +486,14 @@ main {
   margin-left: auto;
 }
 
+/* Buscador de la cabecera con el icono de lupa colocado encima del campo */
 .buscador-cabecera {
   position: relative;
   display: flex;
   align-items: center;
 }
 
+/* La lupa no recibe clics para que al pulsarla se active el campo */
 .buscador-cabecera .icono {
   position: absolute;
   left: 12px;
@@ -522,6 +501,7 @@ main {
   pointer-events: none;
 }
 
+/* Campo de búsqueda redondeado con hueco a la izquierda para la lupa */
 .buscador-cabecera input {
   width: 220px;
   height: 42px;
@@ -532,31 +512,35 @@ main {
   transition: width var(--transicion), border-color var(--transicion);
 }
 
+/* Al escribir el campo se ensancha con una transición */
 .buscador-cabecera input:focus {
   width: 280px;
   border-color: var(--azul);
   outline: none;
 }
 
-/* 5.5 Barra de categorías (filtros rápidos de la portada) */
+/* Barra de categorías debajo del menú */
 .nav-categorias {
   border-top: 1px solid var(--borde);
 }
 
+/* Si no caben, las categorías se desplazan en horizontal sin enseñar la barra de scroll */
 .nav-categorias__lista {
   display: flex;
   gap: var(--esp-5);
   margin: 0;
   padding: 0;
   list-style: none;
-  overflow-x: auto;                        /* En pantallas estrechas se desplaza en horizontal */
+  overflow-x: auto;
   scrollbar-width: none;
 }
 
+/* Lo mismo para Chrome y Safari, que usan este pseudoelemento para la barra */
 .nav-categorias__lista::-webkit-scrollbar {
   display: none;
 }
 
+/* Cada categoría tiene una raya inferior transparente que se colorea al activarla */
 .nav-categorias__enlace {
   display: inline-flex;
   align-items: center;
@@ -576,16 +560,17 @@ main {
   border-bottom-color: var(--cian);
 }
 
+/* La categoría Última hora va siempre en rojo */
 .nav-categorias__enlace--urgente {
   color: var(--rojo);
 }
 
-/* Botón de menú (hamburguesa): oculto en escritorio, visible en móvil */
+/* El botón de menú solo existe en tablet y móvil, en escritorio se oculta */
 .cabecera .boton-menu {
   display: none;
 }
 
-/* 5.6 Franja de última hora (ticker) */
+/* Franja de última hora: etiqueta roja a la izquierda y lista de titulares a la derecha */
 .ultima-hora {
   display: flex;
   align-items: stretch;
@@ -594,6 +579,7 @@ main {
   overflow: hidden;
 }
 
+/* Etiqueta Última hora con texto blanco sobre rojo */
 .ultima-hora__etiqueta {
   display: flex;
   align-items: center;
@@ -610,16 +596,16 @@ main {
   z-index: 1;
 }
 
+/* La ventana de titulares se puede desplazar en horizontal con el dedo o el ratón, no se mueve sola */
 .ultima-hora__ventana {
   flex: 1;
   overflow: hidden;
   position: relative;
-  overflow-x: auto;                        /* Lista fija: se desplaza a mano si no cabe */
+  overflow-x: auto;
   scrollbar-width: thin;
 }
 
-/* Titulares de última hora en fila, separados por una línea fina. No se
-   mueven solos: cada lector avanza a su ritmo. */
+/* La lista ocupa todo lo que miden sus titulares para poder desplazarla */
 .ultima-hora__pista {
   display: flex;
   width: max-content;
@@ -628,6 +614,7 @@ main {
   list-style: none;
 }
 
+/* Separador fino entre un titular y el siguiente */
 .ultima-hora__item + .ultima-hora__item {
   margin-left: var(--esp-5);
   padding-left: var(--esp-5);
@@ -647,19 +634,14 @@ main {
   color: var(--cian);
 }
 
+/* Fecha de cada titular en rojo */
 .ultima-hora__hora {
   font-family: var(--fuente-mono);
   font-size: 0.75rem;
   color: var(--rojo);
 }
 
-
-
-
-/* ---------------------------------------------------------------------
-   6. PIE DE PÁGINA
-   Grid de cuatro columnas: marca, secciones, recursos y proyecto.
-   --------------------------------------------------------------------- */
+/* Pie de página con fondo beis y una línea arriba */
 .pie {
   margin-top: var(--esp-8);
   padding: var(--esp-8) 0 var(--esp-6);
@@ -669,6 +651,7 @@ main {
   font-size: 0.92rem;
 }
 
+/* Cuatro columnas con Grid: la de la marca es más ancha que las de enlaces */
 .pie__rejilla {
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr 1fr;
@@ -680,6 +663,7 @@ main {
   margin-top: var(--esp-4);
 }
 
+/* Títulos de las columnas pequeños y en mayúsculas */
 .pie__titulo {
   margin-bottom: var(--esp-4);
   font-family: var(--fuente-mono);
@@ -690,6 +674,7 @@ main {
   color: var(--texto);
 }
 
+/* Listas de enlaces del pie en columna */
 .pie__lista {
   display: flex;
   flex-direction: column;
@@ -707,6 +692,7 @@ main {
   color: var(--texto);
 }
 
+/* Franja final con los créditos y los avisos legales */
 .pie__inferior {
   display: flex;
   justify-content: space-between;
@@ -719,8 +705,7 @@ main {
   font-size: 0.75rem;
 }
 
-/* Los iconos del menú principal solo se muestran en el menú móvil
-   (responsive.css), para que la cabecera de escritorio no se desborde */
+/* En escritorio los iconos del menú se ocultan, solo se ven en el menú móvil */
 .nav-principal__enlace .icono {
   display: none;
 }

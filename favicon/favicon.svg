@@ -1,15 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Símbolo de AI PULSE (favicon): la inicial «A» con serifa en blanco sobre
-     un cuadrado de tinta, subrayada con un filete rojo, el color de acento.
-     Remite a la cabecera tipográfica del sitio, como los periódicos que usan
-     su inicial como icono. La letra es un trazado (glifo de DejaVu Serif Bold,
-     licencia libre) para que se vea igual sin cargar ninguna tipografía. -->
+<!-- Símbolo de AI PULSE que se usa como favicon: la inicial A con serifa en blanco sobre un cuadrado de tinta, subrayada en rojo -->
+<!-- La letra está convertida en trazado a partir de la fuente libre DejaVu Serif Bold, así se ve igual sin cargar ninguna tipografía -->
+
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
+  <!-- Título accesible del símbolo -->
   <title id="t">Símbolo de AI PULSE</title>
-  <!-- Fondo de tinta -->
+
+  <!-- Fondo cuadrado de color tinta -->
   <rect width="64" height="64" fill="#141414"/>
-  <!-- Letra A -->
+
+  <!-- Letra A dibujada con un trazado -->
   <path fill="#FAF9F6" d="M13.46 46V43.24H16.24L29.04 12H34.48L47.3 43.24H50.54V46H34.62V43.24H37.94L35.14 36.3H22.37L19.52 43.24H23.57V46ZM23.48 33.54H34.03L28.79 20.54Z"/>
-  <!-- Filete rojo bajo la letra -->
+
+  <!-- Línea roja debajo de la letra, el color de acento de la web -->
   <rect x="12" y="51" width="40" height="4" fill="#C8102E"/>
 </svg>

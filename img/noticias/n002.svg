@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Ilustración editorial original de AI PULSE para la noticia n002.
-     Motivo: Indicador semicircular de riesgo con la aguja hacia el ámbar.
-     Ilustración plana conceptual (tinta sobre papel), NO una fotografía del acontecimiento. -->
+<!-- Ilustración propia de AI PULSE para la noticia n002: indicador semicircular de riesgo con la aguja hacia el ámbar -->
+<!-- Es un dibujo plano de tinta sobre papel, no una fotografía real del acontecimiento -->
+
+<!-- Lienzo de 1200 por 675 píxeles sin fondo, el color de la lámina lo pone el CSS según la sección -->
+<!-- aria-label describe la imagen para los lectores de pantalla -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Indicador semicircular de riesgo con la aguja hacia el ámbar">
+  <!-- Grupo con todos los trazos, con puntas y uniones redondeadas -->
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M 470 417 A 230 230 0 0 1 930 417" stroke="#D9D5CA" stroke-width="40"/><path d="M 470 417 A 230 230 0 0 1 585 218" stroke="#2F6B3F" stroke-width="40"/><path d="M 585 218 A 230 230 0 0 1 760 195" stroke="#B07A1E" stroke-width="40"/><line x1="425" y1="417.00000000000006" x2="410" y2="417.00000000000006" stroke="#6E6E6E" stroke-width="3"/><line x1="434.3703977705062" y1="345.8247625968069" x2="419.8815103761702" y2="341.9424769202691" stroke="#6E6E6E" stroke-width="3"/><line x1="461.84301395927935" y1="279.5" x2="448.8526329025128" y2="272" stroke="#6E6E6E" stroke-width="3"/><line x1="505.5456351736994" y1="222.54563517369945" x2="494.93903345590115" y2="211.93903345590124" stroke="#6E6E6E" stroke-width="3"/><line x1="562.4999999999999" y1="178.8430139592794" x2="554.9999999999999" y2="165.85263290251285" stroke="#6E6E6E" stroke-width="3"/><line x1="628.8247625968069" y1="151.3703977705062" x2="624.942476920269" y2="136.88151037617018" stroke="#6E6E6E" stroke-width="3"/><line x1="700" y1="142" x2="700" y2="127" stroke="#6E6E6E" stroke-width="3"/><line x1="771.1752374031933" y1="151.37039777050626" x2="775.0575230797311" y2="136.88151037617024" stroke="#6E6E6E" stroke-width="3"/><line x1="837.5" y1="178.84301395927938" x2="845" y2="165.8526329025128" stroke="#6E6E6E" stroke-width="3"/><line x1="894.4543648263005" y1="222.5456351736994" x2="905.0609665440987" y2="211.93903345590118" stroke="#6E6E6E" stroke-width="3"/><line x1="938.1569860407205" y1="279.4999999999999" x2="951.1473670974872" y2="271.9999999999999" stroke="#6E6E6E" stroke-width="3"/><line x1="965.6296022294938" y1="345.8247625968068" x2="980.1184896238299" y2="341.942476920269" stroke="#6E6E6E" stroke-width="3"/><line x1="975" y1="416.99999999999994" x2="990" y2="416.99999999999994" stroke="#6E6E6E" stroke-width="3"/><line x1="700" y1="417" x2="660" y2="187" stroke="#141414" stroke-width="9"/><circle cx="700" cy="417" r="22" fill="#5B4B8A"/>
   </g>

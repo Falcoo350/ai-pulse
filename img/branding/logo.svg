@@ -1,15 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Logotipo de AI PULSE: cabecera tipográfica de periódico. Nombre con
-     serifa entre un filete grueso superior y uno fino inferior, con el
-     eslogan espaciado debajo. Versión para fondos claros. -->
+<!-- Logotipo de AI PULSE en versión imagen, imita la cabecera de un periódico: el nombre con serifa entre una línea gruesa y una fina -->
+<!-- En la web el logotipo es texto con CSS, este archivo se usa en la documentación y para fondos claros -->
+
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 92" width="300" height="92" role="img" aria-labelledby="t">
+  <!-- Título accesible del logotipo -->
   <title id="t">AI PULSE · The Intelligence Behind Tomorrow</title>
-  <!-- Filete superior grueso -->
+
+  <!-- Línea gruesa de arriba -->
   <rect x="0" y="0" width="300" height="4" fill="#141414"/>
-  <!-- Nombre con serifa, centrado -->
+
+  <!-- Nombre centrado con la tipografía de los titulares -->
   <text x="150" y="52" text-anchor="middle" font-family="'Source Serif 4', Georgia, serif" font-size="44" font-weight="700" letter-spacing="-0.4" fill="#141414">AI Pulse</text>
-  <!-- Eslogan espaciado -->
+
+  <!-- Eslogan pequeño y espaciado -->
   <text x="150" y="74" text-anchor="middle" font-family="'IBM Plex Sans', Arial, sans-serif" font-size="9.5" letter-spacing="2.4" fill="#141414">THE INTELLIGENCE BEHIND TOMORROW</text>
-  <!-- Filete inferior fino -->
+
+  <!-- Línea fina de abajo -->
   <rect x="0" y="86" width="300" height="1.5" fill="#141414"/>
 </svg>

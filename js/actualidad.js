@@ -1,61 +1,46 @@
-/* =====================================================================
-   AI PULSE · actualidad.js
-   ---------------------------------------------------------------------
-   "Pulso de la comunidad": complemento EXTERNO a las noticias
-   editoriales. Consulta la API pública de Hacker News que ofrece
-   Algolia (https://hn.algolia.com/api) para mostrar los enlaces más
-   recientes sobre IA compartidos por la comunidad de desarrolladores.
+// Sección Pulso de la comunidad: consulta en directo la API pública de Hacker News y muestra enlaces sobre IA
+// Son enlaces externos que no verificamos nosotros, por eso se marcan como Externo y sin verificar
 
-   Por qué esta API:
-     · Devuelve JSON y admite peticiones desde el navegador (CORS
-       comprobado: responde con la cabecera Access-Control-Allow-Origin).
-     · Es pública y no necesita ninguna clave privada.
-     · Funciona desde GitHub Pages porque la petición sale del navegador.
-
-   Medidas de seguridad y calidad:
-     · Cada resultado se VALIDA antes de usarlo (tipos y formato).
-     · Solo se aceptan enlaces http/https; el texto se inserta con
-       .text(), nunca como HTML, para evitar inyecciones de código.
-     · Los resultados se marcan como "Externo · sin verificar" para
-       diferenciarlos de las noticias verificadas por AI PULSE.
-     · Si el servicio falla, se mantiene el contenido editorial local y
-       se informa al usuario. No se simulan actualizaciones.
-   ===================================================================== */
-
+// Modo estricto para detectar errores comunes
 "use strict";
 
+// Función que se ejecuta sola, recibe jQuery y el objeto AIPulse
 (function ($, AIPulse) {
 
-  /* Dirección del servicio y parámetros de la consulta */
+  // Dirección de la API de búsqueda de Hacker News, ordena los resultados por fecha
   var URL_API = "https://hn.algolia.com/api/v1/search_by_date";
+  // Parámetros de la búsqueda: historias sobre AI con al menos 5 puntos y como mucho 8 resultados
   var PARAMETROS = {
-    query: "AI",                 // Término buscado
-    tags: "story",               // Solo historias (no comentarios)
-    numericFilters: "points>=5", // Mínimo de votos para reducir el ruido
-    hitsPerPage: 8               // Número de resultados
+    query: "AI",
+    tags: "story",
+    numericFilters: "points>=5",
+    hitsPerPage: 8
   };
 
-  var cargando = false;          // Evita lanzar dos peticiones a la vez
-  var ultimaConsulta = null;     // Fecha de la última consulta correcta
+  // Evita lanzar dos consultas a la vez si se pulsa el botón varias veces
+  var cargando = false;
+  // Momento de la última consulta que salió bien
+  var ultimaConsulta = null;
 
-  /**
-   * Comprueba que un resultado de la API tiene los campos necesarios
-   * con el tipo correcto y lo convierte en un objeto limpio.
-   * @param {Object} resultado Elemento del array "hits" de la API.
-   * @returns {Object|null} Objeto {titulo, url, puntos, autor, fecha, comentarios, enlaceHN} o null si no es válido.
-   */
+  // Revisa cada resultado de la API y lo deja limpio, si falta algo importante lo descarta devolviendo null
   function validarResultado(resultado) {
+    // Sin título no nos sirve
     if (!resultado || typeof resultado.title !== "string" || String(resultado.title).trim() === "") {
       return null;
     }
+    // El identificador tiene que ser solo números
     if (!/^\d+$/.test(String(resultado.objectID))) {
       return null;
     }
+    // Enlace a la conversación del resultado en Hacker News
     var enlaceHN = "https://news.ycombinator.com/item?id=" + resultado.objectID;
     return {
+      // Recortamos el título a 200 caracteres por si viene uno enorme
       titulo: String(resultado.title).trim().slice(0, 200),
-      // Si la historia no tiene URL externa o no es segura, se enlaza a la discusión en Hacker News
+
+      // Si el enlace no es seguro usamos el de Hacker News en su lugar
       url: AIPulse.esUrlSegura(resultado.url) ? resultado.url : enlaceHN,
+      // Para cada dato comprobamos su tipo y si no es el esperado ponemos un valor por defecto
       puntos: typeof resultado.points === "number" ? resultado.points : 0,
       comentarios: typeof resultado.num_comments === "number" ? resultado.num_comments : 0,
       autor: typeof resultado.author === "string" ? resultado.author.slice(0, 40) : "anónimo",
@@ -64,15 +49,13 @@
     };
   }
 
-  /**
-   * Convierte una fecha en un texto relativo ("hace 3 h").
-   * @param {Date|null} fecha Fecha de publicación.
-   * @returns {string}
-   */
+  // Convierte una fecha en un texto corto del tipo hace 5 min o hace 2 h
   function haceCuanto(fecha) {
+    // Si la fecha no es válida no mostramos nada
     if (!fecha || isNaN(fecha.getTime())) {
       return "";
     }
+    // Diferencia en minutos entre ahora y la fecha del resultado
     var minutos = Math.round((Date.now() - fecha.getTime()) / 60000);
     if (minutos < 1) {
       return "ahora";
@@ -84,21 +67,20 @@
     return "hace " + Math.round(minutos / 1440) + " d";
   }
 
-  /**
-   * Dibuja la lista de resultados externos.
-   * @param {Object[]} resultados Resultados ya validados.
-   * @returns {void}
-   */
+  // Dibuja la lista de enlaces de la comunidad
   function pintarResultados(resultados) {
     var $lista = $("#comunidad-lista").empty();
+    // Si la API no devuelve nada lo explicamos
     if (resultados.length === 0) {
       $lista.append($("<li>").append(AIPulse.crearEstado("vacio", "Sin resultados recientes", "La comunidad no ha compartido enlaces sobre IA en las últimas horas.")));
       return;
     }
+    // Cada resultado lleva su etiqueta de externo, el título enlazado, los puntos, los comentarios y hace cuánto se publicó
     $.each(resultados, function (indice, r) {
       $lista.append(
         $("<li>", { "class": "externo" })
           .append($("<span>", { "class": "etiqueta-externo" }).append(AIPulse.icono("public")).append(document.createTextNode(" Externo · sin verificar")))
+          // nofollow indica a los buscadores que no respaldamos ese enlace
           .append($("<a>", { "class": "externo__titulo", href: r.url, target: "_blank", rel: "noopener noreferrer nofollow" }).text(r.titulo))
           .append(
             $("<div>", { "class": "externo__meta" })
@@ -110,27 +92,20 @@
     });
   }
 
-  /**
-   * Escribe el estado de la consulta (hora de la última consulta correcta
-   * o mensaje de error) en la zona aria-live del panel.
-   * @param {string} texto Mensaje.
-   * @param {boolean} esError Si es true se muestra en rojo.
-   * @returns {void}
-   */
+  // Escribe el mensaje de estado debajo del título de la sección y lo pinta en rojo si es un error
   function mostrarEstado(texto, esError) {
     $("#comunidad-estado").toggleClass("error", Boolean(esError))
       .find(".comunidad-estado__texto").text(texto);
   }
 
-  /**
-   * Consulta la API externa con $.ajax() y actualiza la lista.
-   * @returns {void}
-   */
+  // Hace la consulta a la API
   function consultar() {
+    // Si ya hay una en marcha no hacemos otra
     if (cargando) {
       return;
     }
-    // Si el navegador indica que no hay conexión, se avisa sin hacer la petición
+
+    // Si el navegador sabe que no hay conexión avisamos sin intentarlo
     if (navigator.onLine === false) {
       mostrarEstado("Sin conexión a Internet. Las noticias editoriales siguen disponibles.", true);
       return;
@@ -139,24 +114,30 @@
     cargando = true;
     var $boton = $("#boton-actualizar");
 
+    // Petición AJAX a un servicio externo, con la misma estructura que la carga de los JSON
     $.ajax({
       url: URL_API,
       type: "GET",
-      data: PARAMETROS,            // jQuery los añade a la URL: ?query=AI&tags=story...
+      // jQuery convierte este objeto en los parámetros de la dirección
+      data: PARAMETROS,
       dataType: "json",
-      timeout: 8000,               // Si tarda más de 8 s, se considera un error
-      // Antes de enviar: se desactiva el botón y se muestra el icono girando
+      // Si en 8 segundos no hay respuesta se da por fallida
+      timeout: 8000,
+
+      // Antes de enviar desactivamos el botón y hacemos girar su icono
       beforeSend: function () {
         $boton.prop("disabled", true).find(".icono").addClass("icono-girando");
         mostrarEstado("Consultando Hacker News…", false);
       },
-      // Respuesta correcta: se valida, se limpia y se dibuja cada resultado
+
+      // Si llega bien, primero comprobamos que la respuesta tiene la forma esperada
       success: function (respuesta) {
-        // Validación de la estructura general de la respuesta
+
         if (!respuesta || !Array.isArray(respuesta.hits)) {
           mostrarEstado("La respuesta del servicio no tiene el formato esperado.", true);
           return;
         }
+        // Pasamos cada resultado por la validación y nos quedamos con los buenos
         var validos = [];
         $.each(respuesta.hits, function (indice, resultado) {
           var limpio = validarResultado(resultado);
@@ -165,21 +146,25 @@
           }
         });
         pintarResultados(validos);
+        // Guardamos la hora de la consulta y la mostramos en formato español
         ultimaConsulta = new Date();
         mostrarEstado("Última consulta correcta: " + ultimaConsulta.toLocaleTimeString("es-ES") +
           " del " + ultimaConsulta.toLocaleDateString("es-ES"), false);
       },
-      // Error de red, de CORS o tiempo agotado: se informa sin borrar el contenido editorial
+
+      // Si falla distinguimos entre tiempo agotado y fallo de conexión
       error: function (xhr, estado) {
         var motivo = estado === "timeout" ? "el servicio no respondió a tiempo" : "no se pudo conectar con el servicio";
         mostrarEstado("Error: " + motivo + ". Se mantiene el contenido editorial de AI PULSE." +
           (ultimaConsulta ? " Los enlaces mostrados son de las " + ultimaConsulta.toLocaleTimeString("es-ES") + "." : ""), true);
+        // Si nunca había funcionado mostramos un mensaje de error en lugar de la lista
         if (!ultimaConsulta) {
           $("#comunidad-lista").empty().append($("<li>").append(
             AIPulse.crearEstado("error", "Pulso de la comunidad no disponible", "Puedes volver a intentarlo con el botón «Actualizar».")));
         }
       },
-      // Siempre al terminar (éxito o error): se reactiva el botón
+
+      // Al terminar, haya ido bien o mal, volvemos a activar el botón
       complete: function () {
         cargando = false;
         $boton.prop("disabled", false).find(".icono").removeClass("icono-girando");
@@ -187,13 +172,14 @@
     });
   }
 
-  /* Inicio: solo en la portada, donde existe la sección #comunidad */
+  // Cuando el HTML está listo, si la página tiene esta sección, enlazamos el botón y hacemos la primera consulta
   $(function () {
     if ($("#comunidad").length === 0) {
       return;
     }
     $("#boton-actualizar").on("click", consultar);
-    consultar();   // Primera consulta automática al cargar la página
+    consultar();
   });
 
+// Fin de la función, le pasamos jQuery y el objeto AIPulse
 })(jQuery, window.AIPulse);

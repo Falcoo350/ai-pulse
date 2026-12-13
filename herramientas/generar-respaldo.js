@@ -1,55 +1,40 @@
-/* =====================================================================
-   AI PULSE · herramientas/generar-respaldo.js
-   ---------------------------------------------------------------------
-   Herramienta de DESARROLLO (no forma parte de la web publicada).
-   Lee los cuatro archivos JSON de data/ y genera data/respaldo.js, una
-   copia de los mismos datos en forma de variable de JavaScript.
+// Herramienta para el ordenador del desarrollador, no forma parte de la web: se ejecuta con node herramientas/generar-respaldo.js
+// Junta los cuatro JSON en data/respaldo.js para que la web también funcione al abrirla con doble clic, sin servidor
 
-   ¿Para qué sirve? Si se abre index.html con doble clic (file://), los
-   navegadores bloquean las peticiones AJAX a archivos locales. En ese
-   caso concreto, js/main.js usa esta copia para que la web se vea
-   igualmente. En Live Server y GitHub Pages se usa SIEMPRE el JSON real.
-
-   Uso (desde la carpeta del proyecto, con Node.js instalado):
-       node herramientas/generar-respaldo.js
-   Debe ejecutarse cada vez que se modifique un archivo de data/*.json
-   para que el respaldo y los JSON permanezcan sincronizados.
-   ===================================================================== */
-
+// Modo estricto para detectar errores comunes
 "use strict";
 
+// Módulos de Node para leer y escribir archivos y para construir rutas
 const fs = require("fs");
 const path = require("path");
 
-// Carpeta data/ relativa a la ubicación de este script
+// Carpeta data, que está un nivel por encima de esta herramienta
 const carpetaDatos = path.join(__dirname, "..", "data");
+// Los cuatro archivos de datos que copiamos
 const conjuntos = ["noticias", "modelos", "timeline", "ubicaciones"];
+// Objeto donde se juntan todos
 const respaldo = {};
 
-// Se lee y valida cada JSON: JSON.parse lanza un error si la sintaxis no es correcta
+// Leemos cada JSON como texto y lo convertimos en objeto
 for (const nombre of conjuntos) {
   const texto = fs.readFileSync(path.join(carpetaDatos, nombre + ".json"), "utf8");
   respaldo[nombre] = JSON.parse(texto);
 }
 
+// Comentario que irá al principio del archivo generado
 const cabecera = [
-  "/* =====================================================================",
-  "   AI PULSE · data/respaldo.js  (ARCHIVO GENERADO AUTOMÁTICAMENTE)",
-  "   ---------------------------------------------------------------------",
-  "   Copia de data/noticias.json, modelos.json, timeline.json y",
-  "   ubicaciones.json generada con herramientas/generar-respaldo.js.",
-  "   Solo se utiliza cuando la web se abre sin servidor (file://) y el",
-  "   navegador bloquea AJAX. No editar a mano: modificar los JSON y",
-  "   volver a ejecutar el generador.",
-  "   Generado: " + new Date().toISOString(),
-  "   ===================================================================== */",
+  "// Copia de los cuatro archivos JSON generada automáticamente por herramientas/generar-respaldo.js, no hay que editarla a mano",
+  "// Solo se usa al abrir la web con doble clic, sin servidor, porque entonces el navegador bloquea las peticiones AJAX",
+  "// Generado el " + new Date().toISOString(),
   ""
 ].join("\n");
 
+// Escribimos data/respaldo.js: el comentario y una variable global con todos los datos
 fs.writeFileSync(
   path.join(carpetaDatos, "respaldo.js"),
   cabecera + "window.AIPULSE_RESPALDO = " + JSON.stringify(respaldo, null, 2) + ";\n",
   "utf8"
 );
 
+// Mensaje final con el número de noticias copiadas
 console.log("data/respaldo.js generado con " + respaldo.noticias.noticias.length + " noticias.");

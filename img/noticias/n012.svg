@@ -1,8 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Ilustración editorial original de AI PULSE para la noticia n012.
-     Motivo: Chip con pistas luminosas hacia el exterior.
-     Ilustración plana conceptual (tinta sobre papel), NO una fotografía del acontecimiento. -->
+<!-- Ilustración propia de AI PULSE para la noticia n012: chip con pistas luminosas hacia el exterior -->
+<!-- Es un dibujo plano de tinta sobre papel, no una fotografía real del acontecimiento -->
+
+<!-- Lienzo de 1200 por 675 píxeles sin fondo, el color de la lámina lo pone el CSS según la sección -->
+<!-- aria-label describe la imagen para los lectores de pantalla -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Chip con pistas luminosas hacia el exterior">
+  <!-- Grupo con todos los trazos, con puntas y uniones redondeadas -->
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M 580 227 V 77 h -60" stroke="#2E6F95" stroke-width="4"/><path d="M 580 447 V 597 h 60" stroke="#2E6F95" stroke-width="4"/><path d="M 590 217 H 405" stroke="#2E6F95" stroke-width="4"/><path d="M 810 217 H 995" stroke="#2E6F95" stroke-width="4"/><path d="M 620 227 V 97 h -40" stroke="#2E6F95" stroke-width="4"/><path d="M 620 447 V 577 h 40" stroke="#2E6F95" stroke-width="4"/><path d="M 590 257 H 430" stroke="#2E6F95" stroke-width="4"/><path d="M 810 257 H 970" stroke="#2E6F95" stroke-width="4"/><path d="M 660 227 V 117 h -20" stroke="#2E6F95" stroke-width="4"/><path d="M 660 447 V 557 h 20" stroke="#2E6F95" stroke-width="4"/><path d="M 590 297 H 455" stroke="#2E6F95" stroke-width="4"/><path d="M 810 297 H 945" stroke="#2E6F95" stroke-width="4"/><path d="M 700 227 V 137 h 0" stroke="#2E6F95" stroke-width="4"/><path d="M 700 447 V 537 h 0" stroke="#2E6F95" stroke-width="4"/><path d="M 590 337 H 480" stroke="#2E6F95" stroke-width="4"/><path d="M 810 337 H 920" stroke="#2E6F95" stroke-width="4"/><path d="M 740 227 V 117 h 20" stroke="#2E6F95" stroke-width="4"/><path d="M 740 447 V 557 h -20" stroke="#2E6F95" stroke-width="4"/><path d="M 590 377 H 455" stroke="#2E6F95" stroke-width="4"/><path d="M 810 377 H 945" stroke="#2E6F95" stroke-width="4"/><path d="M 780 227 V 97 h 40" stroke="#2E6F95" stroke-width="4"/><path d="M 780 447 V 577 h -40" stroke="#2E6F95" stroke-width="4"/><path d="M 590 417 H 430" stroke="#2E6F95" stroke-width="4"/><path d="M 810 417 H 970" stroke="#2E6F95" stroke-width="4"/><path d="M 820 227 V 77 h 60" stroke="#2E6F95" stroke-width="4"/><path d="M 820 447 V 597 h -60" stroke="#2E6F95" stroke-width="4"/><path d="M 590 457 H 405" stroke="#2E6F95" stroke-width="4"/><path d="M 810 457 H 995" stroke="#2E6F95" stroke-width="4"/><rect x="590" y="227" width="220" height="220" rx="24" fill="#FFFFFF" stroke="#141414" stroke-width="6"/><rect x="640" y="277" width="120" height="120" rx="12" fill="#2E6F95" fill-opacity="0.35" stroke="#2E6F95" stroke-width="4"/>
   </g>

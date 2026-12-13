@@ -1,13 +1,6 @@
-/* =====================================================================
-   AI PULSE · data/respaldo.js  (ARCHIVO GENERADO AUTOMÁTICAMENTE)
-   ---------------------------------------------------------------------
-   Copia de data/noticias.json, modelos.json, timeline.json y
-   ubicaciones.json generada con herramientas/generar-respaldo.js.
-   Solo se utiliza cuando la web se abre sin servidor (file://) y el
-   navegador bloquea AJAX. No editar a mano: modificar los JSON y
-   volver a ejecutar el generador.
-   Generado: 2026-12-13T17:47:39.261Z
-   ===================================================================== */
+// Copia de los cuatro archivos JSON generada automáticamente por herramientas/generar-respaldo.js, no hay que editarla a mano
+// Solo se usa al abrir la web con doble clic, sin servidor, porque entonces el navegador bloquea las peticiones AJAX
+// Generado el 2026-12-13T19:18:42.382Z
 window.AIPULSE_RESPALDO = {
   "noticias": {
     "edicion": "2026-12-13",
