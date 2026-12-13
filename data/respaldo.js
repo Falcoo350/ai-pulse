@@ -6,7 +6,7 @@
    Solo se utiliza cuando la web se abre sin servidor (file://) y el
    navegador bloquea AJAX. No editar a mano: modificar los JSON y
    volver a ejecutar el generador.
-   Generado: 2026-12-13T13:41:58.523Z
+   Generado: 2026-12-13T17:19:35.029Z
    ===================================================================== */
 window.AIPULSE_RESPALDO = {
   "noticias": {
@@ -16,17 +16,17 @@ window.AIPULSE_RESPALDO = {
       {
         "id": "modelos",
         "nombre": "Modelos IA",
-        "color": "#397BFF"
+        "color": "#00F5FF"
       },
       {
         "id": "investigacion",
         "nombre": "Investigación",
-        "color": "#00E5FF"
+        "color": "#39FF88"
       },
       {
         "id": "empresas",
         "nombre": "Empresas",
-        "color": "#F5B83D"
+        "color": "#FFB547"
       },
       {
         "id": "etica",
@@ -36,7 +36,7 @@ window.AIPULSE_RESPALDO = {
       {
         "id": "herramientas",
         "nombre": "Herramientas IA",
-        "color": "#2ED39A"
+        "color": "#4D9BFF"
       }
     ],
     "tiposFuente": [

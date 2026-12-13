@@ -383,6 +383,12 @@ window.AIPulse = window.AIPulse || {};
        de modo que se actualiza sola al publicar una nueva edición */
     AIPulse.cargarJSON("noticias", function (datos) {
       $(".fecha-edicion").text(AIPulse.formatearFecha(datos.edicion, "larga"));
+      // Terminal del pie: estado REAL calculado con los datos cargados
+      var modo = window.location.protocol === "file:" ? "respaldo local (file://)" : "servidor web (AJAX)";
+      $("#terminal-estado").text("estado: OK · " + datos.noticias.length + " noticias · " +
+        datos.categorias.length + " categorías · modo: " + modo);
+    }, function (motivo) {
+      $("#terminal-estado").text("estado: ERROR al leer data/noticias.json (" + motivo + ")");
     });
 
     /* 4.4 Menú móvil: el botón abre y cierra la navegación con
@@ -440,7 +446,45 @@ window.AIPulse = window.AIPulse || {};
       $(this).find(".logo__lema").css("color", "");
     });
 
-    /* 4.8 Tecla Escape: cierra el menú móvil si está abierto */
+    /* 4.8 Data Modules: foco de luz que sigue al cursor.
+       En cada movimiento del ratón (evento mousemove) se calcula la
+       posición del puntero dentro de la tarjeta restando su desplazamiento
+       (.offset()) y se guarda en las variables CSS --x y --y con .css().
+       Se usa delegación para que funcione en las tarjetas creadas por AJAX. */
+    $(document).on("mousemove", ".tarjeta, .principal", function (evento) {
+      var posicion = $(this).offset();
+      $(this).css({
+        "--x": (evento.pageX - posicion.left) + "px",
+        "--y": (evento.pageY - posicion.top) + "px"
+      });
+    });
+
+    /* 4.9 Aparición progresiva de las secciones al desplazarse.
+       Se añade la clase .revelar (oculta) y, cuando la sección entra en
+       la ventana, la clase .visible (transición CSS). El mapa se excluye
+       porque Leaflet necesita medir su contenedor sin transformaciones. */
+    var reducirMovimiento = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reducirMovimiento) {
+      $(".seccion, .cabecera-pagina").not(":has(#map)").addClass("revelar");
+    }
+
+    /**
+     * Marca como visibles las secciones cuya parte superior ya ha entrado
+     * en el 90 % inferior de la ventana.
+     * @returns {void}
+     */
+    function revelarSecciones() {
+      var limite = $ventana.scrollTop() + $ventana.height() * 0.9;
+      $(".revelar").not(".visible").each(function () {
+        if ($(this).offset().top < limite) {
+          $(this).addClass("visible");
+        }
+      });
+    }
+    revelarSecciones();
+    $ventana.on("scroll resize", revelarSecciones);
+
+    /* 4.10 Tecla Escape: cierra el menú móvil si está abierto */
     $(document).on("keydown", function (evento) {
       if (evento.key === "Escape" && $botonMenu.attr("aria-expanded") === "true") {
         $botonMenu.trigger("click").trigger("focus");

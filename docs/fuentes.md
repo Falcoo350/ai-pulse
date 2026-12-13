@@ -58,11 +58,12 @@ Cobertura independiente: se revisó la sección de IA de TechCrunch (6-13 de dic
 
 | Fuente | Uso | Origen | Licencia |
 |---|---|---|---|
-| Fraunces | Titulares | Google Fonts | SIL Open Font License |
+| Space Grotesk | Titulares | Google Fonts | SIL Open Font License |
+| Orbitron | Logotipo y numeraciones | Google Fonts | SIL Open Font License |
 | Inter | Texto e interfaz | Google Fonts | SIL Open Font License |
 | JetBrains Mono | Datos, fechas y etiquetas | Google Fonts | SIL Open Font License |
 
-Si Google Fonts no está disponible, el CSS usa fuentes del sistema (Georgia, Segoe UI, Consolas…).
+Si Google Fonts no está disponible, el CSS usa fuentes del sistema (Segoe UI, Arial, Consolas…).
 
 ## 6. Bibliotecas de terceros (copias locales sin modificar)
 

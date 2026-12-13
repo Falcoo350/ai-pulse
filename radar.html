@@ -21,7 +21,7 @@
   <meta name="description" content="AI Radar: mapa interactivo con las empresas, centros de investigación, instituciones y acontecimientos de la inteligencia artificial.">
   <meta name="keywords" content="inteligencia artificial, noticias IA, modelos de lenguaje, investigación, regulación IA, AI Act">
   <meta name="author" content="AI PULSE · Proyecto final de Ingeniería Web I (UAX)">
-  <meta name="theme-color" content="#080B12">
+  <meta name="theme-color" content="#0B0D12">
 
   <!-- ===== Favicon propio (carpeta favicon/, 02_IWI.pdf, p. 15-17) ===== -->
   <link rel="icon" href="favicon/favicon.ico" sizes="any">
@@ -32,7 +32,7 @@
   <!-- ===== Fuentes de Google Fonts (02_IWI_2.pdf, p. 36) e iconos Material Symbols (p. 39) ===== -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Orbitron:wght@600;800&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=arrow_back,arrow_downward,arrow_forward,arrow_outward,arrow_upward,bookmark,bookmark_added,bookmark_remove,bookmarks,calendar_today,center_focus_strong,check_circle,close,dark_mode,delete,error,expand_more,explore,grid_view,home,hub,info,light_mode,list,mail,map,memory,menu,my_location,newspaper,open_in_new,pause,play_arrow,print,public,radar,refresh,schedule,science,search,search_off,text_decrease,text_increase,timeline,travel_explore,unfold_more,verified,view_agenda,warning,wifi_off&display=block">
 
   <!-- ===== Hojas de estilo propias (orden: base > componentes > responsive) ===== -->
@@ -226,6 +226,11 @@
             <li><a href="contacto.html#preguntas-frecuentes">Preguntas frecuentes</a></li>
           </ul>
         </div>
+      </div>
+      <!-- System Terminal: estado real de la edición (js/main.js rellena los valores) -->
+      <div class="terminal" aria-label="Estado del sistema">
+        <p><span class="terminal__prompt">AI&gt;</span>edición <strong class="fecha-edicion">13 de diciembre de 2026</strong> · fuente de datos <strong>data/noticias.json</strong></p>
+        <p><span class="terminal__prompt">AI&gt;</span><span id="terminal-estado">cargando módulos…</span><span class="terminal__cursor" aria-hidden="true"></span></p>
       </div>
       <div class="pie__inferior">
         <span>© 2026 AI PULSE · Proyecto académico de Ingeniería Web I · Universidad Alfonso X el Sabio</span>

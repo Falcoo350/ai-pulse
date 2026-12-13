@@ -223,9 +223,9 @@
    * @returns {void}
    */
   function activarCronologia() {
-    var opciones = [{ id: "todas", nombre: "Todos los hitos", color: "#64748B" }]
+    var opciones = [{ id: "todas", nombre: "Todos los hitos", color: "#8B95A5" }]
       .concat(datosNoticias.categorias)
-      .concat([{ id: "previstos", nombre: "Previstos", color: "#F5B83D" }]);
+      .concat([{ id: "previstos", nombre: "Previstos", color: "#FFB547" }]);
     var $chips = $("#chips-cronologia").empty();
     $.each(opciones, function (indice, opcion) {
       $chips.append($("<button>", { type: "button", "class": "chip" + (indice === 0 ? " activo" : ""), "data-categoria": opcion.id, "aria-pressed": String(indice === 0) })

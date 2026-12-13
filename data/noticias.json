@@ -2,11 +2,11 @@
   "edicion": "2026-12-13",
   "descripcion": "Noticias editoriales de AI PULSE verificadas en sus fuentes originales.",
   "categorias": [
-    { "id": "modelos", "nombre": "Modelos IA", "color": "#397BFF" },
-    { "id": "investigacion", "nombre": "Investigación", "color": "#00E5FF" },
-    { "id": "empresas", "nombre": "Empresas", "color": "#F5B83D" },
+    { "id": "modelos", "nombre": "Modelos IA", "color": "#00F5FF" },
+    { "id": "investigacion", "nombre": "Investigación", "color": "#39FF88" },
+    { "id": "empresas", "nombre": "Empresas", "color": "#FFB547" },
     { "id": "etica", "nombre": "Ética y regulación", "color": "#8B5CF6" },
-    { "id": "herramientas", "nombre": "Herramientas IA", "color": "#2ED39A" }
+    { "id": "herramientas", "nombre": "Herramientas IA", "color": "#4D9BFF" }
   ],
   "tiposFuente": [
     { "id": "anuncio", "nombre": "Anuncio corporativo" },

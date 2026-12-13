@@ -23,33 +23,43 @@
    reutilizarlas en todo el proyecto y cambiar el tema (oscuro/claro)
    modificando un único atributo del elemento <html> desde JavaScript.
    --------------------------------------------------------------------- */
+/* Sistema cromático «Cyberpunk Premium»: fondos casi negros, superficies
+   de grafito y acentos eléctricos usados como SEÑAL (no como decoración).
+   Los nombres de las variables se mantienen para que todo el proyecto
+   siga funcionando: --azul es ahora el acento principal (cian eléctrico). */
 :root {
   /* Paleta de marca (modo oscuro por defecto) */
-  --fondo: #080B12;             /* Fondo principal */
-  --fondo-2: #111722;           /* Fondo secundario (bandas y secciones) */
-  --superficie: #171F2E;        /* Tarjetas y paneles */
-  --superficie-2: #1E2839;      /* Superficie elevada (hover, campos) */
-  --borde: #26324A;             /* Bordes y separadores */
-  --azul: #397BFF;              /* Azul eléctrico: acción principal */
-  --cian: #00E5FF;              /* Cian tecnológico: acentos y datos */
-  --violeta: #8B5CF6;           /* Violeta: ética y regulación */
-  --rojo: #FF4057;              /* Última hora y errores */
-  --ambar: #F5B83D;             /* Avisos y empresas */
-  --verde: #2ED39A;             /* Éxito y herramientas */
-  --texto: #F5F7FA;             /* Texto principal */
-  --texto-2: #94A3B8;           /* Texto secundario */
-  --texto-3: #64748B;           /* Texto terciario (metadatos) */
-  --enlace: #6FA0FF;            /* Enlaces dentro del texto (contraste AA) */
-  --fondo-cabecera: rgba(8, 11, 18, 0.88); /* Cabecera translúcida */
-  --degradado-marca: linear-gradient(90deg, var(--azul), var(--cian));
-  --sombra: 0 18px 40px -18px rgba(0, 0, 0, 0.65);
-  --sombra-suave: 0 8px 24px -12px rgba(0, 0, 0, 0.5);
+  --negro: #050507;             /* Void Black: pie y bandas profundas */
+  --fondo: #0B0D12;             /* Deep Carbon: fondo principal */
+  --fondo-2: #08090D;           /* Fondo de las bandas alternas */
+  --superficie: #11151C;        /* Graphite: módulos y paneles */
+  --superficie-2: #171C25;      /* Superficie elevada (hover, campos) */
+  --borde: #242B36;             /* Dark Steel: bordes y separadores */
+  --azul: #00F5FF;              /* Electric Cyan: acento principal y acciones */
+  --cian: #00F5FF;              /* Electric Cyan: datos e indicadores */
+  --violeta: #8B5CF6;           /* Cyber Violet: acento secundario */
+  --rojo: #FF365E;              /* Signal Red: última hora y alertas */
+  --ambar: #FFB547;             /* Avisos y fuentes externas */
+  --verde: #39FF88;             /* Acid Green: estados positivos */
+  --texto: #F4F7FA;             /* Titanium White: texto principal */
+  --texto-2: #8B95A5;           /* Steel Grey: texto secundario */
+  --texto-3: #6B7585;           /* Texto terciario (metadatos) */
+  --enlace: #5CF8FF;            /* Enlaces dentro del texto (contraste AA) */
+  --sobre-acento: #050507;      /* Texto sobre fondos de acento (cian, verde...) */
+  --vidrio: rgba(17, 21, 28, 0.72);         /* Superficie translúcida (glassmorphism) */
+  --resplandor: 0 0 0 1px rgba(0, 245, 255, 0.35), 0 0 24px -4px rgba(0, 245, 255, 0.45);
+  --fondo-cabecera: rgba(11, 13, 18, 0.82); /* Cabecera translúcida */
+  --degradado-marca: linear-gradient(90deg, var(--cian), var(--violeta));
+  --sombra: 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+  --sombra-suave: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
 
-  /* Tipografías: titulares editoriales con serifa, interfaz sin serifa
-     y datos en monoespaciada (familias genéricas de 02_IWI_2.pdf, p. 29) */
-  --fuente-titular: "Fraunces", Georgia, "Times New Roman", serif;
+  /* Tipografías (familias genéricas de 02_IWI_2.pdf, p. 29; Google Fonts, p. 36):
+     Space Grotesk en titulares, Inter en lectura, JetBrains Mono en datos
+     y Orbitron solo en detalles de identidad (logotipo y numeraciones). */
+  --fuente-titular: "Space Grotesk", "Segoe UI", Arial, sans-serif;
   --fuente-texto: "Inter", "Segoe UI", Roboto, Arial, Helvetica, sans-serif;
   --fuente-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  --fuente-hud: "Orbitron", "Space Grotesk", Arial, sans-serif;
 
   /* Escala de espaciado (múltiplos de 4 px expresados en rem) */
   --esp-1: 0.25rem;
@@ -61,9 +71,9 @@
   --esp-7: 3rem;
   --esp-8: 4.5rem;
 
-  /* Radios, anchos y transiciones comunes */
-  --radio: 14px;
-  --radio-pequeno: 8px;
+  /* Radios pequeños (precisión industrial), anchos y transiciones */
+  --radio: 6px;
+  --radio-pequeno: 4px;
   --ancho-max: 1320px;
   --transicion: 0.25s ease;
   --alto-cabecera: 72px;
@@ -72,22 +82,26 @@
 /* Tema claro: solo se redefinen las variables. Se activa cuando el
    archivo js/preferencias.js añade data-tema="claro" a <html>. */
 [data-tema="claro"] {
+  --negro: #E4E8EF;
   --fondo: #F4F6F9;
   --fondo-2: #E9EDF3;
   --superficie: #FFFFFF;
   --superficie-2: #F0F3F8;
-  --borde: #D5DCE6;
-  --azul: #2563EB;
-  --cian: #0891B2;
-  --violeta: #7C3AED;
-  --rojo: #E11D48;
-  --ambar: #B45309;
-  --verde: #047857;
-  --texto: #0B1220;
-  --texto-2: #475569;
-  --texto-3: #64748B;
-  --enlace: #1D4ED8;
-  --fondo-cabecera: rgba(244, 246, 249, 0.9);
+  --borde: #CDD5E0;
+  --azul: #007C8A;
+  --cian: #007C8A;
+  --violeta: #6D3FE0;
+  --rojo: #D6204A;
+  --ambar: #A35A00;
+  --verde: #0A7A45;
+  --texto: #0B0D12;
+  --texto-2: #4A5565;
+  --texto-3: #5E6878;
+  --enlace: #006B78;
+  --sobre-acento: #FFFFFF;
+  --vidrio: rgba(255, 255, 255, 0.78);
+  --resplandor: 0 0 0 1px rgba(0, 124, 138, 0.4), 0 8px 20px -10px rgba(0, 124, 138, 0.45);
+  --fondo-cabecera: rgba(244, 246, 249, 0.88);
   --sombra: 0 18px 40px -22px rgba(15, 23, 42, 0.35);
   --sombra-suave: 0 8px 20px -14px rgba(15, 23, 42, 0.3);
 }
@@ -166,7 +180,7 @@ a:hover {
 
 ::selection {
   background: var(--azul);
-  color: #FFFFFF;
+  color: var(--sobre-acento);
 }
 
 /* Enlace para saltar al contenido: oculto hasta recibir el foco */
@@ -177,14 +191,14 @@ a:hover {
   z-index: 1000;
   padding: var(--esp-3) var(--esp-4);
   background: var(--azul);
-  color: #FFFFFF;
+  color: var(--sobre-acento);
   border-radius: var(--radio-pequeno);
   font-weight: 600;
 }
 
 .saltar-contenido:focus {
   top: var(--esp-4);
-  color: #FFFFFF;
+  color: var(--sobre-acento);
 }
 
 /* Texto solo para lectores de pantalla (accesibilidad) */
@@ -233,9 +247,9 @@ h3,
 h4 {
   margin: 0 0 var(--esp-3);
   font-family: var(--fuente-titular);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
   text-wrap: balance;                      /* Reparte mejor las líneas de los titulares */
 }
 
@@ -432,10 +446,10 @@ main {
 }
 
 .logo__nombre {
-  font-family: var(--fuente-texto);
+  font-family: var(--fuente-hud);
   font-weight: 800;
-  font-size: 1.35rem;
-  letter-spacing: 0.04em;
+  font-size: 1.2rem;
+  letter-spacing: 0.08em;
 }
 
 .logo__nombre span {

@@ -2,6 +2,8 @@
 
 Fecha de ejecución: 13 de diciembre de 2026. Entorno: Windows 11, servidor local `python -m http.server` (00_IWI_Inicio.pdf, p. 5) y apertura directa del archivo (`file://`).
 
+Las pruebas se repitieron completas tras el rediseño visual «Cyberpunk Premium» (nueva paleta, tipografías, capa HUD, indicadores reales, foco de luz que sigue al cursor y aparición progresiva de las secciones).
+
 Clasificación: **Superado** · **Fallido** · **No verificado** · **No aplicable**. Solo se marca como superado lo que se ha ejecutado de verdad. Los fallos detectados durante el desarrollo se corrigieron y se volvieron a probar; aparecen en el apartado 6.
 
 ## 1. Navegadores
@@ -67,6 +69,9 @@ Revisión visual (capturas en `docs/capturas/`):
 | Formulario | Envío válido: resumen de demostración, sin enviar datos | Superado |
 | Acordeón jQuery UI | 5 preguntas, una abierta por defecto | Superado |
 | Consola | Sin errores de JavaScript en las 5 páginas tras las correcciones | Superado |
+| Cabecera HUD | Indicadores calculados desde el JSON (17 noticias, 9 organizaciones, verificación 13 dic 2026) y estado real de la API (LED verde con «8 enlaces») | Superado |
+| Terminal del pie | Muestra «estado: OK · 17 noticias · 5 categorías» y el modo real (servidor web o respaldo `file://`) en las 5 páginas | Superado |
+| Microinteracciones | `mousemove` actualiza `--x`/`--y` de la tarjeta; las 7 secciones de la portada reciben `.visible` al desplazarse | Superado |
 
 ## 4. Accesibilidad y teclado
 
@@ -101,6 +106,9 @@ Revisión visual (capturas en `docs/capturas/`):
 5. **Tarjetas laterales que se encogían o invadían la fila siguiente** (por `overflow: hidden` y `height: 100%` dentro de Flexbox). Se corrigió con `flex: 1 0 auto` y `height: auto`.
 6. **Foco del panel «Mis noticias»**: el panel aún estaba oculto durante su transición y no admitía el foco. Se aplaza 360 ms.
 7. **Nota de la tabla del tracker muy estrecha en móvil.** Se corrigió con `display: block` en el modo tarjetas.
+8. **Imágenes de tarjeta de nuevo recortadas** (Chrome mantenía la altura del atributo `height="675"` pese a `height: 100%`). Se añadió `max-height: 100%`.
+9. **Mapa demasiado gris en el tema oscuro.** Se ajustó el filtro de las teselas (`invert`, `hue-rotate`, `brightness`) y los controles de zoom se integraron en la paleta.
+10. **Cifras de los indicadores poco legibles en Orbitron** (el «1» parecía otro signo). Los valores pasaron a Space Grotesk y Orbitron se reservó para detalles de identidad.
 
 ## 7. Pendiente de comprobar
 

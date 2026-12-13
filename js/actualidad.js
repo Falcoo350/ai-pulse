@@ -123,6 +123,17 @@
   }
 
   /**
+   * Actualiza el indicador «API comunidad» de la cabecera HUD.
+   * @param {string} estado "consultando", "ok" o "error".
+   * @param {string} valor  Texto del indicador (por ejemplo, el número de enlaces).
+   * @returns {void}
+   */
+  function actualizarIndicador(estado, valor) {
+    $("#ind-comunidad").text(valor);
+    $("#led-comunidad").toggleClass("led--ok", estado === "ok").toggleClass("led--error", estado === "error");
+  }
+
+  /**
    * Consulta la API externa con $.ajax() y actualiza la lista.
    * @returns {void}
    */
@@ -133,6 +144,7 @@
     // Si el navegador indica que no hay conexión, se avisa sin hacer la petición
     if (navigator.onLine === false) {
       mostrarEstado("Sin conexión a Internet. Las noticias editoriales siguen disponibles.", true);
+      actualizarIndicador("error", "Sin conexión");
       return;
     }
 
@@ -149,6 +161,7 @@
       beforeSend: function () {
         $boton.prop("disabled", true).find(".icono").addClass("icono-girando");
         mostrarEstado("Consultando Hacker News…", false);
+        actualizarIndicador("consultando", "…");
       },
       // Respuesta correcta: se valida, se limpia y se dibuja cada resultado
       success: function (respuesta) {
@@ -165,6 +178,7 @@
           }
         });
         pintarResultados(validos);
+        actualizarIndicador("ok", validos.length + " enlaces");
         ultimaConsulta = new Date();
         mostrarEstado("Última consulta correcta: " + ultimaConsulta.toLocaleTimeString("es-ES") +
           " del " + ultimaConsulta.toLocaleDateString("es-ES"), false);
@@ -174,6 +188,7 @@
         var motivo = estado === "timeout" ? "el servicio no respondió a tiempo" : "no se pudo conectar con el servicio";
         mostrarEstado("Error: " + motivo + ". Se mantiene el contenido editorial de AI PULSE." +
           (ultimaConsulta ? " Los enlaces mostrados son de las " + ultimaConsulta.toLocaleTimeString("es-ES") + "." : ""), true);
+        actualizarIndicador("error", "Sin señal");
         if (!ultimaConsulta) {
           $("#comunidad-lista").empty().append($("<li>").append(
             AIPulse.crearEstado("error", "Pulso de la comunidad no disponible", "Puedes volver a intentarlo con el botón «Actualizar».")));

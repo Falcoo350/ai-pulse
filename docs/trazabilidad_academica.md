@@ -59,6 +59,7 @@ Leyenda de la columna «Nivel»:
 | Tipografía | Familias genéricas, `font-weight`, `font-size` | Sistema tipográfico | 02_IWI_2.pdf | 29-31 | Ejemplo |
 | Fuentes de Google | `<link>` a Google Fonts + `font-family` | Fraunces, Inter, JetBrains Mono | 02_IWI_2.pdf | 32-36 | Ejemplo |
 | Fuente de iconos | Material Symbols | Clase `.icono` | 02_IWI_2.pdf | 37-39 | Ejemplo |
+| Rejilla técnica, halos y escuadras HUD | Varios `background-image` con `linear-gradient` / `radial-gradient`, `background-size`, `background-position` | `body`, `.tarjeta::after`, `.seccion__cabecera` | 02_IWI_2.pdf | 17-18 | Ejemplo (fondos) |
 | Estados de enlace | `:hover`, `:active` | Menú y titulares | 02_IWI_2.pdf | 42-43 | Ejemplo |
 | Listas y tablas | `list-style`, `border-collapse` | Listas, tabla del tracker | 02_IWI_2.pdf | 45-46 | Ejemplo |
 | Gráficos vectoriales | SVG en `<img>` | Logotipo, ilustraciones, marcadores | 02_IWI_2.pdf | 48-50 | Ejemplo |
@@ -71,6 +72,8 @@ Leyenda de la columna «Nivel»:
 | Animaciones | `@keyframes` y `animation` | Ticker, radar, esqueletos de carga | — | — | Complementaria (CSS3); se desactivan con `prefers-reduced-motion` |
 | Imágenes recortadas sin deformar | `object-fit`, `aspect-ratio` | Tarjetas | — | — | Complementaria |
 | Cabecera fija | `position: sticky` | Cabecera y ficha lateral | — | — | Complementaria |
+| Superficies de vidrio | `backdrop-filter: blur()` con fondos `rgba()` | Tarjetas, cabecera, paneles | 02_IWI_2.pdf | 14-16 (`rgba`) | Complementaria (`backdrop-filter`) |
+| Capas decorativas | Pseudoelementos `::before` / `::after` con `content: ""` | Escuadras, foco de luz, órbita, líneas de escaneo | — | — | Complementaria |
 
 ## 4. JavaScript (03_IWI.pdf)
 
@@ -101,6 +104,9 @@ Leyenda de la columna «Nivel»:
 | Selección de elementos | jQuery | `$("#id")`, `$(".clase")`, `$("elemento")` | 04_IWI.pdf | 15 | Ejemplo |
 | Interacción del usuario | jQuery | `.on("click", …)` (equivale a `.click()`) | 04_IWI.pdf | 18, 26 | Ejemplo |
 | Efecto al pasar el ratón | jQuery | `.on("mouseenter")` / `.on("mouseleave")` en logotipo y noticia principal | 04_IWI.pdf | 18 | Ejemplo |
+| Foco de luz que sigue al cursor | jQuery | `.on("mousemove")` + `.offset()` + `.css({"--x": …})` | 04_IWI.pdf | 16 (referencia de eventos), 27 (`.css`) | Concepto |
+| Aparición progresiva al desplazarse | jQuery | evento `scroll`, `.offset().top`, `.addClass("visible")` | 04_IWI.pdf | 16, 27 | Concepto |
+| Indicadores reales de la cabecera | jQuery + JSON | `$.each` sobre las noticias y `.text()` | 04_IWI.pdf / 05_IWI.pdf | 12 / 10-12 | Ejemplo |
 | Cambio de contenido | jQuery | `.html()` en los estados de error | 04_IWI.pdf | 18 | Ejemplo |
 | Clases y estilos | jQuery | `.addClass()`, `.css()` (por ejemplo `.css("--cat", color)`) | 04_IWI.pdf | 27 | Ejemplo |
 | API externa | jQuery | `$.ajax` a Hacker News con `data` y `timeout` | 04_IWI.pdf | 11-12 | Ejemplo |

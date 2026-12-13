@@ -132,6 +132,30 @@
   }
 
 
+  /**
+   * Rellena los indicadores de la cabecera HUD con datos REALES del JSON:
+   * número de noticias, organizaciones de origen distintas (sin contar los
+   * análisis propios) y la fecha de verificación más reciente.
+   * @param {Object} datos Objeto completo de noticias.json.
+   * @returns {void}
+   */
+  function pintarIndicadores(datos) {
+    var organizaciones = [];
+    var ultimaVerificacion = "";
+    $.each(datos.noticias, function (indice, noticia) {
+      if (noticia.tipoFuente !== "analisis" && organizaciones.indexOf(noticia.fuente) === -1) {
+        organizaciones.push(noticia.fuente);
+      }
+      if (noticia.fechaVerificacion > ultimaVerificacion) {   // Las fechas ISO se comparan como texto
+        ultimaVerificacion = noticia.fechaVerificacion;
+      }
+    });
+    $("#ind-noticias").text(datos.noticias.length);
+    $("#ind-fuentes").text(organizaciones.length);
+    $("#ind-verificacion").text(AIPulse.formatearFecha(ultimaVerificacion, "corta"));
+  }
+
+
   /* -------------------------------------------------------------------
      1. FRANJA DE ÚLTIMA HORA
      ------------------------------------------------------------------- */
@@ -189,6 +213,9 @@
 
     var $principal = $("<article>", { "class": "principal", "data-id": principal.id })
       .append($("<img>", { "class": "principal__imagen", src: principal.imagen, alt: principal.altImagen, width: 1200, height: 675 }))
+      // Código de registro: identificador y fecha de verificación reales de la noticia
+      .append($("<span>", { "class": "principal__registro" })
+        .text("ID " + principal.id.toUpperCase() + " // verificada " + AIPulse.formatearFecha(principal.fechaVerificacion, "corta")))
       .append(
         $("<div>", { "class": "principal__contenido" })
           .append(
@@ -252,7 +279,7 @@
    */
   function pintarChips() {
     var $chips = $("#chips-categorias").empty();
-    var opciones = [{ id: "todas", nombre: "Todas", color: "#64748B" }, { id: "ultima", nombre: "Última hora", color: "#FF4057" }]
+    var opciones = [{ id: "todas", nombre: "Todas", color: "#8B95A5" }, { id: "ultima", nombre: "Última hora", color: "#FF365E" }]
       .concat(datosNoticias.categorias);
 
     $.each(opciones, function (indice, opcion) {
@@ -610,6 +637,7 @@
         return;
       }
 
+      pintarIndicadores(datos);
       pintarUltimaHora(noticias);
       pintarPortada(noticias);
       pintarChips();
