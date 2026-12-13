@@ -86,7 +86,7 @@
       <a class="logo" href="index.html" aria-label="AI PULSE, ir a la portada">
         <img class="logo__simbolo" src="img/branding/simbolo.svg" alt="" width="40" height="40">
         <span class="logo__texto">
-          <span class="logo__nombre">AI <span>PULSE</span></span>
+          <span class="logo__nombre">AI Pulse</span>
           <span class="logo__lema">The Intelligence Behind Tomorrow</span>
         </span>
       </a>
@@ -162,19 +162,31 @@
 
     <!-- ===================== PORTADA ===================== -->
     <section class="portada" aria-labelledby="titulo-portada">
+      <!-- Titular de entrada de la portada -->
       <div class="contenedor">
-        <h1 class="solo-lector" id="titulo-portada">AI PULSE: noticias de inteligencia artificial</h1>
-        <div class="portada__rejilla">
-          <!-- Noticia principal de gran formato (contenedor dinámico) -->
-          <div class="portada__principal" id="portada-principal">
-            <div class="esqueleto esqueleto--principal" aria-hidden="true"></div>
-          </div>
-          <!-- Dos noticias secundarias (contenedor dinámico) -->
-          <div class="portada__lateral" id="portada-lateral">
-            <div class="esqueleto esqueleto--tarjeta" aria-hidden="true"></div>
-            <div class="esqueleto esqueleto--tarjeta" aria-hidden="true"></div>
+        <h1 class="escaparate__lema" id="titulo-portada">
+          <span>Noticias de inteligencia artificial</span> contrastadas con su fuente original.
+        </h1>
+      </div>
+
+      <!-- ESCAPARATE: las tres noticias principales en una sola lámina.
+           Al bajar, la ilustración y la ficha central cambian de noticia
+           (js/noticias.js, función actualizarEscaparate). La pista es alta y
+           el marco se queda fijo con position: sticky mientras se recorre. -->
+      <div class="escaparate" id="escaparate">
+        <div class="escaparate__fijo">
+          <div class="escaparate__marco" id="escaparate-marco">
+            <!-- Ilustraciones apiladas (contenedor dinámico) -->
+            <div class="escaparate__laminas" id="escaparate-laminas">
+              <div class="esqueleto esqueleto--principal" aria-hidden="true"></div>
+            </div>
+            <!-- Ficha central con la noticia activa (contenedor dinámico) -->
+            <div class="escaparate__ficha" id="escaparate-ficha" aria-live="polite"></div>
           </div>
         </div>
+      </div>
+
+      <div class="contenedor">
         <!-- Fila de destacadas con tamaños distintos (contenedor dinámico) -->
         <div class="destacadas" id="destacadas">
           <div class="esqueleto esqueleto--tarjeta" aria-hidden="true"></div>
@@ -380,7 +392,7 @@
         <div class="pie__marca">
           <a class="logo" href="index.html" aria-label="AI PULSE, ir a la portada">
             <img class="logo__simbolo" src="img/branding/simbolo.svg" alt="" width="40" height="40">
-            <span class="logo__texto"><span class="logo__nombre">AI <span>PULSE</span></span><span class="logo__lema">The Intelligence Behind Tomorrow</span></span>
+            <span class="logo__texto"><span class="logo__nombre">AI Pulse</span><span class="logo__lema">The Intelligence Behind Tomorrow</span></span>
           </a>
           <p>El pulso mundial de la inteligencia artificial. Resúmenes propios de noticias verificadas en sus fuentes originales.</p>
         </div>

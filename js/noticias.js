@@ -5,7 +5,8 @@
    cargados con AJAX mediante AIPulse.cargarJSON() (js/main.js), genera
    dinámicamente con jQuery:
      1. La franja de última hora (ticker).
-     2. La noticia principal, las laterales y la fila de destacadas.
+     2. El escaparate de la portada (cambia de noticia al bajar) y la
+        fila de destacadas.
      3. El explorador de noticias con búsqueda, filtros, orden, cambio
         de vista y botón "Mostrar más" (usa js/filtros.js).
      4. La sección de investigación destacada.
@@ -157,12 +158,17 @@
 
 
   /* -------------------------------------------------------------------
-     2. PORTADA: PRINCIPAL, LATERALES Y DESTACADAS
+     2. PORTADA: ESCAPARATE Y DESTACADAS
      ------------------------------------------------------------------- */
 
+  /* Noticias que recorre el escaparate y posición activa */
+  var escaparate = { noticias: [], activa: -1 };
+
   /**
-   * Dibuja la noticia principal (la destacada más reciente), dos
-   * noticias laterales y tres destacadas de distinto tamaño.
+   * Dibuja el escaparate de la portada: las tres destacadas más recientes
+   * comparten una lámina. Sus ilustraciones se apilan y solo una es
+   * visible; la ficha central muestra la noticia de la ilustración activa.
+   * Después dibuja la fila de tres destacadas de distinto tamaño.
    * @param {Object[]} noticias Noticias ordenadas por fecha.
    * @returns {void}
    */
@@ -174,43 +180,19 @@
       destacadas = noticias;   // Si el JSON no marca ninguna, se usan las más recientes
     }
 
-    var principal = destacadas[0];
-    var categoria = AIPulse.obtenerCategoria(datosNoticias, principal.categoria);
-    var url = AIPulse.urlNoticia(principal.id);
-
-    var $principal = $("<article>", { "class": "principal", "data-id": principal.id })
-      .append($("<img>", { "class": "principal__imagen", src: principal.imagen, alt: principal.altImagen}).attr({ width: 1200, height: 675 }))
-      .append(
-        $("<div>", { "class": "principal__contenido" })
-          .append(
-            $("<div>", { "class": "principal__meta" })
-              .append($("<span>", { "class": "etiqueta-urgente" }).text("Noticia principal"))
-              .append($("<span>", { "class": "etiqueta-cat" }).css("--cat", categoria.color).text(categoria.nombre))
-              .append($("<span>", { "class": "tipo-fuente", "data-tipo": principal.tipoFuente }).text(AIPulse.nombreTipoFuente(datosNoticias, principal.tipoFuente)))
-          )
-          .append($("<h2>", { "class": "principal__titulo" }).append($("<a>", { href: url }).text(principal.titular)))
-          .append($("<p>", { "class": "principal__resumen" }).text(principal.subtitulo))
-          .append(
-            $("<div>", { "class": "principal__pie" })
-              .append($("<span>").text(principal.fuente + " · " + AIPulse.formatearFecha(principal.fechaPublicacion) + " · " + AIPulse.tiempoLectura(principal) + " min de lectura"))
-              .append(
-                $("<button>", { type: "button", "class": "boton-guardar", "data-id": principal.id, "aria-pressed": "false", "aria-label": "Guardar en Mis noticias: " + principal.titular })
-                  .append(AIPulse.icono("bookmark"))
-              )
-          )
+    escaparate.noticias = destacadas.slice(0, 3);
+    var $laminas = $("#escaparate-laminas").empty();
+    $.each(escaparate.noticias, function (indice, noticia) {
+      // Solo la primera ilustración lleva texto alternativo; las demás se
+      // describen en la ficha cuando pasan a ser la activa
+      $laminas.append(
+        $("<img>", { "class": "escaparate__lamina", src: noticia.imagen, alt: indice === 0 ? noticia.altImagen : "" })
+          .attr({ width: 1200, height: 675, "data-indice": indice })
       );
-    $("#portada-principal").empty().append($principal);
-
-    // Columna lateral: la primera con imagen panorámica y la segunda en
-    // formato compacto numerado, para variar la composición
-    var $lateral = $("#portada-lateral").empty();
-    $.each(destacadas.slice(1, 3), function (indice, noticia) {
-      if (indice === 0) {
-        $lateral.append(AIPulse.crearTarjeta(noticia));
-      } else {
-        $lateral.append(AIPulse.crearTarjeta(noticia, { variante: "compacta" }));
-      }
     });
+    escaparate.activa = -1;
+    mostrarEnEscaparate(0);
+    activarEscaparate();
 
     // Fila de destacadas: tres tarjetas con tamaños distintos (Grid 5/4/3)
     var $fila = $("#destacadas").empty();
@@ -223,13 +205,138 @@
         $fila.append(AIPulse.crearTarjeta(noticia, { variante: "compacta" }));
       }
     });
+  }
 
-    // Microinteracción: al pasar el ratón por la principal se resalta su titular
-    $principal.on("mouseenter", function () {
-      $(this).find(".principal__titulo a").css("text-decoration", "underline");
-    }).on("mouseleave", function () {
-      $(this).find(".principal__titulo a").css("text-decoration", "");
+  /**
+   * Muestra en el escaparate la noticia de la posición indicada: activa su
+   * ilustración (la transición de opacidad está en CSS) y rehace la ficha
+   * central con un fundido de jQuery (.animate sobre la opacidad).
+   * @param {number} indice Posición de la noticia (0, 1 o 2).
+   * @returns {void}
+   */
+  function mostrarEnEscaparate(indice) {
+    if (indice === escaparate.activa || !escaparate.noticias[indice]) {
+      return;   // Ya es la activa: no se repite el trabajo en cada evento de scroll
+    }
+    var primeraVez = escaparate.activa === -1;
+    escaparate.activa = indice;
+    var noticia = escaparate.noticias[indice];
+
+    // Ilustraciones: solo la activa es visible y tiene texto alternativo
+    $("#escaparate-laminas .escaparate__lamina").each(function () {
+      var activa = Number($(this).attr("data-indice")) === indice;
+      $(this).toggleClass("activa", activa).attr("alt", activa ? noticia.altImagen : "");
     });
+
+    var $ficha = $("#escaparate-ficha");
+    if (primeraVez) {
+      rellenarFicha($ficha, noticia, indice);
+      return;
+    }
+    // .stop(true) cancela un fundido anterior si se baja deprisa
+    $ficha.stop(true).animate({ opacity: 0 }, 140, function () {
+      rellenarFicha($ficha, noticia, indice);
+      $ficha.animate({ opacity: 1 }, 220);
+    });
+  }
+
+  /**
+   * Construye el contenido de la ficha central del escaparate.
+   * @param {jQuery} $ficha   Contenedor de la ficha.
+   * @param {Object} noticia Noticia activa.
+   * @param {number} indice  Posición de la noticia en el escaparate.
+   * @returns {void}
+   */
+  function rellenarFicha($ficha, noticia, indice) {
+    var categoria = AIPulse.obtenerCategoria(datosNoticias, noticia.categoria);
+    var $pasos = $("<div>", { "class": "escaparate__pasos", role: "group", "aria-label": "Noticias principales" });
+    $.each(escaparate.noticias, function (i, otra) {
+      $pasos.append(
+        $("<button>", {
+          type: "button",
+          "class": "escaparate__paso" + (i === indice ? " activo" : ""),
+          "data-indice": i,
+          "aria-label": "Ver noticia principal " + (i + 1) + ": " + otra.titular,
+          "aria-current": i === indice ? "true" : "false"
+        }).text(i + 1)
+      );
+    });
+
+    $ficha.empty()
+      .append(
+        $("<p>", { "class": "escaparate__meta" })
+          .append($("<span>", { "class": "etiqueta-cat" }).text(categoria.nombre))
+          .append($("<span>").text(AIPulse.formatearFecha(noticia.fechaPublicacion)))
+      )
+      .append($("<h2>", { "class": "escaparate__titular" }).append($("<a>", { href: AIPulse.urlNoticia(noticia.id) }).text(noticia.titular)))
+      .append($("<p>", { "class": "escaparate__fuente" }).text(noticia.fuente + " · " + AIPulse.tiempoLectura(noticia) + " min de lectura"))
+      .append($pasos);
+  }
+
+  /**
+   * Calcula en qué punto del escaparate está el lector y actualiza:
+   *  - la noticia activa, según el tramo de la pista que se está recorriendo;
+   *  - el recorte lateral del marco, que se abre hasta ocupar todo el ancho
+   *    a medida que el escaparate llega a la parte superior de la ventana.
+   * @returns {void}
+   */
+  function actualizarEscaparate() {
+    var $pista = $("#escaparate");
+    if ($pista.length === 0 || escaparate.noticias.length === 0) {
+      return;
+    }
+    var $ventana = $(window);
+    var $fijo = $pista.find(".escaparate__fijo");
+    var altoCabecera = $(".cabecera").outerHeight();
+    // Variable CSS que usa el marco fijo para quedar justo bajo la cabecera
+    document.documentElement.style.setProperty("--alto-cabecera-total", altoCabecera + "px");
+
+    var desplazamiento = $ventana.scrollTop();
+    var inicio = $pista.offset().top - altoCabecera;         // Punto en que el marco se fija
+    var recorrido = $pista.outerHeight() - $fijo.outerHeight();
+    var progreso = recorrido > 0 ? (desplazamiento - inicio) / recorrido : 0;
+    progreso = Math.min(Math.max(progreso, 0), 0.999);
+    mostrarEnEscaparate(Math.floor(progreso * escaparate.noticias.length));
+
+    // Apertura del marco: al principio coincide con la columna de texto y,
+    // al llegar arriba, ocupa todo el ancho de la ventana
+    var margen = ($ventana.width() - $(".portada .contenedor").first().width()) / 2;
+    var entrada = 1 - Math.min(Math.max((inicio - desplazamiento) / ($ventana.height() * 0.5), 0), 1);
+    $("#escaparate-marco").css("clip-path", "inset(0 " + Math.round(margen * (1 - entrada)) + "px)");
+  }
+
+  /**
+   * Enlaza los eventos del escaparate: scroll y cambio de tamaño de la
+   * ventana, y los botones numerados de la ficha, que desplazan la página
+   * hasta el tramo de la noticia elegida (útil con teclado).
+   * @returns {void}
+   */
+  function activarEscaparate() {
+    var pendiente = false;
+    // requestAnimationFrame agrupa los eventos de scroll: como mucho un
+    // cálculo por fotograma, para que el desplazamiento sea fluido
+    $(window).on("scroll resize", function () {
+      if (!pendiente) {
+        pendiente = true;
+        window.requestAnimationFrame(function () {
+          actualizarEscaparate();
+          pendiente = false;
+        });
+      }
+    });
+
+    $("#escaparate-ficha").on("click", ".escaparate__paso", function () {
+      var indice = Number($(this).attr("data-indice"));
+      var $pista = $("#escaparate");
+      var recorrido = $pista.outerHeight() - $pista.find(".escaparate__fijo").outerHeight();
+      var destino = $pista.offset().top - $(".cabecera").outerHeight() + recorrido * (indice + 0.5) / escaparate.noticias.length;
+      $("html, body").animate({ scrollTop: destino }, 500, function () {
+        // Tras el desplazamiento, el foco vuelve al botón de la noticia elegida
+        $("#escaparate-ficha .escaparate__paso").eq(indice).trigger("focus");
+      });
+    });
+
+    actualizarEscaparate();
   }
 
 

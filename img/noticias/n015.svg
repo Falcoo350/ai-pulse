@@ -3,7 +3,6 @@
      Motivo: Gráfico de barras ascendente con línea de tendencia.
      Ilustración plana conceptual (tinta sobre papel), NO una fotografía del acontecimiento. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Gráfico de barras ascendente con línea de tendencia">
-  <rect width="1200" height="675" fill="#EFEDE6"/>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
 <rect x="360" y="466.6567354442816" width="56" height="60" rx="6" fill="#B07A1E" fill-opacity="0.35"/><rect x="446" y="419.75261204072865" width="56" height="107" rx="6" fill="#B07A1E" fill-opacity="0.43"/><rect x="532" y="370.1505685258427" width="56" height="156" rx="6" fill="#B07A1E" fill-opacity="0.51"/><rect x="618" y="336.60521383751427" width="56" height="190" rx="6" fill="#B07A1E" fill-opacity="0.59"/><rect x="704" y="287.828967102258" width="56" height="239" rx="6" fill="#B07A1E" fill-opacity="0.6699999999999999"/><rect x="790" y="273.4500876499573" width="56" height="253" rx="6" fill="#B07A1E" fill-opacity="0.75"/><rect x="876" y="215.62313283263853" width="56" height="311" rx="6" fill="#B07A1E" fill-opacity="0.83"/><rect x="962" y="185.9935181555308" width="56" height="341" rx="6" fill="#B07A1E" fill-opacity="0.91"/><polyline points="388,427 474,412 560,347 646,332 732,267 818,252 904,187 990,172" stroke="#141414" stroke-width="6"/><line x1="330" y1="529" x2="1070" y2="529" stroke="#6E6E6E" stroke-width="3"/>
   </g>

@@ -65,7 +65,7 @@ Significado: `anuncio` = comunicado corporativo; `investigacion` = publicación 
 | `imagen` | string (ruta relativa) | Sí | Ilustración de la noticia. | `"img/noticias/n001.svg"` |
 | `altImagen` | string | Sí | Texto alternativo de la imagen (accesibilidad). | — |
 | `creditoImagen` | string | Sí | Autoría o procedencia de la imagen; se muestra como pie de foto. | — |
-| `destacada` | boolean | Sí | `true` si debe aparecer en la portada (principal, laterales o destacadas). | `true` |
+| `destacada` | boolean | Sí | `true` si debe aparecer en la portada (escaparate o fila de destacadas). | `true` |
 | `ultimaHora` | boolean | Sí | `true` si aparece en la franja de última hora y en el filtro «Última hora». | `false` |
 
 **Cómo añadir una noticia:** copiar un objeto del array `noticias`, cambiar su `id` por uno nuevo (`n018`) y sus textos, guardar una imagen en `img/noticias/` y ejecutar `node herramientas/generar-respaldo.js` para actualizar el respaldo local. No es necesario modificar ningún archivo HTML.

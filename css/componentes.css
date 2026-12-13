@@ -2839,14 +2839,240 @@ a {
   }
 }
 
-/* Tema oscuro: el símbolo (cuadrado de tinta) necesita un contorno para
-   distinguirse del fondo */
-[data-tema="oscuro"] .logo__simbolo {
-  border-radius: 3px;
-  box-shadow: 0 0 0 1px var(--borde);
-}
 
 /* Barra de desplazamiento discreta en la franja de última hora */
 .ultima-hora__ventana {
   scrollbar-color: var(--borde) transparent;
+}
+
+
+/* =====================================================================
+   18. ESCAPARATE DE PORTADA, LÁMINAS DE LAS ILUSTRACIONES Y MAPA
+   ===================================================================== */
+
+/* 18.1 Lámina de las ilustraciones
+   Los SVG de img/noticias/ tienen el fondo transparente y el color de la
+   lámina lo pone el CSS. Así cada ilustración contrasta con la sección en
+   la que está: sobre el papel claro, lámina beis; dentro de las bandas
+   (fondo beis), lámina blanca. El selector de atributo [src*=""] (CSS3)
+   localiza las imágenes de noticias sin añadir clases nuevas. */
+:root {
+  --lamina: #EDEAE2;
+  --lamina-banda: #FFFFFF;
+}
+
+/* En tema oscuro las ilustraciones conservan una lámina clara, como una
+   fotografía impresa: sus trazos están pensados para tinta sobre papel */
+[data-tema="oscuro"] {
+  --lamina: #E6E2D8;
+  --lamina-banda: #F4F2EC;
+}
+
+img[src*="img/noticias/"] {
+  background: var(--lamina);
+}
+
+.seccion--banda img[src*="img/noticias/"],
+.seccion--banda .tarjeta__enlace-imagen {
+  background: var(--lamina-banda);
+}
+
+/* 18.2 Titular de entrada de la portada: mezcla una frase en palo seco con
+   otra con serifa, como el sumario de una cabecera de prensa */
+.escaparate__lema {
+  max-width: 22ch;
+  margin: var(--esp-7) 0 var(--esp-6);
+  font-family: var(--fuente-titular);
+  font-weight: 400;
+  font-size: clamp(2rem, 1.2rem + 3.6vw, 4.25rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.escaparate__lema span {
+  font-family: var(--fuente-texto);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+/* 18.3 Escaparate: la pista mide tres pantallas (una por noticia) y el
+   marco interior se queda fijo con position: sticky mientras se recorre */
+.escaparate {
+  position: relative;
+  height: 300vh;
+}
+
+.escaparate__fijo {
+  position: sticky;
+  top: var(--alto-cabecera-total, 0px);           /* Valor calculado en js/noticias.js */
+  height: calc(100vh - var(--alto-cabecera-total, 0px));
+  padding-bottom: var(--esp-5);
+}
+
+/* El recorte lateral (clip-path) lo ajusta jQuery al bajar: el marco
+   empieza alineado con la columna de texto y se abre a todo el ancho */
+.escaparate__marco {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: var(--lamina);
+  border-top: 3px solid var(--tinta);
+}
+
+.escaparate__laminas .esqueleto {
+  height: 100%;
+}
+
+/* Ilustraciones apiladas: solo la activa es opaca. Se amplían para que el
+   motivo central asome alrededor de la ficha */
+.escaparate__lamina {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  background: none;
+  opacity: 0;
+  transform: scale(1.55);
+  transition: opacity 0.7s ease, transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.escaparate__lamina.activa {
+  opacity: 1;
+  transform: scale(1.45);
+}
+
+/* Ficha central con la noticia activa: papel, filete de tinta y titular
+   con serifa, como un recuadro de portada */
+.escaparate__ficha {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(34rem, 86%);
+  padding: var(--esp-5) var(--esp-6) var(--esp-4);
+  transform: translate(-50%, -50%);
+  background: var(--fondo);
+  border: 1px solid var(--tinta);
+  color: var(--texto);
+}
+
+.escaparate__ficha:empty {
+  display: none;
+}
+
+.escaparate__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-3);
+  margin-bottom: var(--esp-3);
+  font-size: 0.8rem;
+  color: var(--texto-2);
+}
+
+.escaparate__titular {
+  font-family: var(--fuente-titular);
+  font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.25rem);
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.escaparate__titular a {
+  color: var(--texto);
+}
+
+.escaparate__titular a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.escaparate__fuente {
+  margin-top: var(--esp-3);
+  font-size: 0.85rem;
+  color: var(--texto-2);
+}
+
+/* Botones numerados: indican la posición y permiten saltar con teclado */
+.escaparate__pasos {
+  display: flex;
+  gap: var(--esp-2);
+  margin-top: var(--esp-4);
+  padding-top: var(--esp-3);
+  border-top: 1px solid var(--borde);
+}
+
+.escaparate__paso {
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  border: 1px solid var(--borde);
+  background: none;
+  color: var(--texto-2);
+  font: 600 0.85rem var(--fuente-texto);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color var(--transicion), color var(--transicion), border-color var(--transicion);
+}
+
+.escaparate__paso:hover {
+  border-color: var(--tinta);
+  color: var(--texto);
+}
+
+.escaparate__paso.activo {
+  background: var(--tinta);
+  border-color: var(--tinta);
+  color: var(--fondo);
+}
+
+/* La fila de destacadas empieza tras el escaparate con aire suficiente */
+.portada .destacadas {
+  margin-top: var(--esp-7);
+}
+
+@media screen and (max-width: 768px) {
+  .escaparate__lema {
+    margin: var(--esp-6) 0 var(--esp-5);
+  }
+
+  /* En móvil la pista es más corta: cada noticia ocupa menos recorrido */
+  .escaparate {
+    height: 240vh;
+  }
+
+  .escaparate__ficha {
+    top: auto;
+    bottom: var(--esp-4);
+    width: calc(100% - 2 * var(--esp-4));
+    padding: var(--esp-4);
+    transform: translateX(-50%);
+  }
+
+  /* En vertical, object-fit: cover ya recorta los lados: sin ampliación
+     extra y con el motivo desplazado hacia arriba, lejos de la ficha */
+  .escaparate__lamina {
+    transform: scale(1.1) translateY(-14%);
+  }
+
+  .escaparate__lamina.activa {
+    transform: scale(1) translateY(-14%);
+  }
+}
+
+/* Movimiento reducido: sin fundidos ni zoom (la noticia cambia igual) */
+@media (prefers-reduced-motion: reduce) {
+  .escaparate__lamina,
+  .escaparate__lamina.activa {
+    transition: none;
+    transform: scale(1.45);
+  }
+}
+
+/* 18.4 Mapa: Leaflet usa z-index altos (400-1000) en sus capas. isolation
+   crea un contexto de apilamiento propio para que el mapa no pase por
+   encima de la cabecera fija al desplazarse */
+.mapa-contenedor,
+.leaflet-container {
+  isolation: isolate;
+  z-index: 0;
 }

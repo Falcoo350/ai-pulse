@@ -35,7 +35,9 @@ Revisión visual (capturas en `docs/capturas/`):
 | Comprobación | Resultado |
 |---|---|
 | Menú móvil (botón, apertura con `slideToggle`, cierre con Escape) | Superado (390 px) |
-| Tarjetas y noticia principal en móvil, tableta y escritorio | Superado (390, 820, 1280, 1440 y 1920 px) |
+| Tarjetas y escaparate de portada en móvil, tableta y escritorio | Superado (360, 390, 480, 768, 1024, 1440 y 1920 px, sin desbordamiento horizontal) |
+| Escaparate: cambio de noticia al bajar y botones 1-2-3 | Superado: con el desplazamiento cambian ilustración, ficha y texto alternativo; el botón 3 lleva a la tercera noticia y deja el foco en él |
+| Mapa al desplazar la página | Superado: el mapa ya no se superpone a la cabecera fija |
 | Tabla del Model Tracker convertida en tarjetas por debajo de 768 px | Superado |
 | Mapa y listado de AI Radar en una columna en móvil | Superado |
 | Página de detalle: herramientas de lectura en varias filas en móvil | Superado |
@@ -50,7 +52,7 @@ Revisión visual (capturas en `docs/capturas/`):
 | JSON | Identificadores únicos, categorías y tipos válidos, campos obligatorios no vacíos, referencias cruzadas (modelos, cronología y ubicaciones → noticias) | Superado |
 | AJAX | Carga de `noticias.json`, `modelos.json`, `timeline.json` y `ubicaciones.json` con `$.ajax` | Superado |
 | AJAX | Apertura con doble clic (`file://`): se usa `data/respaldo.js` y se muestra el aviso | Superado (Chrome) |
-| Portada | Franja de última hora, principal, laterales, destacadas, investigación, tracker, cifras del radar, cronología y fuentes generadas desde JSON | Superado |
+| Portada | Franja de última hora, escaparate (tres noticias), destacadas, investigación, tracker, cifras del radar, cronología y fuentes generadas desde JSON | Superado |
 | Explorador | Búsqueda sin distinguir tildes (`?q=regulación` → 3 resultados) | Superado |
 | Explorador | Filtro por categoría desde la URL (`?cat=etica` → 3 resultados, chip activo) | Superado |
 | Explorador | Chips, tipo de fuente, orden, vista lista/cuadrícula, «Mostrar más», restablecer | Superado |
@@ -108,9 +110,10 @@ Revisión visual (capturas en `docs/capturas/`):
 7. **Nota de la tabla del tracker muy estrecha en móvil.** Se corrigió con `display: block` en el modo tarjetas.
 8. **Imágenes con altura incorrecta (675 px).** La causa real era jQuery: al crear `$("<img>", { width: 1200, height: 675 })` usa los métodos `.width()` y `.height()` y deja esos valores como estilos en línea, que anulan el CSS. Ahora se asignan con `.attr({ width, height })` en los 6 puntos donde se crean imágenes.
 9. **Hallazgos del detector de diseño:** antetítulos sobre los titulares, numeración decorativa, bloque de cifras grandes, barras de color laterales, textos de menos de 11 px, flechas en caracteres Unicode, líneas de más de 80 caracteres y una franja de titulares en movimiento continuo. Todos corregidos.
+10. **El mapa pasaba por encima de la cabecera al desplazarse.** Las capas de Leaflet usan `z-index` de 400 a 1000 y competían con la cabecera fija (`z-index: 100`). Se resolvió con `isolation: isolate` en el contenedor del mapa, sin subir el `z-index` de la cabecera (habría tapado el panel «Mis noticias»).
+11. **Bucle al calcular la altura de la cabecera para el escaparate.** La primera versión guardaba la altura en `--alto-cabecera`, variable que ya usaba la propia cabecera como altura mínima: cada cálculo la hacía crecer. Se usa una variable nueva, `--alto-cabecera-total`.
 
 ## 7. Pendiente de comprobar
 
-- Comprobación de la web publicada en GitHub Pages (en cuanto se publique).
 - Firefox y Safari.
 - Live Server de VS Code. Se ha probado el servidor HTTP de Python, que sirve los archivos del mismo modo.

@@ -3,7 +3,6 @@
      Motivo: Tres capas de imagen translúcidas superpuestas.
      Ilustración plana conceptual (tinta sobre papel), NO una fotografía del acontecimiento. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Tres capas de imagen translúcidas superpuestas">
-  <rect width="1200" height="675" fill="#EFEDE6"/>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
 <path d="M 440 267 L 660 157 L 880 267 L 660 377 Z" fill="#2F6B3F" fill-opacity="0.16" stroke="#2F6B3F" stroke-width="4"/><path d="M 480 337 L 700 227 L 920 337 L 700 447 Z" fill="#2E6F95" fill-opacity="0.16" stroke="#2E6F95" stroke-width="4"/><path d="M 520 407 L 740 297 L 960 407 L 740 517 Z" fill="#5B4B8A" fill-opacity="0.16" stroke="#5B4B8A" stroke-width="4"/><circle cx="740" cy="277" r="30" fill="#B07A1E"/><path d="M 620 367 l 60 -50 l 50 40 l 40 -30 l 70 60" stroke="#141414" stroke-width="6"/>
   </g>

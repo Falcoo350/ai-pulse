@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Símbolo de AI PULSE: un trazo de pulso (electrocardiograma) que simboliza
-     «el pulso» de la inteligencia artificial. El punto rojo representa la
-     señal en directo / última hora. Diseño original del proyecto, plano:
-     tinta, blanco y un único color de acento. -->
+<!-- Símbolo de AI PULSE: una «P» de palo seco con remates rectos seguida de
+     un punto, como la inicial de una cabecera de periódico. El cuadrado rojo
+     es el color de acento del sitio y el punto negro cierra la marca.
+     Dibujado con trazados (sin tipografía) para que se vea igual en todos
+     los navegadores. Diseño original del proyecto. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="t">
   <title id="t">Símbolo de AI PULSE</title>
-  <!-- Contenedor: cuadrado de esquinas casi rectas en color tinta -->
-  <rect x="0" y="0" width="64" height="64" rx="4" fill="#141414"/>
-  <!-- Trazo de pulso en blanco -->
-  <polyline points="9,36 20,36 25,22 31,46 37,14 42,36 50,36" fill="none" stroke="#FAF9F6" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>
-  <!-- Punto de señal en directo -->
-  <circle cx="54.5" cy="36" r="3.6" fill="#C8102E"/>
+  <!-- Fondo: cuadrado rojo de esquinas suavizadas -->
+  <rect width="64" height="64" rx="6" fill="#C8102E"/>
+  <!-- Letra P: asta con remates y panza; la contraforma se vacía con evenodd -->
+  <path fill-rule="evenodd" fill="#FAF9F6" d="M10 12 H38 A13 13 0 0 1 38 38 H28 V47 H33 V52 H10 V47 H15 V17 H10 Z M28 18 H36 A7 7 0 0 1 36 32 H28 Z"/>
+  <!-- Punto final -->
+  <rect x="42" y="45" width="8" height="7" fill="#141414"/>
 </svg>

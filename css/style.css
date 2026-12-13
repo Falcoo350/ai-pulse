@@ -435,9 +435,6 @@ main {
   transition: transform var(--transicion);
 }
 
-.logo:hover .logo__simbolo {
-  transform: rotate(-6deg) scale(1.05);     /* Microinteracción del logotipo */
-}
 
 .logo__texto {
   display: flex;
@@ -452,12 +449,6 @@ main {
   letter-spacing: -0.01em;
 }
 
-.logo__nombre span {
-  background: var(--degradado-marca);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
 
 .logo__lema {
   margin-top: 4px;

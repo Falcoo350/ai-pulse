@@ -3,8 +3,7 @@
      Motivo: Terminal de comandos con una llave.
      Ilustración plana conceptual (tinta sobre papel), NO una fotografía del acontecimiento. -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-label="Terminal de comandos con una llave">
-  <rect width="1200" height="675" fill="#EFEDE6"/>
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-<rect x="400" y="147" width="600" height="380" rx="22" fill="#EFEDE6" stroke="#141414" stroke-opacity="0.7" stroke-width="4"/><line x1="400" y1="197" x2="1000" y2="197" stroke="#141414" stroke-opacity="0.3" stroke-width="3"/><circle cx="435" cy="172" r="8" fill="#C8102E"/><circle cx="465" cy="172" r="8" fill="#B07A1E"/><circle cx="495" cy="172" r="8" fill="#2F6B3F"/><text x="440" y="257" font-family="Consolas, monospace" font-size="30" fill="#2F6B3F" stroke="none">$ ssh -T git@hf.co</text><text x="440" y="307" font-family="Consolas, monospace" font-size="30" fill="#8B95A5" stroke="none">mlkem768x25519</text><circle cx="820" cy="417" r="46" stroke="#2F6B3F" stroke-width="10"/><path d="M 775 417 H 580 m 40 0 v 40 m 50 -40 v 30" stroke="#2F6B3F" stroke-width="10"/>
+<rect x="400" y="147" width="600" height="380" rx="22" fill="#FFFFFF" stroke="#141414" stroke-opacity="0.7" stroke-width="4"/><line x1="400" y1="197" x2="1000" y2="197" stroke="#141414" stroke-opacity="0.3" stroke-width="3"/><circle cx="435" cy="172" r="8" fill="#C8102E"/><circle cx="465" cy="172" r="8" fill="#B07A1E"/><circle cx="495" cy="172" r="8" fill="#2F6B3F"/><text x="440" y="257" font-family="Consolas, monospace" font-size="30" fill="#2F6B3F" stroke="none">$ ssh -T git@hf.co</text><text x="440" y="307" font-family="Consolas, monospace" font-size="30" fill="#8B95A5" stroke="none">mlkem768x25519</text><circle cx="820" cy="417" r="46" stroke="#2F6B3F" stroke-width="10"/><path d="M 775 417 H 580 m 40 0 v 40 m 50 -40 v 30" stroke="#2F6B3F" stroke-width="10"/>
   </g>
 </svg>
