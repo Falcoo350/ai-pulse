@@ -7,10 +7,6 @@
     --ancho-max: 1480px;
   }
 
-  /* Regla de una versión anterior de la portada, la clase principal ya no se usa */
-  .principal {
-    min-height: 640px;
-  }
 }
 
 /* Portátiles de hasta 1200 píxeles: el menú y el buscador se estrechan para que quepa todo en la cabecera */
@@ -98,10 +94,6 @@
 
   .buscador-cabecera {
     display: none;
-  }
-
-  .principal {
-    min-height: 480px;
   }
 
   /* La fila de destacadas pasa a dos columnas y la primera ocupa el ancho completo */
@@ -347,11 +339,6 @@
 
   .ultima-hora__etiqueta-texto {
     display: none;
-  }
-
-  /* Más reglas de la antigua portada que se mantienen sin efecto */
-  .principal {
-    min-height: 440px;
   }
 
   /* Tarjetas con menos relleno y las horizontales pasan a vertical */

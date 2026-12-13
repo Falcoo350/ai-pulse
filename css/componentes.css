@@ -263,36 +263,9 @@
   font-weight: 700;
 }
 
-/* Bloque de la antigua portada con noticia principal y columna lateral, se conserva aunque esas clases ya no se usan */
+/* Espacio de la sección de portada */
 .portada {
   padding: var(--esp-6) 0 var(--esp-7);
-}
-
-/* Antigua noticia principal con la imagen de fondo */
-.principal {
-  position: relative;
-  align-items: flex-end;
-  height: 100%;
-  isolation: isolate;
-  display: block;
-  min-height: 0;
-  border-radius: 0;
-  background: none;
-  overflow: visible;
-}
-
-/* Degradado oscuro para que el texto se leyera sobre la imagen */
-.principal::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(180deg, rgba(8, 11, 18, 0) 25%, rgba(8, 11, 18, 0.82) 62%, rgba(8, 11, 18, 0.97) 100%);
-  display: none;
-}
-
-.principal .tipo-fuente {
-  border-color: rgba(245, 247, 250, 0.35);
 }
 
 /* Fila de destacadas con Grid: la primera tarjeta ocupa más columnas que las otras dos */
@@ -881,11 +854,11 @@ mark {
   gap: var(--esp-6);
   align-items: center;
   overflow: hidden;
-  background: var(--superficie);
   padding: var(--esp-5) 0 0;
   border: 0;
   border-top: 3px solid var(--tinta);
   border-radius: 0;
+  background: none;
 }
 
 /* Página de AI Radar con Grid: el mapa a la izquierda y el listado de 360 píxeles a la derecha */
@@ -2102,22 +2075,7 @@ mark {
 
 .nav-principal__enlace:hover,
 .nav-principal__enlace.activo {
-  background: none;
   box-shadow: inset 0 -2px 0 var(--azul);
-}
-
-.nav-categorias__enlace:hover,
-.nav-categorias__enlace.activo {
-  border-bottom-color: var(--azul);
-}
-
-/* La franja de última hora usa el fondo de la página y la etiqueta queda como texto rojo */
-.ultima-hora {
-  background: var(--fondo);
-}
-
-.ultima-hora__etiqueta {
-  background: none;
 }
 
 /* Botones rectangulares de tinta, sin movimiento al pulsarlos */
@@ -2198,15 +2156,6 @@ mark {
   border: 0;
   color: var(--texto-3);
   font-style: italic;
-}
-
-.principal .tipo-fuente {
-  color: var(--texto-3);
-}
-
-.principal .boton-guardar {
-  border-color: var(--borde);
-  color: var(--texto-2);
 }
 
 /* Tarjetas sin caja: sin borde, sin fondo y sin moverse al pasar el ratón */
@@ -2357,7 +2306,6 @@ li {
 /* El acceso al radar es una frase con las cifras reales y una línea gruesa encima */
 .radar-acceso {
   display: block;
-  background: none;
 }
 
 .radar-acceso h2 {

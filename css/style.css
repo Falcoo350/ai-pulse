@@ -453,6 +453,7 @@ main {
 .nav-principal__enlace:hover,
 .nav-principal__enlace.activo {
   color: var(--texto);
+  background: none;
 }
 
 .nav-principal__enlace.activo {
@@ -547,6 +548,7 @@ main {
 .nav-categorias__enlace:hover,
 .nav-categorias__enlace.activo {
   color: var(--texto);
+  border-bottom-color: var(--azul);
 }
 
 /* La categoría Última hora va siempre en rojo */
@@ -565,6 +567,7 @@ main {
   align-items: stretch;
   border-bottom: 1px solid var(--borde);
   overflow: hidden;
+  background: var(--fondo);
 }
 
 /* Etiqueta Última hora con texto blanco sobre rojo */
@@ -582,6 +585,7 @@ main {
   font-family: var(--fuente-texto);
   font-weight: 700;
   letter-spacing: 0.06em;
+  background: none;
 }
 
 /* La ventana de titulares se puede desplazar en horizontal con el dedo o el ratón, no se mueve sola */
