@@ -32,7 +32,7 @@ AI-PULSE/
 ├── libs/        jquery/ · jquery-ui/ · leaflet/ (copias oficiales con su licencia)
 ├── herramientas/generar-respaldo.js (herramienta de desarrollo)
 └── docs/        diccionario_datos.md · fuentes.md · trazabilidad_academica.md
-                 pruebas.md · guion_defensa.md · capturas/
+                 pruebas.md · capturas/
 ```
 
 ## Cómo ejecutarla en local
